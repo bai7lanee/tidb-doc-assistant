@@ -15,7 +15,15 @@ from .eval import asktug, judge_check, real_questions, review
 from .eval.dataset import load_testset, save_testset
 from .eval.runner import JUDGE_VERSION, format_summary, run_eval, run_retrieval_eval, save_results, summarize
 from .eval.split import assign_split, filter_split, split_counts, testset_meta
-from .index import build_index, docs_version, make_embeddings, read_index_meta, record_index_build
+from .index import (
+    adopt_index,
+    build_index,
+    docs_version,
+    make_embeddings,
+    read_index_meta,
+    record_index_build,
+    sync_index,
+)
 from .retrieval import MODES, BM25Index, make_retriever
 from .loader import load_documents
 from .splitter import split_documents
@@ -56,16 +64,76 @@ def cmd_stats(args: argparse.Namespace) -> None:
     print(f"切片长度：平均 {mean(lengths):.0f} 字符，最长 {max(lengths)}，总计 {sum(lengths):,}")
 
 
+def _db():
+    """配置了 MYSQL_URL 时返回数据库对象（并确保表已建好），否则返回 None。"""
+    s = get_settings()
+    if not s.mysql_url:
+        return None
+    from .db import Database
+
+    db = Database(s.mysql_url)
+    db.init_schema()
+    return db
+
+
+def _cache_report() -> str:
+    from .cache import CachedEmbeddings
+
+    total = CachedEmbeddings.total_hits + CachedEmbeddings.total_misses
+    if not total:
+        return ""
+    return f"向量缓存：命中 {CachedEmbeddings.total_hits}/{total}，新调用接口 {CachedEmbeddings.total_misses} 条"
+
+
 def cmd_index(args: argparse.Namespace) -> None:
+    import time
+
     s = get_settings()
     docs, chunks = _load_chunks(args.limit)
     print(f"{len(docs)} 篇文档切成 {len(chunks)} 个切片")
+    db = None if args.limit else _db()  # 试跑的小索引不碰清单
+    commit = docs_version(s)["commit"]
+
+    if args.adopt:
+        if db is None:
+            sys.exit("--adopt 需要配置 MYSQL_URL")
+        embeddings = make_embeddings(s)
+        report = adopt_index(chunks, s, getattr(embeddings, "kv", None) and embeddings)
+        if report["missing"] or report["extra"] or report["differ"]:
+            sys.exit(
+                f"现有索引与当前切片不一致，不能接管：缺少 {len(report['missing'])} 条，多出 {len(report['extra'])} 条，"
+                f"内容不同 {len(report['differ'])} 条（例如 {(report['missing'] + report['extra'] + report['differ'])[:3]}）。"
+                "请用 `tidb-rag index --full` 重建"
+            )
+        db.reset_chunks()
+        db.apply_chunk_changes(chunks, [], docs, commit)
+        print(f"核对通过：索引里的 {report['indexed']} 个切片与当前切片逐条一致，已写入 MySQL 切片清单")
+        if "warmed" in report:
+            print(f"已把 {report['warmed']} 个切片向量写入 Redis 缓存")
+        return
+
     if not args.bm25_only:
-        print(f"开始向量化（模型 {s.embed_model}）…")
-        build_index(chunks, s, make_embeddings(s), on_progress=lambda d, t: print(f"\r  {d}/{t}", end="", flush=True))
+        start = time.perf_counter()
+        embeddings = make_embeddings(s)
+        progress = lambda d, t: print(f"\r  {d}/{t}", end="", flush=True)  # noqa: E731
+        if db is not None and not args.full:
+            if not db.chunk_hashes() and s.index_dir.exists():
+                sys.exit("MySQL 里还没有切片清单。已有索引请先运行 `tidb-rag index --adopt` 接管，或用 --full 全量重建")
+            print("增量更新向量索引（对比 MySQL 切片清单）…")
+            stats = sync_index(chunks, s, embeddings, db, on_progress=progress)
+            db.apply_chunk_changes(stats["upserts"], stats["deleted"], docs, commit)
+            print(f"\n新增或修改 {len(stats['upserts'])} 个切片，删除 {len(stats['deleted'])} 个，未变化 {stats['unchanged']} 个")
+        else:
+            print(f"全量重建向量索引（模型 {s.embed_model}）…")
+            build_index(chunks, s, embeddings, on_progress=progress)
+            if db is not None:
+                db.reset_chunks()
+                db.apply_chunk_changes(chunks, [], docs, commit)
         if not args.limit:  # 试跑的小索引不记录，免得被当成正式索引
             record_index_build(s, "vector", len(docs), len(chunks))
-        print(f"\n向量索引已写入 {s.index_dir}")
+        print(f"\n向量索引已写入 {s.index_dir}，耗时 {time.perf_counter() - start:.1f}s")
+        if _cache_report():
+            print(_cache_report())
     # BM25 索引在本地分词即可，不调用 API；放在向量索引之后，因为重建向量索引会清空整个目录
     print("构建 BM25 索引…")
     BM25Index(chunks).save(s.bm25_path)
@@ -198,7 +266,13 @@ def cmd_eval(args: argparse.Namespace) -> None:
         "judge_version": None if args.retrieval_only else JUDGE_VERSION,
     }
     save_results(results, summary, out, config)
+    db = _db()
+    if db is not None:
+        run_id = db.save_eval_run(version, args.name, config, summary, results)
+        print(f"评测结果已写入 MySQL（run_id={run_id}）")
     print(format_summary(summary))
+    if _cache_report():
+        print(_cache_report())
     if plans:
         n_complex = sum(r.get("route", {}).get("type") == "complex" for r in results)
         print(f"\n路由：{n_complex}/{len(results)} 道题判为复杂问题，平均每题 {config['avg_chunks']} 条依据")
@@ -387,6 +461,38 @@ def cmd_latency(args: argparse.Namespace) -> None:
     print(f"  端到端耗时（检索加生成）：{fmt(t_all)}")
 
 
+def cmd_evaldb(args: argparse.Namespace) -> None:
+    """评测结果数据库：导入已有的 JSON 结果、列出评测、执行只读 SQL。"""
+    from datetime import datetime
+
+    db = _db()
+    if db is None:
+        sys.exit("需要先在 .env 里配置 MYSQL_URL")
+    s = get_settings()
+    if args.action == "import":
+        n = 0
+        for path in sorted((s.eval_dir / "results").glob("*/*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            version = data["config"].get("testset") or path.parent.name
+            db.save_eval_run(version, path.stem, data["config"], data["summary"], data["results"],
+                             created_at=datetime.fromtimestamp(path.stat().st_mtime))
+            n += 1
+        print(f"导入了 {n} 个评测结果文件")
+        return
+    if args.action == "runs":
+        sql = ("SELECT run_id, testset, name, split, n, ROUND(accuracy,3) AS acc, ROUND(evidence_recall,3) AS er, "
+               "rerank_model, top_k, route, answer_prompt, judge_version, created_at FROM eval_runs ORDER BY created_at")
+    else:
+        sql = args.sql or ""
+        if not sql.strip().lower().startswith(("select", "with", "show", "desc", "explain")):
+            sys.exit("这里只执行只读查询（SELECT、WITH、SHOW、DESC、EXPLAIN）")
+    cols, rows = db.query(sql)
+    print(" | ".join(cols))
+    for row in rows:
+        print(" | ".join("" if v is None else str(v) for v in row))
+    print(f"（{len(rows)} 行）")
+
+
 def cmd_evalcmp(args: argparse.Namespace) -> None:
     s = get_settings()
     version = args.testset or s.testset_version
@@ -415,6 +521,8 @@ def main() -> None:
     p = sub.add_parser("index", help="重建向量索引")
     p.add_argument("--limit", type=int, help="只索引前 N 篇文档，用于低成本试跑")
     p.add_argument("--bm25-only", action="store_true", help="只重建 BM25 索引，不重新向量化")
+    p.add_argument("--full", action="store_true", help="配置了 MySQL 时默认增量更新，加这个参数强制全量重建")
+    p.add_argument("--adopt", action="store_true", help="核对现有索引与当前切片一致后，写入 MySQL 切片清单（只需一次）")
     p.set_defaults(func=cmd_index)
 
     p = sub.add_parser("ask", help="单次提问")
@@ -474,6 +582,11 @@ def main() -> None:
     p.add_argument("--rerank", help="重排序模型，传空字符串表示不重排序")
     p.add_argument("--route", choices=("on", "off"), help="开关问题复杂度路由")
     p.set_defaults(func=cmd_latency)
+
+    p = sub.add_parser("evaldb", help="评测结果数据库（MySQL）：import 导入已有结果，runs 列出评测，sql 执行只读查询")
+    p.add_argument("action", choices=("import", "runs", "sql"))
+    p.add_argument("sql", nargs="?", help="action 为 sql 时要执行的查询")
+    p.set_defaults(func=cmd_evaldb)
 
     p = sub.add_parser("evalcmp", help="逐题对比两次评测结果：几题变好、几题变差")
     p.add_argument("base", help="作为基准的结果名")

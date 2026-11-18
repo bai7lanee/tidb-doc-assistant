@@ -40,6 +40,51 @@ tidb-rag ask "AUTO_RANDOM 有哪些使用限制？"
 
 去掉 `--limit` 即全量索引（约 1200 篇文档、1.9 万个切片，含发版说明）。`tidb-rag chat` 进入交互模式，`tidb-rag stats` 查看切片统计且不调用 API。
 
+## Redis 与 MySQL（可选）
+
+两者都只做“缓存”和“账本”，不参与检索排序和回答生成，所以不改变效果。不配置时项目照常运行；Redis 连不上时自动跳过缓存。
+
+| 组件 | 用途 | 代码 |
+|---|---|---|
+| Redis | 向量缓存：同一模型对同一段文本的向量只算一次，按双精度原样存取 | `src/tidb_rag/cache.py` |
+| MySQL `chunks`、`documents` | 切片清单：记录索引里每个切片的内容哈希，重建索引时只处理新增、改动和删除的切片 | `src/tidb_rag/db.py`、`index.sync_index` |
+| MySQL `eval_runs`、`eval_results` | 评测结果库：每次评测自动写入，JSON 文件照常保留 | `src/tidb_rag/db.py` |
+
+### 部署
+
+```bash
+docker run -d --name tidb-rag-redis -p 127.0.0.1:6379:6379 --restart unless-stopped -v tidb-rag-redis-data:/data redis:7.4 redis-server --appendonly yes --maxmemory 1gb --maxmemory-policy allkeys-lru
+```
+
+MySQL 用 root 执行 `scripts/mysql_init.sql`（先把其中的 `__PASSWORD__` 换成自己生成的密码），创建只能本机访问、只管 `tidb_rag` 库的账号，再在 `.env` 里填 `REDIS_URL` 和 `MYSQL_URL`。
+
+### 使用
+
+```bash
+tidb-rag index --adopt
+```
+
+已有索引时运行一次：逐条核对索引里存的正文和元数据与当前切片完全一致，才写入切片清单，同时把已有向量写进 Redis。之后 `tidb-rag index` 默认增量更新，`--full` 强制全量重建。
+
+```bash
+tidb-rag evaldb import
+```
+
+把 `eval/results/` 下已有的结果导入 MySQL。之后可以用 `tidb-rag evaldb runs` 列出评测，用 `tidb-rag evaldb sql "..."` 执行只读查询。例如“两遍一致变好、变差的题数”：
+
+```sql
+WITH r AS (
+  SELECT e.question_id, r.name, e.correct FROM eval_results e JOIN eval_runs r USING (run_id)
+  WHERE r.testset = 'v2' AND r.name IN ('rerank-qwen3-run1', 'rerank-qwen3-run2', 'rerank-k8-run1', 'rerank-k8-run2')
+), p AS (
+  SELECT question_id,
+         SUM(name LIKE 'rerank-qwen3-%' AND correct = 1) AS base_ok,
+         SUM(name LIKE 'rerank-k8-%' AND correct = 1) AS new_ok
+  FROM r GROUP BY question_id
+)
+SELECT SUM(base_ok = 0 AND new_ok = 2) AS stable_better, SUM(base_ok = 2 AND new_ok = 0) AS stable_worse FROM p;
+```
+
 ## 结构
 
 | 文件 | 作用 |
@@ -48,7 +93,10 @@ tidb-rag ask "AUTO_RANDOM 有哪些使用限制？"
 | `src/tidb_rag/loader.py` | 加载文档，解析 front matter，排除目录和模板 |
 | `src/tidb_rag/splitter.py` | 先按标题切，再按长度切，标题路径写回切片正文 |
 | `src/tidb_rag/index.py` | 向量模型与 Chroma 索引 |
-| `src/tidb_rag/retrieval.py` | 向量、BM25、混合三种检索器 |
+| `src/tidb_rag/retrieval.py` | 向量、BM25、混合三种检索器，重排序 |
+| `src/tidb_rag/routing.py` | 问题复杂度路由与子问题拆分 |
+| `src/tidb_rag/cache.py` | Redis 向量缓存 |
+| `src/tidb_rag/db.py` | MySQL 切片清单和评测结果库 |
 | `src/tidb_rag/chain.py` | 检索加生成的 LCEL 链 |
 | `src/tidb_rag/cli.py` | 命令行入口 |
 | `src/tidb_rag/eval/dataset.py` | 评测集读写，第一版的出题代码 |

@@ -67,6 +67,10 @@ class Settings(BaseSettings):
     route_per_query: int = 3  # 复杂问题里，原问题和每个子问题各取几条
     route_max_chunks: int = 8  # 复杂问题合并后最多给模型几条依据
 
+    # 可选的外部存储，不配置时项目照常运行（见 cache.py、db.py）
+    redis_url: str = ""  # 向量缓存，例如 redis://localhost:6379/0
+    mysql_url: str = ""  # 切片清单和评测结果，例如 mysql://user:pass@127.0.0.1:3306/tidb_rag
+
     # 评测：评测集和结果放在 eval/ 下并提交到 git，这样不同版本的指标可以对比
     eval_dir: Path = PROJECT_ROOT / "eval"
     eval_concurrency: int = 8
