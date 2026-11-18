@@ -57,6 +57,9 @@ class Settings(BaseSettings):
     # 默认 qwen3-rerank：开发集上答案正确率两遍平均从 0.792 提高到 0.847（gte-rerank-v2 基本没有效果）。
     rerank_model: str = "qwen3-rerank"
     rerank_candidates: int = 20  # 先取多少条候选交给重排序模型
+    # 回答提示词版本，见 chain.py 的 ANSWER_PROMPTS。v5 在真实问题上 0.520 -> 0.680，不可回答题保持全对
+    answer_prompt: str = "v5"
+
     # 问题复杂度路由（见 routing.py）：复杂问题拆成子问题分别检索。默认开启（项目决定）。
     # 实测：在 top_k=8 的基础上答案正确率 0.888，与不路由的 0.892 无显著差别；检索延迟中位数从 0.6s 增加到 2.7s。
     # 需要低延迟时可设 ROUTE=false

@@ -1,0 +1,3016 @@
+{
+  "config": {
+    "testset": "v2",
+    "split": "dev",
+    "docs_commit": "694518f808b52d2568ef60c31fa02da41acc6483",
+    "testset_docs_commit": "694518f808b52d2568ef60c31fa02da41acc6483",
+    "index_docs_commits": {
+      "vector": "694518f808b52d2568ef60c31fa02da41acc6483",
+      "bm25": "694518f808b52d2568ef60c31fa02da41acc6483"
+    },
+    "llm_model": "deepseek-flash",
+    "embed_model": "text-embedding-v4",
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "top_k": 8,
+    "retriever_mode": "hybrid",
+    "fetch_k": 20,
+    "rerank_model": "qwen3-rerank",
+    "rerank_candidates": 20,
+    "route": true,
+    "route_per_query": 3,
+    "route_max_chunks": 8,
+    "avg_chunks": 7.81,
+    "answer_prompt": "v4",
+    "types": [
+      "real",
+      "unanswerable_near",
+      "unanswerable_far"
+    ],
+    "judge_version": "v2"
+  },
+  "summary": {
+    "unanswerable_near": {
+      "n": 34,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "evidence_recall": null,
+      "correct": 1,
+      "judge_failed": 0
+    },
+    "unanswerable_far": {
+      "n": 11,
+      "hit": null,
+      "recall": null,
+      "mrr": null,
+      "evidence_recall": null,
+      "correct": 1,
+      "judge_failed": 0
+    },
+    "real": {
+      "n": 50,
+      "hit": 0.88,
+      "recall": 0.88,
+      "mrr": 0.713,
+      "evidence_recall": 0.78,
+      "correct": 0.6,
+      "judge_failed": 0
+    },
+    "all": {
+      "n": 95,
+      "hit": 0.88,
+      "recall": 0.88,
+      "mrr": 0.713,
+      "evidence_recall": 0.78,
+      "correct": 0.789,
+      "judge_failed": 0
+    }
+  },
+  "results": [
+    {
+      "id": "v2-0592",
+      "type": "unanswerable_near",
+      "question": "使用 NPoco 5.0 连接 TiDB 7.5，DatabaseFactory 中需要配置哪些 MySQL 连接字符串参数才能让分页查询走 TiDB 的 LIMIT 优化？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "develop/java-app-best-practices.md",
+        "ai/integrations/vector-search-integrate-with-llamaindex.md",
+        "develop/dev-guide-connection-parameters.md",
+        "ai/integrations/vector-search-integrate-with-langchain.md",
+        "ai/vector-search-get-started-using-python.md",
+        "develop/dev-guide-prepared-statement.md",
+        "develop/dev-guide-gui-mysql-workbench.md",
+        "develop/dev-guide-sample-application-java-spring-boot.md"
+      ],
+      "answer": "文档中没有这部分内容。当前提供的文档片段未涉及 NPoco（或 .NET 生态的 MySQL 连接器），也没有任何关于“分页查询走 TiDB LIMIT 优化”所需连接字符串参数的说明，因此无法给出 NPoco 5.0 `DatabaseFactory` 中应配置的具体参数。\n\n片段中仅有的相关通用原则（供参考，不能直接回答本问题）：\n\n- 若使用预处理语句，需在连接参数中配置 `useServerPrepStmts=true` 才能在 TiDB 服务端做语句预处理，否则默认只在客户端替换 `?` 后以文本发送 [3]；而 `prepStmtCacheSqlLimit`、`prepStmtCacheSize` 分别控制预处理语句最大大小（默认 256 字符）和最大缓存数量（默认 25 条），应按实际语句大小和数量配置 [6]。\n- 如果在公共网络发起连接，需要将 `useSSL` 改为 `true` 并启用 TiDB 客户端与服务端之间的加密传输 [1]。\n\n以上均为 Java JDBC 连接字符串的配置项，并非 NPoco 的配置方式，不能据此推断 NPoco `DatabaseFactory` 应填写的参数。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库未找到相关内容，并补充的相关信息也声明不能回答本问题，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0595",
+      "type": "unanswerable_near",
+      "question": "TiDB 有没有计划支持多主写入（multi-master），从根本上绕开单点写入瓶颈？目前内部是怎么权衡的？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "develop/dev-guide-optimize-sql-best-practices.md",
+        "dashboard/dashboard-key-visualizer.md",
+        "best-practices/high-concurrency-best-practices.md",
+        "best-practices/high-concurrency-best-practices.md",
+        "best-practices/high-concurrency-best-practices.md",
+        "faq/manage-cluster-faq.md",
+        "faq/manage-cluster-faq.md",
+        "best-practices/high-concurrency-best-practices.md"
+      ],
+      "answer": "文档中没有这部分内容：文档片段未涉及 multi-master 的规划，也未说明内部的权衡取舍或未来路线图。\n\n片段中只说明了与“写入瓶颈”相关的通用机制和原则，这些原则不能代替对规划问题的回答：\n\n- TiDB 以 Region 为单位对数据做范围切分，每个 Raft Group 由 Leader 负责该块数据的读写，Leader 由 PD 自动均匀调度到不同物理节点，以均分读写压力 [3]。\n- 只要业务上没有写入热点（例如没有 `AUTO_INCREMENT` 主键和单调递增索引），依靠这一架构，TiDB 就能线性扩展读写能力，适合高并发批量写入场景；写入热点是实际出现瓶颈的主要来源 [3]。\n- 容量方面，在 10 节点内，TiDB 写入能力（Insert TPS）随节点数基本以 40% 线性递增；读写流量都可以通过添加节点扩展 [7]。\n\n也就是说，片段给出的思路是“避免写入热点，并横向增加节点”，而不是多主写入；至于是否以及如何走向 multi-master，片段中没有依据。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库未涉及 multi-master 规划及内部权衡，仅补充相关通用机制且未冒充答案，符合不可回答题要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0596",
+      "type": "unanswerable_near",
+      "question": "TiDB 官方认证是否被中国信通院或人社部纳入职业资格目录？证书编号如何验真？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "certificate-authentication.md",
+        "develop/dev-guide-sample-application-aws-lambda.md",
+        "certificate-authentication.md",
+        "faq/tidb-faq.md",
+        "enable-tls-between-components.md",
+        "certificate-authentication.md",
+        "faq/high-reliability-faq.md"
+      ],
+      "answer": "文档中没有这部分内容。现有片段中没有任何关于 TiDB 官方认证是否被中国信通院或人社部纳入职业资格目录、以及证书编号验真方式的信息。\n\n片段中与此相关的只有一处通用说明：TiDB 提供开发者课程支持，并在考试后提供相应的资格认证 [2]。但这只是课程与认证的入口说明，不涉及职业资格目录认定或证书编号核验，因此无法据此回答你的问题。建议直接查阅该认证页面的官方说明或联系认证颁发方确认。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关信息，未给出具体答案，符合参考答案对不可回答题的要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 官方认证是否被中国信息通信研究院（信通院）纳入职业资格目录或相关认证体系？",
+          "TiDB 官方认证是否被人力资源和社会保障部（人社部）纳入国家职业资格目录？",
+          "TiDB 官方认证的证书编号如何验证真伪？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0597",
+      "type": "unanswerable_near",
+      "question": "TiKV coprocessor 的 Executor trait 必须实现哪些方法，handle_request 的返回类型具体是什么？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "glossary.md",
+        "tikv-configuration-file.md",
+        "tikv-overview.md",
+        "tikv-configuration-file.md",
+        "tiflash/monitor-tiflash.md",
+        "releases/release-1.0-ga.md",
+        "tiflash/monitor-tiflash.md",
+        "sql-statements/sql-statement-explain-analyze.md"
+      ],
+      "answer": "文档中没有这部分内容。你问的 `Executor` trait 方法签名和 `handle_request` 返回类型属于 TiKV 源码实现细节，给出的片段都没有涉及。\n\n片段中只有关于 Coprocessor 的通用说明：它是存储层（TiKV 或 TiFlash）中替 TiDB 分担下推计算的协处理机制，计算以 Region 为单位进行，一个 Coprocessor 请求不会处理超过一个 Region 的数据 [1][3]；配置层面只有 `readpool.coprocessor` 的线程池参数（如 `high-concurrency` 默认 CPU * 0.8）等通用项 [2][4]。这些信息无法回答 trait 方法与返回类型的问题，建议查阅 TiKV 源码及其 API 文档。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档中没有 Executor trait 方法及 handle_request 返回类型的内容，仅补充了相关通用说明，未给出具体答案，符合不可回答题要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0598",
+      "type": "unanswerable_near",
+      "question": "在 K8s 上用本地 SSD 跑 TiKV，磁盘 IO 利用率的告警阈值应该设百分之多少？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "troubleshoot-high-disk-io.md",
+        "tidb-performance-tuning-config.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "grafana-performance-overview-dashboard.md",
+        "tikv-configuration-file.md",
+        "tidb-troubleshooting-map.md"
+      ],
+      "answer": "文档中没有关于 K8s 环境 + 本地 SSD 场景下磁盘 I/O 利用率告警阈值的具体百分比，也没有给出 TiUP 预置 I/O 告警的默认阈值数值，因此无法给出确切数字。\n\n片段中只能提供以下相关通用信息，不能直接推导出这个阈值：\n\n- TiUP 默认部署的告警组件预置了 I/O 相关告警项，包括 `TiKV_write_stall`、`TiKV_raft_log_lag`、`TiKV_async_request_snapshot_duration_seconds`、`TiKV_async_request_write_duration_seconds`、`TiKV_raft_append_log_duration_secs`、`TiKV_raft_apply_log_duration_secs` [2]，但片段未列出它们的阈值。\n- 在容量规划上，`storage.io-rate-limit.max-bytes-per-sec` 用于限制每秒读/写磁盘的最大 I/O 字节数，文档建议该值设为磁盘的最佳 I/O 带宽，例如云盘厂商指定的最大 I/O 带宽 [1]。这属于限流配置，而不是告警阈值。\n- 写入密集型负载下，若压缩 I/O 占用大量磁盘带宽，可把 `rocksdb.rate-bytes-per-sec` 限制为磁盘最大吞吐量的 60% 左右（如磁盘吞吐 1 GiB/s 时约 `600MiB`）[3]，同样只是经验性限流比例，并非告警阈值。\n\n如需确定告警阈值，需要结合具体机型和压测结果另行评估，文档片段中未提供该数值。",
+      "correct": 1,
+      "judge_reason": "参考答案要求说明知识库中未找到相关内容，系统明确表示没有该阈值的具体百分比，并仅补充相关通用信息，未给出具体答案，符合要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0599",
+      "type": "unanswerable_near",
+      "question": "购买 TiDB Enterprise 永久授权时，一套 16 核生产集群的目录价和三年原厂支持费分别是多少？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "hardware-and-software-requirements.md",
+        "releases/release-1.0-ga.md",
+        "develop/dev-guide-troubleshoot-overview.md",
+        "develop/serverless-driver.md",
+        "ticdc/deploy-ticdc.md"
+      ],
+      "answer": "文档中没有这部分内容。提供的片段只涉及软硬件环境需求与配置推荐，例如 TiFlash 存算分离开发测试环境的 CPU、内存、存储要求 [1]，以及生产环境 TiCDC 的硬件推荐配置 [5]，均不包含 Enterprise 永久授权的目录价或原厂支持费用，因此无法据此回答价格问题。具体报价与支持费用需查阅官方商务渠道。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中未找到相关价格信息，未给出具体答案，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB Enterprise 永久授权（Perpetual License）一套 16 核生产集群的目录价是多少？",
+          "TiDB Enterprise 永久授权的三年原厂支持服务费如何计算、费用是多少？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0600",
+      "type": "unanswerable_near",
+      "question": "TiKV 有没有计划用 io_uring 替换现在基于 epoll 的 async I/O？这个改造打算放在哪个版本落地？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "releases/release-rc.1.md",
+        "tikv-overview.md",
+        "tikv-configuration-file.md",
+        "faq/sql-faq.md",
+        "releases/release-rc.3.md",
+        "releases/release-rc.4.md",
+        "troubleshoot-high-disk-io.md",
+        "releases/release-rc.2.md"
+      ],
+      "answer": "文档中没有这部分内容——片段中没有任何关于 io_uring、epoll 或异步 I/O 底层改造计划、目标版本的信息（这属于未来规划，片段未涉及）。\n\n只能补充片段里与 TiKV I/O 相关的通用原则，它们无法回答该问题：\n\n- TiKV 让同一节点的所有 Region 共用一个 RocksDB 实例存储数据，目的是把不同 Region 的写入合并到一次 I/O 中，因为随机 I/O 性能远低于顺序 I/O [2]。\n- 后台任务的写 I/O 可通过 `resource-control` 下的 `bg-write-io-floor` 保证最小写 I/O 速率（默认 `\"10MB\"`，单位字节/秒），避免 compaction 压力大时后台任务被完全饿死 [3]。\n- 若遇到 raft commit log 慢，可将 `[raftstore] raft-max-inflight-msgs`（默认 256）适度调大，例如 1024 [7]。\n\n如需确认版本规划，建议查阅对应版本的 Release Notes 或向社区确认；片段中无法得出该结论。",
+      "correct": 1,
+      "judge_reason": "系统明确表示知识库片段中未找到 io_uring、epoll 及版本规划的相关内容，未给出具体答案，仅补充相关 I/O 信息，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiKV 是否有计划用 io_uring 替换当前基于 epoll 的 async I/O",
+          "TiKV 的 io_uring async I/O 改造计划在哪个版本发布落地"
+        ]
+      }
+    },
+    {
+      "id": "v2-0601",
+      "type": "unanswerable_near",
+      "question": "AWS gp3 云盘把 IOPS 从 3000 调到 16000 之后，storage.io-rate-limit 该按什么比例跟着改？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tiflash/tiflash-configuration.md",
+        "best-practices/best-practices-on-public-cloud.md",
+        "best-practices/best-practices-on-public-cloud.md",
+        "releases/release-5.1.0.md",
+        "tikv-configuration-file.md"
+      ],
+      "answer": "**文档中没有这部分内容**：片段里没有给出 IOPS 与 `storage.io-rate-limit` 之间的换算比例，也没有 gp3 在 16000 IOPS 时对应的吞吐量数值，因此无法按“比例”推算。\n\n需要纠正一个前提：`storage.io-rate-limit.max-bytes-per-sec` 限制的是**每秒读写的 I/O 字节数（带宽）**，并非 IOPS；具体统计哪类 I/O，由 `mode` 决定（TiKV 当前只支持 `write-only`）[1][3]。所以，把该配置项与 IOPS 数值按比例挂钩，在文档中没有依据。\n\n片段中能提供的通用原则只有一条：该值应设为**磁盘的最佳 I/O 带宽**，例如云盘厂商指定的最大 I/O 带宽，默认值为 `\"0MiB\"`[1]。另外，AWS gp3 在 20 GB 规格下提供 3000 IOPS 和 125 MB/s 免费吞吐量[5][6]，这是唯一涉及的数值示例，但它不对应 16000 IOPS 的场景，不能直接用来回答你的问题。建议以 gp3 在该 IOPS 配置下厂商公布的最大吞吐量为准来设置，具体数值需查阅云厂商文档。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档未给出IOPS与storage.io-rate-limit的换算比例，未编造具体答案，仅补充相关背景，符合不可回答题要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0602",
+      "type": "unanswerable_near",
+      "question": "SQL 函数 TIDB_REGION_PEER_COUNT() 的参数和返回值是什么？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "daily-check.md",
+        "daily-check.md",
+        "auto-random.md",
+        "information-schema/information-schema-tidb-hot-regions.md",
+        "best-practices/high-concurrency-best-practices.md",
+        "information-schema/information-schema-tikv-region-peers.md",
+        "information-schema/information-schema-tidb-hot-regions-history.md",
+        "functions-and-operators/tidb-functions.md"
+      ],
+      "answer": "文档中没有关于 `TIDB_REGION_PEER_COUNT()` 这个函数的任何内容，因此无法根据现有片段回答它的参数和返回值。\n\n片段中只涉及另外两类相关内容，不能直接回答该问题：\n\n- 片段介绍了 `TIDB_DECODE_KEY` 等 TiDB 特有函数 [8]，但没有提到 `TIDB_REGION_PEER_COUNT()`。\n- 如果需要获取 Region 的 peer 数量，片段中提供的是通过系统表查询的方式：`TIKV_REGION_PEERS` 表提供单个 Region 各 peer 的详细信息（如是否为 learner、leader 等）[6]；也可以将 `TIKV_REGION_STATUS` 与 `TIKV_REGION_PEERS` 关联，按 `STORE_ID` 统计 `PEER_COUNT` [5]。这只是表查询方式，并非该函数的参数或返回值说明。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档中没有该函数内容、无法回答其参数和返回值，仅补充相关文档信息，未冒充答案，符合参考答案。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0604",
+      "type": "unanswerable_near",
+      "question": "为什么 TiKV 的 coprocessor 要长期维护一套 non-vectorized executor，而不是一次性全部向量化？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "glossary.md",
+        "tikv-overview.md",
+        "releases/release-3.0-ga.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "sql-statements/sql-statement-explain-analyze.md",
+        "releases/release-3.0.0-beta.1.md",
+        "releases/release-3.0.0-rc.1.md"
+      ],
+      "answer": "文档中没有这部分内容。片段只记录了向量化是分阶段逐步落地的（如 3.0.0-beta.1 把 TableScan 改为 Batch 方式向量化计算 [7]，rc.1 新增向量化 evaluation 框架和多种 batch 执行器 [8]，3.0 GA 重构计算框架实现向量化算子、表达式与聚合 [3]），只能说明演进是渐进的，无法解释为何长期保留一套 non-vectorized executor。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档中没有相关内容，并仅补充了向量化渐进落地的相关背景，未给出针对问题的具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0605",
+      "type": "unanswerable_near",
+      "question": "采购 TiDB 原厂 7×24 支持时，节假日和春节期间的响应是否降级？合同里如何约定？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "develop/dev-guide-troubleshoot-overview.md",
+        "releases/release-2.1.7.md",
+        "releases/release-1.0-ga.md",
+        "daily-check.md",
+        "develop/serverless-driver.md",
+        "releases/release-7.5.1.md",
+        "dr-secondary-cluster.md"
+      ],
+      "answer": "文档中没有这部分内容。片段不涉及原厂支持服务的采购、节假日响应时效或合同条款等商务信息，无法回答是否降级及如何约定。\n\n片段中仅有的相关通用说明是：遇到问题时可以先通过 [TiDB FAQ](/faq/faq-overview.md) 查找处理方法，若仍不能解决，可尝试 [TiDB 支持资源](/support.md) [7]。这属于技术支持渠道的指引，不能用于回答服务等级或合同约定问题，具体请以商务渠道和合同文本为准。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中未找到相关内容，未给出具体答案，并补充说明相关通用信息不能回答该问题，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 原厂 7×24 支持服务的响应时间 SLA 在法定节假日是否降级？",
+          "TiDB 原厂支持服务合同中关于响应时间、服务等级和节假日安排的条款是如何约定的？",
+          "春节期间 TiDB 原厂支持是否有特殊的响应安排或值班安排？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0606",
+      "type": "unanswerable_near",
+      "question": "TiDB 的 expression 包里 builtinCastRealAsInt 的 evalInt 实现遇到溢出时是怎么处理的？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "functions-and-operators/type-conversion-in-expression-evaluation.md",
+        "functions-and-operators/precision-math.md",
+        "functions-and-operators/cast-functions-and-operators.md",
+        "ticdc/ticdc-avro-checksum-verification.md",
+        "releases/release-2.1.12.md",
+        "functions-and-operators/cast-functions-and-operators.md",
+        "functions-and-operators/cast-functions-and-operators.md",
+        "functions-and-operators/cast-functions-and-operators.md"
+      ],
+      "answer": "文档中没有这部分内容：`builtinCastRealAsInt` 是 TiDB 源码中 `expression` 包里的内部实现细节，现有文档片段未涉及它的 `evalInt` 在浮点数转整数溢出时的具体处理逻辑（例如是饱和截断、返回 NULL 还是报错），因此无法据此回答。\n\n片段中只有一些相关的通用原则，但不能直接回答这个问题：TiDB 的 Cast 函数和操作符用于把一种数据类型的值转换成另一种类型，并支持 MySQL 8.0 提供的全部 Cast 函数和操作符 [3][7]；表达式求值中的类型转换与 MySQL 基本保持一致 [1]。这些只说明总体兼容性原则，具体到 `builtinCastRealAsInt` 的溢出分支仍需查阅源码或对应 PR。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档未涉及该内部实现细节、无法据此回答，符合参考答案要求的“未找到”处理。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0607",
+      "type": "unanswerable_near",
+      "question": "在 Kotlin Exposed 0.50.1 中连接 TiDB 8.1 时，如何为 Database.connect 配置 MySQL 方言并处理 JSON 列到 Exposed Json 类型的映射？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "develop/dev-guide-sample-application-java-hibernate.md",
+        "data-type-json.md",
+        "develop/dev-guide-third-party-tools-compatibility.md",
+        "functions-and-operators/json-functions.md",
+        "develop/dev-guide-sample-application-java-hibernate.md",
+        "functions-and-operators/json-functions/json-functions-create.md",
+        "develop/dev-guide-choose-driver-or-orm.md",
+        "develop/dev-guide-sample-application-java-hibernate.md"
+      ],
+      "answer": "文档中没有关于 Kotlin Exposed（包括 0.50.1 版本）的内容，因此无法给出 `Database.connect` 中方言配置和 JSON 列映射的具体做法。\n\n片段中只有一些相关但不足以回答该问题的通用信息：\n\n- 在 Java 生态中，由于 TiDB 与 MySQL 高度兼容，Hibernate 建议使用 `org.hibernate.dialect.MySQLDialect`，以获得更好的长期兼容性 [8]；JDBC 驱动按 MySQL 文档配置即可使用，v6.3.0 及以上建议使用 MySQL Connector/J 最新 GA 版本 [7]。这是 Hibernate/JDBC 的建议，并不能直接推及 Exposed 的方言选择。\n- 数据类型方面，TiDB 的 JSON 类型与 MySQL 存在个别行为差异（如二进制数据写入 JSON 时的类型标记）[2]，JSON 函数方面 TiDB 支持 MySQL 8.0 中的大部分 JSON 函数 [4]，创建 JSON 值的函数则支持 MySQL 8.0 提供的全部 [6]。这些只说明 TiDB 侧的 JSON 兼容情况，不涉及 Exposed 如何把 JSON 列映射为 `Json` 类型。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有 Kotlin Exposed 相关内容，无法给出具体配置和映射做法，仅补充相关但不冒充答案的信息，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "在 Kotlin Exposed 0.50.1 中如何调用 Database.connect 配置 MySQL 方言（MySQLDialect）与 JDBC 驱动、URL 参数来连接 TiDB 8.1？",
+          "在 Kotlin Exposed 0.50.1 中如何把 MySQL/TiDB 的 JSON 列映射为 Exposed 的 Json 类型（json 列类型注册、kotlinx.serialization 序列化、自定义 ColumnType 的写法）？",
+          "TiDB 8.1 与 MySQL JDBC 驱动（mysql-connector-j / MariaDB 驱动）在 JSON 类型和连接参数上的兼容性注意事项是什么？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0608",
+      "type": "unanswerable_near",
+      "question": "TiFlash 将来会不会把 DeltaTree 换成别的存储引擎，比如基于 LSM 的列存？当初选型时评估过哪些候选？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "faq/tidb-faq.md",
+        "wrong-index-solution.md",
+        "tiflash-deployment-topology.md",
+        "tiflash/tiflash-overview.md",
+        "glossary.md"
+      ],
+      "answer": "文档中没有这部分内容。现有片段只说明 TiFlash 引入了 DeltaTree 这一特殊结构来处理列存引擎的修改 [1]，以及 TiFlash 是 TiKV 的列存扩展、列存副本通过 Raft Learner 协议异步复制 TiKV 数据 [5]，并未涉及未来的存储引擎替换计划，也没有当初选型时评估过哪些候选方案的信息。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关内容，未给出未来替换计划或选型候选的具体答案，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiFlash 是否计划将来把 DeltaTree 存储引擎替换为其他存储引擎（例如基于 LSM 的列存）",
+          "TiFlash 当初为存储引擎选型时评估过哪些候选方案，选型理由是什么"
+        ]
+      }
+    },
+    {
+      "id": "v2-0610",
+      "type": "unanswerable_near",
+      "question": "TiKV 的 Storage trait 中 async_snapshot 返回的 Snapshot 类型定义在哪个 crate 里？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "grafana-tikv-dashboard.md",
+        "latency-breakdown.md",
+        "storage-engine/titan-overview.md",
+        "alert-rules.md",
+        "latency-breakdown.md",
+        "latency-breakdown.md",
+        "grafana-tikv-dashboard.md",
+        "tiup/tiup-mirror-reference.md"
+      ],
+      "answer": "文档中没有这部分内容。提供的片段只讲 TiKV 快照的监控指标和耗时拆解（如 `tikv_storage_engine_async_request_duration_seconds{type=\"snapshot\"}`、`get snapshot from rocksdb duration` [5]，以及 Snapshot 面板的 snapshot 速率、大小、KV 数等指标 [7]），不涉及 Storage trait 的源码、`async_snapshot` 的返回类型或该类型所属的 Rust crate，因此无法据此回答 crate 名称。\n\n如果关心的是快照耗时本身，片段给出的排查方向是：看 Storage 监控中的 storage async snapshot/write duration 判断 Raft 操作是否及时 [4]，快照总耗时可按 `tikv_raftstore_request_wait_time_duration_secs + tikv_raftstore_commit_log_duration_seconds + get snapshot from rocksdb duration` 拆解，其中从 RocksDB 取快照通常很快、可忽略 [5][2]。但这与类型定义所在的 crate 无关。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档中未找到相关内容，未给出具体 crate 名称，仅补充了相关监控信息，符合不可回答题的要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0613",
+      "type": "unanswerable_near",
+      "question": "使用 FineBI 6.0 连接 TiDB 7.5 时，JDBC 驱动需要设置哪些 sessionVariables 和 characterEncoding 参数才能让报表中文排序与 utf8mb4_general_ci 一致？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "faq/sql-faq.md",
+        "develop/dev-guide-third-party-tools-compatibility.md",
+        "faq/sql-faq.md",
+        "faq/upgrade-faq.md",
+        "faq/sql-faq.md",
+        "develop/dev-guide-sample-application-java-jdbc.md",
+        "faq/sql-faq.md",
+        "character-set-and-collation.md"
+      ],
+      "answer": "文档中没有 FineBI 6.0 或 `sessionVariables` 参数的相关内容，因此无法给出满足该需求的具体参数组合。\n\n与问题相关的通用原则（来自 TiDB 文档，但不能直接回答 FineBI 的配置方式）：\n\n- 从 TiDB v7.4 起，如果 JDBC URL 中未配置 `connectionCollation`，且 `characterEncoding` 未配置或配置为 `UTF-8`，连接排序规则取决于 JDBC 驱动版本，可能出现 `utf8mb4_bin`、`utf8mb4_general_ci` 或 `utf8mb4_0900_ai_ci` 等不同结果 [1][6][7]。\n- 如需固定某个连接的排序规则，文档建议在 JDBC URL 中显式配置 `connectionCollation` 参数（例如保持 `utf8mb4_bin`），而不是依赖客户端默认值 [1][3][4]。\n- 文档还提示：MySQL Connector/J 的默认排序规则保存在客户端内，可能与服务端不一致；规避方法是“在 TiDB 中手动设置排序规则，不要依赖客户端默认排序规则” [2]。\n\n以上片段只说明了排序规则由驱动/连接参数决定的通用机制，没有涉及 FineBI 6.0 的 `sessionVariables` 写法，也没有给出将连接排序规则设为 `utf8mb4_general_ci` 的完整参数示例，因此不能据此确定 FineBI 中应填写的具体参数。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库未找到 FineBI 6.0 或 sessionVariables 的相关内容，无法给出具体参数，并仅补充通用原则且声明不能回答该配置，符合不可回答题的处理要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0614",
+      "type": "unanswerable_near",
+      "question": "使用 jOOQ 3.19 生成 TiDB 8.1 的代码时，如何设置 org.jooq.meta.mysql.MySQLDatabase 以正确识别 AUTO_RANDOM 主键和聚簇索引？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "dm/dm-best-practices.md",
+        "auto-random.md",
+        "clustered-indexes.md",
+        "develop/dev-guide-third-party-support.md",
+        "auto-random.md",
+        "best-practices/high-concurrency-best-practices.md",
+        "clustered-indexes.md",
+        "mysql-compatibility.md"
+      ],
+      "answer": "文档中没有这部分内容：片段没有说明 jOOQ 3.19 的配置方式，也没有 `org.jooq.meta.mysql.MySQLDatabase` 的相关参数，因此无法据此给出识别 `AUTO_RANDOM` 主键和聚簇索引的设置方法。\n\n片段中仅有一些通用信息，不能直接回答该问题：\n\n- 第三方工具列表中 jOOQ 记录的是 v3.16.7（Open Source），并非 3.19 [4]。\n- `AUTO_RANDOM` 必须指定在 `BIGINT` 类型主键列上，且主键为 `NONCLUSTERED` 时不支持使用 `AUTO_RANDOM` [5]。\n- 判断主键是否为聚簇索引，可执行 `SHOW CREATE TABLE`、`SHOW INDEX FROM`，或查询 `information_schema.tables` 的 `TIDB_PK_TYPE` 列（结果为 `CLUSTERED` 或 `NONCLUSTERED`）[7][3]。\n\n这些只是一般识别/限制原则，不能推出 jOOQ 中应如何配置。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库未找到 jOOQ 配置方法，仅补充相关通用信息，未给出具体答案，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "jOOQ 3.19 的 org.jooq.meta.mysql.MySQLDatabase 如何读取 MySQL/TiDB 的主键信息，AUTO_RANDOM 主键列在 JDBC 元数据和 information_schema 中如何体现",
+          "在 TiDB 8.1 中如何查询表的主键是否为聚簇索引（information_schema.tables 的 tidb_pk_type 字段、SHOW INDEX 的 Clustered 列）",
+          "jOOQ 代码生成中如何继承或自定义 org.jooq.meta.mysql.MySQLDatabase（或 Database/MetaProvider）以扩展列、主键与索引的元数据识别逻辑"
+        ]
+      }
+    },
+    {
+      "id": "v2-0615",
+      "type": "unanswerable_near",
+      "question": "从 TiDB Community 版升级到 Enterprise 版，是否需要按历史数据量补缴授权费？具体补缴规则是什么？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "support.md",
+        "tiup/tiup-component-cluster-upgrade.md",
+        "faq/upgrade-faq.md",
+        "releases/versioning.md",
+        "upgrade-monitoring-services.md",
+        "smooth-upgrade-tidb.md",
+        "releases/versioning.md",
+        "upgrade-tidb-using-tiup.md"
+      ],
+      "answer": "文档中没有这部分内容——关于从社区版升级到企业版是否需要按历史数据量补缴授权费、以及具体补缴规则，片段中没有任何说明。\n\n片段中只提到：从 {{{ .company }}} 公司获取支持需要订阅 TiDB 企业版，社区用户则可以通过 AskTUG 论坛、Stack Overflow、GitHub issue 等渠道寻求帮助[1]。这只说明企业版与商业支持的对应关系，不能回答授权费补缴的问题，具体商务规则需向厂商咨询。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库片段中未找到授权费补缴相关内容，未给出具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0616",
+      "type": "unanswerable_near",
+      "question": "系统变量 tidb_enable_cascading_region_split 的默认值是多少？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "system-variables.md",
+        "tidb-configuration-file.md",
+        "system-variables.md",
+        "tikv-configuration-file.md",
+        "system-variables.md",
+        "system-variables.md",
+        "system-variables.md",
+        "tikv-configuration-file.md"
+      ],
+      "answer": "文档中没有这部分内容：提供的片段里没有出现 `tidb_enable_cascading_region_split` 这个系统变量，因此无法据此给出它的默认值。\n\n片段中涉及 Region 分裂/打散的变量只有 `tidb_wait_split_region_finish`（默认 `ON`）[1]、`tidb_wait_split_region_timeout`（默认 `300` 秒）[7]、`tidb_scatter_region`（默认 `\"\"`）[5] 和 `tidb_pre_split_regions`（默认 `0`）[3]，它们都不是你问的这个变量，不能用来推断答案。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库片段中没有该变量、无法给出默认值，符合参考答案要求，并未编造具体答案。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0619",
+      "type": "unanswerable_near",
+      "question": "为什么 TiKV 的 Raftstore 早期是单线程 poll，后来才做多线程？当时迟迟不做多线程的顾虑是什么？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "best-practices/massive-regions-best-practices.md",
+        "troubleshoot-cpu-issues.md",
+        "best-practices/massive-regions-best-practices.md",
+        "tidb-troubleshooting-map.md",
+        "tikv-configuration-file.md",
+        "tune-tikv-thread-performance.md",
+        "faq/manage-cluster-faq.md"
+      ],
+      "answer": "文档中没有这部分内容：片段未涉及 Raftstore 早期为何采用单线程、后来为何改为多线程的历史设计原因，也没有提到“当时迟迟不做多线程”的具体顾虑。\n\n片段中只能提供一些相关的通用信息，不能直接回答这个问题：\n\n- 从 v3.0 起，Raftstore 扩展为多线程，极大降低了 Raftstore 线程成为瓶颈的可能性；TiKV 默认将 `raftstore.store-pool-size` 设为 `2`，若 Raftstore 出现瓶颈可适当调高，但不建议设得过高，以免引入不必要的线程切换开销 [1][6]。\n- 文档还提醒：不建议为了提升写性能而盲目增大 Raftstore 线程池大小，否则可能适得其反，增加磁盘负担、导致性能变差 [6]。\n\n也就是说，片段只讲到“多线程化之后调参要谨慎”这一层面，属于当前版本的调优建议，并不涉及当初的设计取舍与顾虑。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库片段未涉及该设计历史与顾虑，不能直接回答，仅补充相关通用信息，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiKV Raftstore 早期为什么采用单线程 poll 的设计，单线程模型有哪些优势和原因？",
+          "TiKV Raftstore 迟迟不做多线程的顾虑是什么，多线程会带来哪些复杂性和风险？",
+          "TiKV Raftstore 后来转向多线程（如多线程 raftstore、Unified Read Pool、raftstore-v2）的动机和触发因素是什么？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0620",
+      "type": "unanswerable_near",
+      "question": "TiKV 的 txn_types 里 Lock 结构体的字段有哪些，to_bytes 用的是哪种编码？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "storage-engine/rocksdb-overview.md",
+        "tikv-configuration-file.md",
+        "troubleshoot-lock-conflicts.md",
+        "troubleshoot-lock-conflicts.md",
+        "grafana-tikv-dashboard.md",
+        "identify-expensive-queries.md",
+        "storage-engine/rocksdb-overview.md",
+        "ticdc/ticdc-open-protocol.md"
+      ],
+      "answer": "文档中没有这部分内容——没有任何片段涉及 TiKV 源码中 `txn_types` 的 `Lock` 结构体定义，也没有提到 `to_bytes` 使用哪种编码方式。\n\n片段中只能提供与“锁信息”相关的通用信息，但不能直接回答这个问题：\n\n- 锁在存储侧的落点是 kvdb 的 lock 列，用于存放悲观事务的悲观锁以及分布式事务一阶段 Prewrite 锁，事务提交后很快被删除，通常数据量很少（少于 1GB）[1]。\n- 当出现读写冲突时，TiKV 日志会打印锁的相关信息，包括 `primary_lock`（锁对应事务的 primary lock）、`lock_version`（事务 start_ts）、`key`（被锁的 key）、`lock_ttl`（锁的 TTL）、`txn_size`（锁所在事务在其 Region 的 key 数量）[4]。\n- lock CF 的 compact 触发大小由 `lock-cf-compact-bytes-threshold` 控制，默认 256MiB [2]。\n\n以上只是锁在存储与日志层面的表现，不涉及具体结构体字段和序列化编码，若需确认请查阅 TiKV 源码。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库未找到相关内容，且补充信息未冒充具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0621",
+      "type": "unanswerable_near",
+      "question": "腾讯云 CBS 高性能云盘挂载给 TiKV 后，fdatasync p99 到多少毫秒就该换成 ESSD 云盘？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "releases/release-1.0-ga.md",
+        "tikv-configuration-file.md",
+        "best-practices/best-practices-on-public-cloud.md",
+        "migration-tools.md",
+        "tidb-performance-tuning-config.md",
+        "hardware-and-software-requirements.md",
+        "check-before-deployment.md",
+        "best-practices/best-practices-on-public-cloud.md"
+      ],
+      "answer": "文档中没有这部分内容，也没有给出任何“fdatasync p99 达到多少毫秒就应更换云盘”的判定阈值，腾讯云 CBS 高性能云盘、ESSD 云盘等具体产品也不在片段范围内，因此无法给出你想要的毫秒数或更换标准。\n\n片段中只有几条通用原则，不能直接回答这个问题：[8] 说明 Raft Engine 在同步写入后会调用 `fdatasync()`，为 Raft Engine 分配专用磁盘可以减少平均队列长度、优化并稳定写入延迟，同时指出不同云厂商的磁盘在 IOPS 和 MBPS 上差异很大，应按负载选择磁盘类型和大小；[2] 提到 TiKV 的 `storage.io-rate-limit.max-bytes-per-sec` 应设为磁盘的最佳 I/O 带宽（例如云盘厂商指定的最大 I/O 带宽）。具体到“p99 多少毫秒换盘”，需要你结合自身负载的实测 I/O 特征自行判断。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关阈值，无法给出具体毫秒数，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0622",
+      "type": "unanswerable_near",
+      "question": "在 MikroORM 6.2 中为 TiDB 8.1 配置 MySqlDriver 时，如何设置 charset、collation 和 forceUtcTimezone 以正确处理 TIMESTAMP 列？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tidb-configuration-file.md",
+        "develop/java-app-best-practices.md",
+        "faq/sql-faq.md",
+        "configure-time-zone.md",
+        "system-variable-reference.md",
+        "develop/dev-guide-sample-application-python-django.md",
+        "tidb-configuration-file.md",
+        "develop/dev-guide-connection-parameters.md"
+      ],
+      "answer": "文档中没有 MikroORM（含 6.2 版本）或 MySqlDriver 配置项（charset、collation、forceUtcTimezone）的内容，因此无法给出针对 MikroORM 的具体配置写法。片段中只有与 TiDB 字符集、排序规则和时区处理相关的通用原则：\n\n- **字符集**：TiDB 侧应用连接通常使用 `utf8mb4`，例如 Django 连接配置中设置 `\"charset\": \"utf8mb4\"` [6]；Java JDBC 连接串使用 `characterEncoding=UTF-8` [2][3]。\n- **排序规则**：TiDB v7.4 及以上建议在 JDBC URL 中显式配置 `connectionCollation=utf8mb4_bin` [3]；`default_collation_for_utf8mb4` 是 TiDB 的系统变量，用于 utf8mb4 的默认排序规则 [5]。另有 `treat-old-version-utf8-as-utf8mb4` 开关，用于把旧表中的 utf8 字符集当成 utf8mb4，默认 `true` [1]。\n- **TIMESTAMP 与时区**：`TIMESTAMP` 和 `DATETIME` 值转换一律基于当前会话的 `time_zone` 处理；数据迁移时需特别注意主库和从库时区设置是否一致；使用夏令时时区时要注意时间戳可能不明确或不存在 [4]。TiDB 可直接从操作系统时区数据库读取时区数据文件 [4]。\n\n以上仅为连接 TiDB 时的通用字符集/排序规则/时区原则，不能直接推导出 MikroORM 6.2 中 `charset`、`collation`、`forceUtcTimezone` 三个选项应如何取值，需查阅 MikroORM 自身文档。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库未找到 MikroORM 6.2 相关配置内容，未给出冒充答案的具体配置，仅补充通用相关原则，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "在 MikroORM 6.2 的 MySqlDriver 中，连接 TiDB 8.1 时应如何配置 charset？",
+          "在 MikroORM 6.2 的 MySqlDriver 中，连接 TiDB 8.1 时应如何配置 collation？",
+          "在 MikroORM 6.2 的 MySqlDriver 中，应如何配置 forceUtcTimezone 以正确处理 TiDB 8.1 的 TIMESTAMP 列？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0626",
+      "type": "unanswerable_near",
+      "question": "在 XORM v1.3 中连接 TiDB 8.1，如何设置 Engine.SetMapper(core.SameMapper{}) 并处理 AUTO_RANDOM 主键插入后的回填？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "auto-random.md",
+        "develop/dev-guide-third-party-support.md",
+        "troubleshoot-hot-spot-issues.md",
+        "develop/dev-guide-sample-application-golang-sql-driver.md",
+        "auto-random.md",
+        "develop/dev-guide-paginate-results.md",
+        "auto-random.md",
+        "ticdc/ticdc-avro-checksum-verification.md"
+      ],
+      "answer": "文档中没有这部分内容。片段里只有 XORM 出现在 TiDB 支持的第三方工具列表中（xorm v1.3.1，支持等级 Full，TiDB 适配器 N/A，教程 N/A）[2]；`Engine.SetMapper(core.SameMapper{})` 的用法和 XORM 下 AUTO_RANDOM 主键回填的具体做法，在片段里都没有涉及，因此无法据此给出配置步骤。\n\n片段中唯一相关的是 TiDB 侧 AUTO_RANDOM 的通用原则，不能直接回答 XORM 的设置问题：\n\n- TiDB 生成的 AUTO_RANDOM 主键不再是自增主键，可以用 `LAST_INSERT_ID()` 获取上次分配的主键值 [3]，也可以使用 `SELECT last_insert_id()` [1]。\n- 插入时如果未显式指定 AUTO_RANDOM 列的值，TiDB 会自动生成随机值写入 [7]。\n\n至于如何在 XORM v1.3 中通过 `SetMapper` 或回填机制承接这些行为，需要查阅 XORM 自身文档。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中未找到 XORM 设置 SetMapper 和 AUTO_RANDOM 回填的具体内容，仅补充了相关通用信息，未冒充答案。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "XORM v1.3 中如何调用 Engine.SetMapper(core.SameMapper{}) 设置列名映射，需要哪些导入和配置？",
+          "TiDB 的 AUTO_RANDOM 主键在 INSERT 后如何获取并回填生成的主键值？",
+          "XORM v1.3 连接 TiDB 8.1 需要哪些驱动和连接字符串配置？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0627",
+      "type": "unanswerable_near",
+      "question": "TiDB 的 table/tables 包里 Table 结构体的 AddRecord 方法是怎么把行写入 membuffer 的，调用了哪个接口？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "dm/dm-open-api.md",
+        "dm/dm-open-api.md",
+        "ticdc/ticdc-avro-checksum-verification.md",
+        "ticdc/ticdc-avro-checksum-verification.md",
+        "ticdc/ticdc-avro-checksum-verification.md",
+        "dm/dm-open-api.md",
+        "dm/dm-open-api.md",
+        "ticdc/ticdc-avro-checksum-verification.md"
+      ],
+      "answer": "文档中没有这部分内容。提供的片段只涉及 DM OpenAPI 的接口返回码，以及 TiCDC 基于 Avro 的行数据 Checksum 校验（其中仅提到参考 TiDB 的 `rowcodec`、`binary_literal` 相关代码 [5][8]），没有任何关于 `table/tables` 包、`Table.AddRecord` 方法或 membuffer 写入接口的说明，因此无法据此回答该问题。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关内容，未给出具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0628",
+      "type": "unanswerable_near",
+      "question": "tiup ctl:v7.5.0 pd region split-check 子命令支持哪些参数？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-control.md",
+        "tikv-control.md",
+        "pd-control.md",
+        "tikv-control.md",
+        "pd-control.md",
+        "releases/release-2.0-rc.4.md",
+        "tikv-control.md",
+        "tikv-control.md"
+      ],
+      "answer": "文档中没有这部分内容：片段里没有关于 `pd region split-check` 子命令的任何说明，因此无法列出它支持哪些参数，也无法确认 v7.5.0 下的具体参数。\n\n片段中与“Region 分裂”相关的通用信息只能作为背景，不能直接回答这个问题：\n\n- PD Control 提供的是 `operator add split-region <region_id> --policy=approximate|scan`，用于将某个 Region 对半拆分；`scan` 通过扫描确定中间 key，更精确，`approximate` 通过 SST 统计信息估算，I/O 更少 [3]。\n- 查看子命令全部参数的通用做法在片段中只针对 tikv-ctl 给出：可运行 `tikv-ctl --help <subcommand>` [8]；这并非针对 `pd region split-check`。\n\n建议以实际版本中 PD Control 的 `--help` 输出为准。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关内容、无法列出参数，仅补充相关背景且未冒充答案，符合不可回答题的正确处理。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0629",
+      "type": "unanswerable_near",
+      "question": "TiDB 的 ddl 包里 DDL 结构体的 jobWorker 是通过哪个 delivery 接口拿到待执行 job 的？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "best-practices/ddl-introduction.md",
+        "mysql-schema/mysql-schema.md",
+        "best-practices/ddl-introduction.md",
+        "information-schema/information-schema-ddl-jobs.md",
+        "best-practices/ddl-introduction.md",
+        "sql-statements/sql-statement-admin-show-ddl.md",
+        "best-practices/ddl-introduction.md",
+        "best-practices/ddl-introduction.md"
+      ],
+      "answer": "文档中没有这部分内容，片段未涉及 TiDB 源码 `ddl` 包中 `DDL` 结构体或 `jobWorker` 的接口实现细节，因此无法回答具体是哪个 delivery 接口。\n\n片段中只有与 job 获取相关的通用原理，不能替代源码结论：DDL 请求会被封装成 DDL Job 并存入 KV 层的 Job 队列；收到通知的 worker 先判断自己是否为 DDL Owner，只有 Owner 角色才处理，非 Owner 直接退出；Owner 节点的 worker 通过定期检测机制检查是否有可执行的 Job [1][3]。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库片段未涉及该源码接口细节，无法回答，仅补充通用原理且未冒充具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0632",
+      "type": "unanswerable_near",
+      "question": "TiDB 原厂在中国大陆的售前咨询电话、区域销售负责人姓名和办公地址是什么？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "develop/dev-guide-sample-application-python-pymysql.md",
+        "develop/dev-guide-sample-application-nodejs-sequelize.md",
+        "develop/dev-guide-connect-to-tidb.md",
+        "releases/release-1.0-ga.md",
+        "develop/dev-guide-tidb-basics.md",
+        "faq/tidb-faq.md",
+        "develop/dev-guide-gui-mysql-workbench.md",
+        "command-line-flags-for-tidb-configuration.md"
+      ],
+      "answer": "文档中没有这部分内容——售前咨询电话、区域销售负责人姓名和办公地址都不在提供的片段中。\n\n片段里只给出了通用的求助与支持渠道：可以在 [AskTUG 论坛](https://pingkai.cn/tidbcommunity/forum/?utm_source=docs-cn-dev-guide) 提问、[提交 TiDB Cloud 工单](https://tidb.support.pingcap.com/servicedesk/customer/portals)，或[提交 TiDB 工单](/support.md) [1][2][3][5]；官方或社区支持入口见[获取支持](/support.md) [7]。这些渠道属于技术支持/社区答疑，不能直接回答售前电话、销售负责人和办公地址的问题，具体商务联系方式建议通过上述支持入口进一步咨询。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库片段中没有售前电话、销售负责人和办公地址，未编造具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0633",
+      "type": "unanswerable_near",
+      "question": "每天写入 20 亿行时序数据，raftstore.apply-pool-size 具体设多少合适？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "tiflash-deployment-topology.md",
+        "tune-tikv-thread-performance.md",
+        "minimal-deployment-topology.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "troubleshoot-high-disk-io.md"
+      ],
+      "answer": "文档中没有“每天写入 20 亿行时序数据”这种特定规模下 `raftstore.apply-pool-size` 的推荐取值。\n\n片段只能提供通用的配置原则，无法直接推出适合你场景的具体数值：\n\n- `apply-pool-size` 表示 Apply 线程池的大小，也就是该线程池中线程的数量；默认值为 2，可调整范围为 `[1, CPU * 10]`，调整时建议参考 TiKV 线程池调优文档 [1]。\n- 从故障排查角度看，如果 apply log 慢、`Thread CPU/apply cpu` 较高，可能是 `apply-pool-size` 配置过小；该片段给出的建议区间是 `[1, 5]`，并明确“不建议太大” [8]。\n- 另外，当 raftstore 线程或 StoreWriter 相关调优导致 Raft 日志增多时，需要相应考虑增加 Apply 线程数量 [3]。\n\n因此，这个具体数值需要结合你的 CPU 核数、apply CPU 使用率和 apply log duration 等监控指标实际测试确定；片段中没有按每日写入行数换算该参数的依据。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有该特定规模下的推荐取值，并仅补充通用配置原则，未冒充给出具体答案，符合不可回答题的要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0635",
+      "type": "unanswerable_near",
+      "question": "用阿里云抢占式实例跑 TiKV，节点被回收的实际概率大概多少，规避配置具体怎么写？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "schedule-replicas-by-topology-labels.md",
+        "best-practices/pd-scheduling-best-practices.md",
+        "tikv-configuration-file.md",
+        "online-unsafe-recovery.md",
+        "tidb-in-kubernetes.md",
+        "hybrid-deployment-topology.md",
+        "tikv-configuration-file.md"
+      ],
+      "answer": "文档中没有阿里云抢占式实例（含节点回收概率的具体数值）以及针对抢占式实例的规避配置，这部分无法根据现有文档作答。下面只补充文档里与“TiKV 节点故障、副本可用性”相关的通用原则，它们不能直接回答你问的概率和规避配置：\n\n- PD 默认处理 TiKV 节点故障的行为是：等待半小时（可通过 `max-store-down-time` 调整）后把节点置为 Down 并开始补副本；若确定节点故障不可恢复，可立即下线，让 PD 尽快补齐副本、降低数据丢失风险 [3]。\n- 多实例部署在同一物理机时，机器故障可能导致某个 Raft Group 丢失默认 3 副本中的 2 个而不可用；配置 host 级别 label（TiKV `server.labels` + PD `replication.location-labels: [\"host\"]`）可让副本分散到不同物理机，降低该风险 [7]。\n- 若节点已永久性损坏且可以容忍数据丢失，Online Unsafe Recovery 适用于恢复受影响数据的读写 [5]。\n\n需要说明：以上是通用的故障处置与副本分散原则，并不等价于对抢占式实例回收概率的估算，也不是抢占式实例的专门规避方案。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有回收概率和抢占式实例规避配置，未给出具体答案，仅补充通用相关原则且声明不能替代回答，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "阿里云抢占式实例（Spot Instance）被系统回收的触发机制和回收概率是如何说明的",
+          "使用 TiDB Operator 在 Kubernetes 上将 TiKV 节点调度到抢占式实例上的配置写法（nodeSelector、tolerations、亲和性、tidb-operator 相关参数）",
+          "TiKV 节点被回收时如何配置优雅下线与副本调度（terminationGracePeriodSeconds、PD 调度相关配置、多副本设置）以降低影响"
+        ]
+      }
+    },
+    {
+      "id": "v2-0636",
+      "type": "unanswerable_near",
+      "question": "TiKV 配置项 coprocessor.concurrent-task-batch-limit-v2 的默认值是多少？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md"
+      ],
+      "answer": "文档片段中没有 `coprocessor.concurrent-task-batch-limit-v2` 这个配置项的内容，因此无法给出它的默认值。\n\n片段中与 `coprocessor` 相关的配置有：`batch-split-limit`（默认值 10）[3]、`readpool.coprocessor` 下的 `high-concurrency`/`normal-concurrency`/`low-concurrency`（默认值均为 CPU * 0.8）[1][6][8]、`max-tasks-per-worker-high/normal/low`（默认值均为 2000）[4][5][7]，以及 `server.end-point-memory-quota`[2]，但这些都与 `concurrent-task-batch-limit-v2` 无关，不能回答该问题。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档片段中没有该配置项、无法给出默认值，符合参考答案要求的未找到结论。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0638",
+      "type": "unanswerable_near",
+      "question": "TiDB 的 kv 包里 tikvTxn 的 Commit 是怎么调用 twoPhaseCommitter 完成两阶段提交的？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "optimistic-transaction.md",
+        "tikv-overview.md",
+        "optimistic-transaction.md",
+        "pessimistic-transaction.md",
+        "troubleshoot-write-conflicts.md",
+        "pessimistic-transaction.md",
+        "tidb-storage.md",
+        "pessimistic-transaction.md"
+      ],
+      "answer": "文档中没有这部分内容：片段只描述了 TiDB 两阶段提交（2PC）在协议层面的流程，没有涉及 `kv` 包中 `tikvTxn`、`twoPhaseCommitter` 这些具体实现，也未包含它们之间的源码调用关系。\n\n片段中能提供的、与两阶段提交相关的通用流程如下，仅供参考，不能直接回答代码层面的调用问题：\n\n- 客户端发起 `COMMIT` 后，TiDB 从本次要写入的所有 Key 中选一个作为 Primary Key，然后向涉及的 TiKV 发起 prewrite 请求 [5]。\n- 所有 Key 都 prewrite 成功后，TiDB 向 PD 获取第二个全局唯一递增版本号作为 `commit_ts` [1][5]。\n- TiDB 向 Primary Key 所在的 TiKV 发起第二阶段提交，TiKV 检查数据合法性并清理 prewrite 留下的锁；TiDB 收到成功后向客户端返回提交成功，并异步清理本次事务遗留的锁信息 [1][5]。\n- 悲观事务模式则是在上述两阶段提交之前，先增加一个 Acquire Pessimistic Lock 阶段，即修改数据时先向 TiKV 加悲观锁并持久化，COMMIT 时再执行与乐观事务一样的两阶段提交 [4][6]。\n\n这些内容说明的是 2PC 各阶段的顺序和职责，属于协议描述；至于 `tikvTxn.Commit` 如何构造并驱动 `twoPhaseCommitter` 的代码细节，需要查阅源码或其他资料。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库片段未包含 tikvTxn 与 twoPhaseCommitter 的具体实现及调用关系，仅补充了相关协议流程并声明不能回答代码调用问题，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0639",
+      "type": "unanswerable_near",
+      "question": "TiCDC 启动参数 --snapshot-consistency-level 支持哪些取值，默认是哪个？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "ticdc/ticdc-changefeed-config.md",
+        "ticdc/ticdc-sink-to-mysql.md",
+        "ticdc/ticdc-open-api-v2.md",
+        "ticdc/ticdc-changefeed-config.md",
+        "dumpling-overview.md",
+        "ticdc/ticdc-server-config.md",
+        "ticdc/ticdc-server-config.md",
+        "ticdc/ticdc-server-config.md"
+      ],
+      "answer": "文档中没有 `--snapshot-consistency-level` 这个 TiCDC 启动参数的内容，因此无法给出它的取值和默认值。\n\n片段中相关但不同的内容是：\n\n- 一致性选项 `--consistency <consistency level>` 属于 **Dumpling** 导出工具，可选值为 `flush`、`snapshot`、`lock`、`none`、`auto`，默认 `auto`；这与 TiCDC 启动参数无关，不能用来回答本问题 [5]。\n- TiCDC 侧的一致性是在 **Changefeed 配置** 中通过 `consistent.level` 设置，可选值 `\"none\"`、`\"eventual\"`，默认 `\"none\"`，且只有下游为数据库并开启 redo log 时才生效 [1][2]；OpenAPI v2 中对应字段为 `level` [3]。这些也不是启动参数。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有该启动参数，无法给出取值和默认值，并仅补充相关但不同内容，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0640",
+      "type": "unanswerable_near",
+      "question": "为什么 TiDB 的 Chunk 内存格式用列式而不是行式？这个设计当时有哪些备选方案，为什么被否掉了？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tiflash/tiflash-overview.md",
+        "develop/dev-guide-proxysql-integration.md",
+        "system-variables.md",
+        "tidb-lightning/tidb-lightning-glossary.md",
+        "faq/manage-cluster-faq.md",
+        "system-variables.md",
+        "system-variable-reference.md",
+        "tidb-computing.md"
+      ],
+      "answer": "文档中没有这部分内容，片段也无法确认“TiDB 的 Chunk 内存格式采用列式而非行式”这一前提，更没有涉及当时的备选方案及否决原因。\n\n片段仅提到 `tidb_enable_chunk_rpc` 用于设置是否启用 Coprocessor 的 Chunk 数据编码格式 [3]，以及 `tidb_max_chunk_size` 用于设置执行过程中 chunk 的最大行数并影响查询内存 [6]；这些都不能回答 Chunk 内存格式为何这样选型。另 [1] 说的是 TiFlash 列存/TiKV 行存在查询中的自动选择，并非 Chunk 内存格式设计。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关内容、无法确认前提并指出片段不能回答该问题，仅补充了相关但不冒充答案的信息，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 的 Chunk 内存格式为什么采用列式布局而不是行式布局，列式布局带来哪些优势",
+          "TiDB Chunk 列式内存格式在设计时考虑过哪些备选方案",
+          "TiDB Chunk 设计中被评估的备选方案为什么被否决或放弃"
+        ]
+      }
+    },
+    {
+      "id": "v2-0641",
+      "type": "unanswerable_far",
+      "question": "Redis 的 AOF 重写是怎么触发的？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tiflash/tiflash-spill-disk.md",
+        "storage-engine/titan-overview.md",
+        "tune-tikv-memory-performance.md",
+        "auto-increment.md"
+      ],
+      "answer": "文档中没有这部分内容。提供的片段只覆盖 TiKV 配置文件参数（如 RocksDB 的 L0 文件数触发 compaction/写入流控）、TiFlash 算子落盘、Titan GC 以及 TiDB 的 `AUTO_INCREMENT` 缓存等，均不涉及 Redis 或 AOF 重写机制，因此无法据此回答触发条件。\n\n如果你实际想了解的是 TiKV 中类似的\"后台重写/回收何时触发\"，片段里相关的是 Titan GC 的 `discardable-ratio`（blob file 中无用数据比例超过阈值时触发 GC 重写）[4][6]，但这与 Redis AOF 重写不是同一机制。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库未找到 Redis AOF 重写相关内容，未给出具体答案，补充的 TiKV 信息也明确与 Redis AOF 无关。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0642",
+      "type": "unanswerable_far",
+      "question": "MongoDB 分片集群的 chunk 迁移由哪个组件负责？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "dm/dm-arch.md",
+        "faq/tidb-faq.md",
+        "dm/dm-arch.md",
+        "dm/dm-glossary.md",
+        "tidb-lightning/tidb-lightning-glossary.md",
+        "br/br-log-architecture.md",
+        "generate-self-signed-certificates.md",
+        "dm/feature-shard-merge-pessimistic.md"
+      ],
+      "answer": "文档中没有这部分内容。你问的是 MongoDB 分片集群的 chunk 迁移机制，而提供的文档片段只涉及 TiDB 生态产品，不包括 MongoDB 或其他第三方产品的组件职责或用法。\n\n片段中唯一与“chunk”相关的是 TiDB Lightning 术语表里的 Chunk，它指“一段连续的源数据，通常相当于数据源中的单个文件”，并且“如果单个文件太大，TiDB Lightning 可以将单个文件拆分成多个文件块” [5]。但这里的 Chunk 只是导入数据时的文件切分单位，与 MongoDB 分片集群的 chunk 迁移没有关系，因此这条片段不能用来回答你的问题。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库未找到 MongoDB chunk 迁移相关内容，并解释现有片段仅涉及 TiDB，未给出具体答案，符合不可回答题要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0644",
+      "type": "unanswerable_far",
+      "question": "PostgreSQL 的 autovacuum 触发阈值怎么计算？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tiflash/tiflash-spill-disk.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "faq/sql-faq.md",
+        "tikv-configuration-file.md"
+      ],
+      "answer": "文档中没有这部分内容：PostgreSQL 的 autovacuum 属于其他产品，所给片段里没有它的触发阈值计算公式。\n\n片段中只提供了 TiDB 自身的类似机制的原理，不能用来回答 PostgreSQL 的问题。例如，TiDB 的 `auto analyze` 在表或分区的单个分区达到 1000 条记录、且（修改数/当前总行数）比例大于 `tidb_auto_analyze_ratio`（默认 `0.5`）时触发 [7]；TiKV 的 GC 与自动 compaction 也有各自独立的阈值配置（如 `gc.ratio-threshold` 默认 `1.1` [1]，`gc.auto-compaction` 下的 tombstone/冗余行数与占比阈值 [2][3][5][6]）。这些都是 TiDB 的机制，与 PostgreSQL autovacuum 的阈值计算没有对应关系。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档中没有 PostgreSQL autovacuum 触发阈值的内容，未给出具体答案，补充的 TiDB 信息不冒充答案。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0646",
+      "type": "unanswerable_far",
+      "question": "ClickHouse 的 MergeTree 引擎什么时候合并 part？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "table-attributes.md",
+        "table-attributes.md",
+        "system-variables.md",
+        "tidb-lightning/tidb-lightning-glossary.md",
+        "choose-index.md",
+        "explain-joins.md",
+        "choose-index.md",
+        "system-variable-reference.md"
+      ],
+      "answer": "文档中没有这部分内容。你问的是 ClickHouse MergeTree 引擎的 part 合并时机，这类第三方数据库引擎的内部机制不在提供的文档片段里，因此我无法据此回答。\n\n提供的片段只涉及 TiDB 自身的 Region 合并控制：例如，可以通过表或分区的 `merge_option` 属性（`deny` 或 `allow`）控制 Region 是否合并，并且还要结合 PD 的 `split-merge-interval` 参数来判断合并时机 [1][2]。这属于 TiDB Region 调度的通用原则，与 ClickHouse 的 part 合并是不同系统的不同机制，不能直接用来回答你的问题。\n\n如果你的实际目标是排查或控制 TiDB 中 Region 的合并行为，请告诉我，我可以按上述属性帮你梳理具体做法。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档中没有 ClickHouse MergeTree part 合并相关内容，未给出具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0647",
+      "type": "unanswerable_far",
+      "question": "Oracle RAC 的缓存融合是怎么工作的？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "coprocessor-cache.md",
+        "coprocessor-cache.md",
+        "glossary.md",
+        "performance-tuning-practices.md",
+        "cached-tables.md",
+        "coprocessor-cache.md",
+        "coprocessor-cache.md",
+        "coprocessor-cache.md"
+      ],
+      "answer": "文档中没有关于 Oracle RAC 缓存融合的内容，因此无法根据这些片段说明它的工作原理。\n\n这些片段只涉及 TiDB 自身的缓存机制，例如下推计算结果缓存和缓存表，与 Oracle RAC 的缓存融合不是同一类机制，不能用来回答这个问题。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关内容，未给出具体答案。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0648",
+      "type": "unanswerable_far",
+      "question": "HBase 的 major compaction 和 minor compaction 有什么区别？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "sql-statements/sql-statement-alter-table-compact.md",
+        "tikv-configuration-file.md",
+        "pd-configuration-file.md",
+        "pd-configuration-file.md",
+        "garbage-collection-configuration.md"
+      ],
+      "answer": "文档中没有这部分内容。HBase 的 major/minor compaction 属于第三方产品机制，这些片段不涉及，无法据此回答二者的区别。\n\n片段中只有 TiDB 自身与 compaction 相关的通用配置，例如 TiKV 的 `compaction-style`（可选 \"level\"、\"universal\"、\"fifo\"，默认 \"level\"）[1]、最大 compaction 任务并发数 `max-compactions`（0 表示不限制）[3]，以及 PD 元信息数据库的自动压缩模式和周期 [4][5]；这些都无法用来说明 HBase 的 compaction 分类。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库未找到 HBase compaction 相关内容，并补充了相关但不冒充答案的文档信息，符合不可回答题的要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "HBase 的 major compaction 是什么，它的触发条件和作用是什么？",
+          "HBase 的 minor compaction 是什么，它的触发条件和作用是什么？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0649",
+      "type": "unanswerable_far",
+      "question": "Python 的 GIL 在什么情况下会释放？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-lock-tables-and-unlock-tables.md",
+        "sql-statements/sql-statement-lock-tables-and-unlock-tables.md",
+        "status-variables.md",
+        "glossary.md",
+        "faq/manage-cluster-faq.md",
+        "system-variable-reference.md",
+        "pd-control.md",
+        "troubleshoot-cpu-issues.md"
+      ],
+      "answer": "文档中没有这部分内容。这些片段只涉及 TiDB 的表锁释放（[1][2]）、TiKV 的垃圾回收（GC）术语和相关状态变量（[3][4][7]）等，均与 Python 的 GIL 无关，不能用来回答 GIL 何时释放的问题。",
+      "correct": 1,
+      "judge_reason": "系统明确说明文档中没有相关内容，未给出具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0650",
+      "type": "unanswerable_far",
+      "question": "React 的 useEffect 清理函数什么时候执行？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tiup/tiup-component-dm-prune.md",
+        "tiup/tiup-component-cluster-prune.md",
+        "tiup/tiup-component-management.md",
+        "develop/dev-guide-time-to-live.md",
+        "functions-and-operators/utility-functions.md",
+        "tidb-scheduling.md",
+        "ticdc/ticdc-faq.md",
+        "tiup/tiup-command-clean.md"
+      ],
+      "answer": "文档中没有这部分内容。你问的是 React 的 `useEffect` 清理函数（前端框架）的执行时机，而提供的片段全部是 TiDB 相关文档，其中命中的“清理”都是数据库运维或数据过期删除，例如 `tiup clean` 清理组件实例 [3][8]、TTL 定期删除过期数据 [4]，与 React 的 `useEffect` 无关，因此不能用来回答这个问题。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关内容，并用提供的 TiDB 文档片段解释无法回答，符合不可回答题的要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0651",
+      "type": "unanswerable_far",
+      "question": "Git rebase 和 merge 有什么区别？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "dm/shard-merge-best-practices.md",
+        "br/use-br-command-line-tool.md",
+        "tiup/tiup-command-mirror-merge.md",
+        "tiup/tiup-command-mirror-merge.md",
+        "br/br-snapshot-manual.md",
+        "tiup/tiup-command-mirror-merge.md",
+        "ai/examples/rag-with-pytidb.md",
+        "glossary.md"
+      ],
+      "answer": "文档中没有这部分内容。\n\n片段中出现的“merge”都是 TiDB 生态内的概念，与 Git 无关，例如 `tiup mirror merge` 用于合并镜像 [3][4]、分表合并迁移中的自增主键冲突处理 [1]、以及查询优化中的 Index Merge [8]。这些内容不能用来解释 Git rebase 和 merge 的区别，因此这个问题无法依据现有片段作答。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关内容，并指出片段中的 merge 与 Git 无关，符合参考答案要求。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "Git rebase 的作用是什么，如何使用？",
+          "Git merge 的作用是什么，如何使用？",
+          "Git rebase 和 Git merge 在处理提交历史记录上有什么差异？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0654",
+      "type": "unanswerable_far",
+      "question": "ZooKeeper 的 ZAB 协议如何选主？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "glossary.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "scheduling-configuration-file.md",
+        "faq/manage-cluster-faq.md",
+        "multi-data-centers-in-one-city-deployment.md"
+      ],
+      "answer": "文档中没有这部分内容。片段只涉及 TiDB 自身组件（PD、TiKV）使用的 Raft 协议，没有关于 ZooKeeper 或 ZAB 协议选主机制的说明。\n\n片段中唯一相关的是通用原则：Raft 遵循多数派协议，某成员获得大多数投票才会转变为 leader [8]；TiKV 中副本处于无主状态时，大约经过 `raft-base-tick-interval * raft-election-timeout-ticks` 的时间后发起选举 [4]，Follower 会在 Leader 失效时参与选举产生新 Leader [2]。但这些只是 TiKV 的 Raft 实现细节，不能用来回答 ZAB 如何选主。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有 ZooKeeper/ZAB 选主相关内容，未编造具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0655",
+      "type": "unanswerable_far",
+      "question": "Cassandra 的一致性级别 QUORUM 是怎么计算的？",
+      "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。",
+      "gold_sources": [],
+      "retrieved_sources": [
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "tikv-configuration-file.md",
+        "dumpling-overview.md",
+        "tikv-configuration-file.md"
+      ],
+      "answer": "文档中没有这部分内容。提供的片段只涉及 Dumpling 导出数据时的一致性级别（`flush`、`snapshot`、`lock`、`none`、`auto`）以及 TiKV 的 `consistency-check-method` 配置 [7][8]，均与 Cassandra 的 QUORUM 计算方式无关，无法据此回答该问题。",
+      "correct": 1,
+      "judge_reason": "系统明确说明知识库中没有相关内容，未给出具体答案，符合参考答案要求。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0656",
+      "type": "real",
+      "question": "TABLE_STORAGE_STATS 里的数据大小我理解是压缩前的数据量大小，对吗？每张表压缩后的大小在哪里可以取到？",
+      "reference": "TABLE_STORAGE_STATS 提供由 TiKV 存储的表大小信息；TiKV 会压缩数据，所以其中的大小不是压缩前数据量。每张表压缩后大小可看 FAQ 查询中的 Disk_Size：Approximate_Size 是压缩前单副本估算值，Disk_Size 是压缩后表大小，由 Approximate_Size 结合 store_size_amplification 估算。",
+      "gold_sources": [
+        [
+          "information-schema/information-schema-table-storage-stats.md",
+          "faq/manage-cluster-faq.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/manage-cluster-faq.md",
+        "information-schema/information-schema-table-storage-stats.md",
+        "information-schema/information-schema-table-storage-stats.md",
+        "faq/manage-cluster-faq.md",
+        "information-schema/information-schema-table-storage-stats.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：** 文档片段没有说明 `TABLE_STORAGE_STATS.TABLE_SIZE` 是压缩前还是压缩后的数据量，因此无法确认你“它是压缩前数据量”的理解；片段中只说明它是“数据量大小，单位 MiB”，并且是 TiKV 存储引擎存储的表大小信息 [2][5]。压缩后的大小不在 `TABLE_STORAGE_STATS` 里，需要用 FAQ 中的查询以估算方式得到 [1][4]。\n\n**分点说明：**\n\n1. **`TABLE_STORAGE_STATS.TABLE_SIZE` 的含义**：片段只列出它表示“数据量大小，单位 MiB”，以及该表提供“由存储引擎 (TiKV) 存储的表大小信息”；没有提到压缩前或压缩后的字样 [2][5]。因此你的理解在片段中没有依据，不能确认。\n\n2. **每张表压缩后的大小**：`TABLE_STORAGE_STATS` 的字段中只有 `TABLE_SIZE`、`TABLE_KEYS`、`REGION_COUNT` 等，没有压缩后大小字段 [2][3]。要取压缩后大小，可以使用 FAQ 里“预估一张表大小”的查询，该查询会输出 `Disk_Size` 字段 [4]：\n   - `Approximate_Size` = 压缩前表的单副本大小，且是估算值、并非准确值 [1]；\n   - `Disk_Size` = 压缩后表的大小，由 `Approximate_Size` 和 `store_size_amplification` 估算得出 [1]；\n   - `store_size_amplification` 是集群压缩比的平均值，可用 `SELECT * FROM METRICS_SCHEMA.store_size_amplification;` 查询，或查看 Grafana **PD - statistics balance** 面板各节点的 `Size amplification` 指标，再取所有节点的平均值 [1]。\n\n   也就是说，得到的“压缩后大小”是用**集群平均压缩比**换算出的估算值，不是逐表的精确压缩后大小 [1]。",
+      "correct": 0,
+      "judge_reason": "第一问参考答案明确 TABLE_STORAGE_STATS 中的大小不是压缩前数据量，系统却表示无法确认，未给出正确结论；第二问虽答出 Disk_Size 估算方式，但关键结论缺失。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "INFORMATION_SCHEMA.TABLE_STORAGE_STATS 表中的 TABLE_SIZE 字段表示的是压缩前的数据量还是压缩后的数据量？",
+          "在 TiDB 中如何查询每张表压缩后的数据大小（例如通过 TiKV 的 region 统计信息或监控指标）？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0658",
+      "type": "real",
+      "question": "想请教一下有什么方式可以更快地从 TiDB 删除数据？目前的 query 删除 50,000 行需要 40-50s，非常慢。",
+      "reference": "大量删除可分批循环：用 DELETE ... WHERE ... LIMIT 5000，以 Affected Rows == 0 结束，并细化 WHERE（主键/强过滤索引）；一次删太多会因残留删除标记影响后续 DELETE。也可用窗口函数 row_number() 按主键分页，算出每页 start_key/end_key，再用 WHERE id BETWEEN ... 删除。大批量可用批量删除；非事务批量删除性能提升明显但不可回滚。",
+      "gold_sources": [
+        [
+          "faq/migration-tidb-faq.md",
+          "develop/dev-guide-delete-data.md",
+          "best-practices/tidb-best-practices.md",
+          "develop/dev-guide-paginate-results.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "best-practices/tidb-best-practices.md",
+        "faq/migration-tidb-faq.md",
+        "develop/dev-guide-delete-data.md",
+        "develop/dev-guide-delete-data.md",
+        "garbage-collection-overview.md",
+        "faq/sql-faq.md",
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "ai/quickstart-via-python.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：** 删除 50,000 行这种量级不建议用单条 `DELETE` 一次删完，应拆成小批量循环删除，并尽量细化 `WHERE` 条件（走主键或强过滤索引）。另外，如果是整表清空，或分区表的历史数据，用 `TRUNCATE` / `DROP PARTITION` 会快得多。\n\n依据和做法如下：\n\n1. **分批循环删除，每批 5000 行左右**\n   删除大量数据时，建议使用 `DELETE FROM t WHERE xx LIMIT 5000`（`xx` 尽量加上强过滤索引列，或直接用主键范围，如 `id >= 5000*n+m AND id <= 5000*(n+1)+m`），在循环中执行，并用 `Affected Rows == 0` 作为循环结束条件，从而避免触发事务大小限制 [2]。官方文档也说明，需要删除数万行或更多时，应使用迭代方式每次只删一部分，直到全部删完，因为 TiDB 单个事务大小有上限（`txn-total-size-limit`，默认 100MB）[3][4]。你一次删除 5 万行容易碰到这个上限，同时承担较大的事务开销，改成每批 5000 行循环即可显著改善。\n\n2. **进一步细化 `WHERE` 条件**\n   如果一次删除的数据量很大，简单的“从前往后扫”循环会越来越慢：前面的删除会残留删除标记（后续由 GC 清理），影响后面的 `DELETE` [1][2]。所以建议把 `WHERE` 条件细化，例如按时间分段：\n\n   ```sql\n   for i from 0 to 23:\n     while affected_rows > 0:\n       delete from t where insert_time >= i:00:00 and insert_time < (i+1):00:00 limit 5000;\n       affected_rows = select affected_rows()\n   ```\n\n   也就是把大块数据拆成小块删除，避免前面的删除语句影响后面的删除语句 [1]。\n\n3. **删除全表数据不要用 `DELETE`**\n   如果需要删除表内所有数据，请改用 `TRUNCATE` 语句 [4]。\n\n4. **大批量删除可考虑非事务批量删除**\n   在需要大批量删除数据的场景下，非事务批量删除对性能提升十分明显；但它会丢失删除的事务性，**无法回滚**，需要谨慎选择 [4]。\n\n5. **分区表场景可用 `DROP PARTITION` 或 TTL**\n   对分区表，可以用 TTL 或手动 `DROP PARTITION` 清理历史数据；测试结果表明 `DROP PARTITION` 通常执行更快、资源消耗更少，更适合大规模数据集和频繁清理任务 [7]。\n\n6. **删除后如果查询变慢**\n   删除大量数据后会残留很多无用 key，影响查询效率，可以尝试开启 Region Merge [6]。\n\n补充一点写入侧的通用原则：TiDB 建议每个事务行数不超过 200 行、单行小于 100k，Insert/Update/Delete 都通过分 Batch 或加 Limit 限制 [1]——这说明“小批量 + 循环”是 TiDB 处理大批量变更的通用思路，也适用于你的删除场景。",
+      "correct": 1,
+      "judge_reason": "系统给出了分批 LIMIT 5000 循环、以 Affected Rows==0 结束、细化 WHERE/主键范围、残留删除标记影响后续 DELETE 以及非事务批量删除等核心建议，与参考答案一致；未提窗口函数分页属可选补充方式，不构成错误。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0659",
+      "type": "real",
+      "question": "用了 TiDB 还需要分表吗？在什么情况下要分表？听说 TiDB 单表不建议超过 200G，表太大建索引会很麻烦，是这样吗？有没有别的处理方式？",
+      "reference": "TiDB 面向 MySQL 单台容量限制被迫分库分表的场景；DM 支持并推荐将上游分库分表合并到下游 TiDB 同一张表。大规模数据写入或归档可提前用分区表规划。TiDB 支持在线 DDL，不阻塞 DML；添加索引需回填，耗时取决于表大小并消耗额外资源，影响可调。",
+      "gold_sources": [
+        [
+          "faq/manage-cluster-faq.md",
+          "dm/dm-best-practices.md",
+          "faq/sql-faq.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/manage-cluster-faq.md",
+        "best-practices/tidb-best-practices.md",
+        "troubleshoot-cpu-issues.md",
+        "dm/dm-best-practices.md",
+        "best-practices/saas-best-practices.md",
+        "best-practices/tidb-best-practices.md",
+        "develop/dev-guide-schema-design-overview.md",
+        "develop/dev-guide-optimize-sql-best-practices.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "文档中没有“TiDB 单表不建议超过 200G”这部分具体规模数值。就片段能推出的结论是：TiDB 的适用场景包含“不希望做 Sharding”，DM 也推荐把上游分库分表合并到下游同一张表，因此通常不需要为了容量继续做分库分表；但片段没有给出“什么情况下必须分表”的明确条件。\n\n- **用了 TiDB 还需要分表吗？**  \n  据片段可推出：一般不应先按 MySQL 的思路继续分库分表。TiDB 设计目标就是针对 MySQL 单台容量限制而被迫做分库分表的场景[1]；其适合场景包括“数据量大，单机保存不下”“不希望做 Sharding 或者懒得做 Sharding”[6]。DM 支持将上游分库分表的数据合并到下游 TiDB 同一个表，并称这是 TiDB 推荐的方式[4]。另外，小表（如千万级以下）不适合 TiDB，因为 Region 有限、发挥不了并行优势[1]，但这不是“要分表”的依据。\n\n- **什么情况下要分表？**  \n  这一问在片段中未找到明确判定条件。片段中相关的做法是：大规模写入场景应一开始规划归档/冷热数据，用 Placement Rules，最小粒度是分区表[4]；如果要创建大量表（例如 10 万张以上），建议将 `split-table` 设为 `false`，减少 Region 数量、降低 TiKV 内存压力[5]。这些是分区和配置措施，不是分表条件。\n\n- **“单表不超过 200G、表太大建索引很麻烦”对吗？**  \n  200G 这个阈值在片段中没有。大表建索引确实会消耗大量资源，甚至持续很长时间，需要平衡执行时间和集群性能，比如选择非高频更新时间段[3]。TiDB 支持在线添加索引，不会阻塞表中数据读写，但默认速度较保守[8]。可通过 `tidb_ddl_reorg_worker_cnt` 和 `tidb_ddl_reorg_batch_size` 调整；通常值越小对系统影响越小、执行时间越长，默认是 `4` 和 `256`，观察资源与响应后再逐步调大 `worker_cnt`，再调大 `batch_size`；索引列更新很频繁时调大易造成冲突和重试[3]，频繁更新列建议调小配置避免写冲突[8]。`tidb_ddl_reorg_priority` 可设为 `PRIORITY_HIGH` 提优先级，但通用 OLTP 系统一般保持默认[3]。\n\n- **有没有别的处理方式？**  \n  有这些片段内的缓解/规划方式：写入和删除要分批，建议每个事务不超过 200 行、单行小于 100k，Insert/Update/Delete 都通过分 Batch 或加 Limit 限制[2]；大量删除用 `Delete from t where xx limit 5000;` 循环，以 `Affected Rows == 0` 结束，并尽量细化 `Where` 条件[2]；添加索引目标列仅涉及查询负载或与线上负载不直接相关时，可适当调大参数加速，频繁更新时调小避免冲突[8]；归档/冷热数据用分区表和 Placement Rules 提前规划[4]；大量表场景将 `split-table` 设为 `false`[5]。",
+      "correct": 1,
+      "judge_reason": "系统回答了是否需分表、200G说法与建索引影响及可调参数，并给出分区表等替代方式，核心事实与参考答案一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 是否需要分库分表（sharding），在什么业务场景下才需要分表",
+          "TiDB 官方对单表数据量（如 200G 上限）的建议是多少，是否有相关限制说明",
+          "TiDB 在大表上创建索引（ADD INDEX）的耗时与对业务的影响，以及如何加速或降低影响",
+          "除分表外，TiDB 处理超大表的替代方案有哪些，例如分区表、TiFlash 列存、历史数据归档等"
+        ]
+      }
+    },
+    {
+      "id": "v2-0660",
+      "type": "real",
+      "question": "tiup 一般什么情况下会触发 fetch timestamp.json from mirror？执行 tiup cluster display <集群名> 时遇到 fetch /timestamp.json from mirror 失败。",
+      "reference": "timestamp.json 文件带有 expires 过期时间，过期后客户端会拒绝该文件。客户端运行时以已有 root.json 为基础，会向镜像请求 timestamp.json 并用 root.json 公钥验证。因此本地 timestamp.json 过期后会触发从镜像获取 timestamp.json。",
+      "gold_sources": [
+        [
+          "tiup/tiup-mirror-reference.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-mirror-reference.md",
+        "tiup/tiup-mirror-reference.md",
+        "tiup/tiup-faq.md",
+        "tiup/tiup-component-cluster-check.md",
+        "tiup/tiup-troubleshooting-guide.md",
+        "tiup/tiup-cluster.md",
+        "tiup/tiup-command-mirror-set.md",
+        "tiup/tiup-command-mirror-rotate.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "文档中没有 “fetch /timestamp.json from mirror” 这条日志的具体触发条件和对应的排错方法，以下只是片段中相关的通用原则，不能直接定位这个报错。\n\n**关于何时会访问 timestamp.json**\n- 片段只描述了客户端的校验流程：从镜像拉取文件时，客户端会向镜像请求 `timestamp.json`，用本地 `root.json` 中的公钥验证它，再用其中的 `snapshot.json` checksum 与本地比对，不一致才去请求最新的 `snapshot.json` [2]。也就是说，TiUP 只要需要从镜像读取元数据，就会涉及 timestamp.json 的获取与校验 [2]；但片段并未列出“哪些命令会触发”的清单。\n- 对 `tiup cluster display`，片段只说明它的用途是查看集群中各组件运行状态 [6]，没有说明它是否会访问镜像，所以不能依据片段断定该命令本身会触发拉取 timestamp.json，也不能确认它一定不触发。\n\n**关于失败可以检查的方向（依据片段）**\n- 镜像源地址是否正确/可达：TiUP 通过环境变量 `TIUP_MIRRORS` 指定镜像源，可为本地目录或 HTTP 地址；无外网时可自建离线镜像源 [3]。官方镜像地址为 `https://tiup-mirrors.pingcap.com`，可用 `tiup mirror set` 切换 [7]，或直接把 `TIUP_MIRRORS` 设为该地址 [3]。\n- 如果曾切换到非官方镜像，要切回官方镜像，可以设置 `TIUP_MIRRORS`，或在确保该变量未设置的前提下执行 `tiup mirror set https://tiup-mirrors.pingcap.com` [3][7]。\n\n以上只能说明镜像源配置与校验机制，无法说明该报错的具体成因；片段中未找到针对这一错误日志的专门说明。",
+      "correct": 0,
+      "judge_reason": "系统未答出关键事实：本地 timestamp.json 过期后会触发从镜像获取 timestamp.json，反而表示片段未找到触发条件。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiUP 在什么情况下会去 mirror 拉取 timestamp.json（例如执行 tiup 命令时的镜像元数据刷新、组件版本检查、自动更新检查机制）",
+          "tiup cluster display 执行时是否会访问 mirror 拉取 timestamp.json，其内部流程是怎样的",
+          "tiup 拉取 timestamp.json 失败（镜像不可达、离线环境、TIUP_MIRRORS 配置错误）时应如何排查和解决，例如 tiup mirror set 切换镜像或设置 TIUP_MIRRORS 环境变量"
+        ]
+      }
+    },
+    {
+      "id": "v2-0663",
+      "type": "real",
+      "question": "咨询一下 TiDB 节点下线步骤。TiDB 节点是无状态的，按说没什么问题，但以前没处理过，想确认一下：先 SLB 权重调 0，再 stop、disable、scale-in，是否需要 reload？以上步骤有什么遗漏吗？",
+      "reference": "TiDB 节点缩容可参考官方文档，直接使用 TiUP 执行 `tiup cluster scale-in <cluster-name> --node <node-id>`。TiDB 属于“其他组件”，下线时会直接停止服务并清除节点相关数据文件，不需要先手动 stop。",
+      "gold_sources": [
+        [
+          "tiup/tiup-cluster.md",
+          "tiup/tiup-component-cluster-scale-in.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "scale-tidb-using-tiup.md",
+        "scale-tidb-using-tiup.md",
+        "tiup/tiup-component-cluster-reload.md",
+        "faq/manage-cluster-faq.md",
+        "tiup/tiup-cluster.md",
+        "scale-tidb-using-tiup.md",
+        "scale-tidb-using-tiup.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.25,
+      "evidence_recall": 1.0,
+      "answer": "结论：**不需要 reload**——缩容 TiDB 节点时无需刷新集群配置；但按文档推荐，停止 TiDB 应走“先停负载均衡、再执行 `SHUTDOWN`”的优雅下线流程，最后用 `scale-in` 下线并用 `display` 确认，而不是简单 `stop`/`disable`。\n\n逐点说明：\n\n1. **reload：不需要。**\n   - 文档明确：刷新集群配置仅适用于缩容 PD 节点，缩容 TiDB 或 TiKV 节点时无需执行此操作 [6]。\n   - `reload` 的用途是让修改过的集群配置生效 [3]，与下线 TiDB 节点无关。\n\n2. **停止 TiDB：文档推荐的做法是先停负载均衡，再执行 `SHUTDOWN`。**\n   - 若使用 load balancer（推荐）：先停止 load balancer，然后执行 `SHUTDOWN` 语句；此时 TiDB 会根据 `graceful-wait-before-shutdown` 设置值等待所有会话断开，然后停止运行 [4]。\n   - 若未使用 load balancer：执行 `SHUTDOWN` 语句，TiDB 组件会做 graceful shutdown [4]。\n   - 关于你提到的“SLB 权重调 0”：片段里没有 SLB 或“权重调 0”的具体内容，只提到“停止 load balancer”，因此无法直接确认权重调 0 是否等价于这一操作。同理，片段中也没有 `systemctl stop`/`disable` 的具体做法，不能确认它是否等同于上述优雅停止。\n\n3. **scale-in：命令与效果。**\n   - 命令为 `tiup cluster scale-in <cluster-name> -N <node-id>`，节点 ID 可先用 `tiup cluster display` 获取 [5]。\n   - 缩容即下线服务，最终会将指定节点从集群中移除，并删除遗留的相关文件 [5]。\n   - 对 TiDB 这类“其他组件”，下线时会直接停止并清除节点的相关数据文件 [5]。也就是说 `scale-in` 本身就会停掉服务，手动 `stop`/`disable` 并非片段明确要求的步骤，但片段也没有说明两者之间的先后关系。\n   - 移除 TiDB、PD 节点的步骤与移除 TiKV 节点类似 [2]；其中关于 PD 缓存、PD leader 切换的注意事项只针对 PD，不适用于 TiDB [2]。\n\n4. **你遗漏的一步：下线后确认。**\n   - 下线需要一定时间，节点状态变为 Tombstone 就说明下线成功；用 `tiup cluster display <cluster-name>` 检查节点是否下线成功 [1]。\n\n综上，你的流程中“reload”可以去掉；停止环节建议按 [4] 的 `SHUTDOWN` 方式做优雅停止，并在 `scale-in` 后用 `tiup cluster display` 确认节点已是 Tombstone [1]。",
+      "correct": 0,
+      "judge_reason": "系统虽答出无需 reload，但主张下线前应先停负载均衡并执行 SHUTDOWN，与参考答案“直接执行 scale-in、无需先手动 stop”矛盾。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "使用 TiUP 缩容（下线）TiDB 节点的标准操作步骤是什么，包括调整 SLB 权重、停止 TiDB 服务、执行 scale-in 的先后顺序及每一步的具体命令",
+          "TiDB 集群中 tiup cluster reload 命令的适用场景是什么，缩容 TiDB 节点之后是否还需要执行 reload"
+        ]
+      }
+    },
+    {
+      "id": "v2-0664",
+      "type": "real",
+      "question": "两个字段创建联合唯一索引，使用多条 OR 查询无法命中索引，应该怎么处理？",
+      "reference": "可以使用 USE_INDEX_MERGE Hint，提示优化器通过索引合并方式访问指定表，并指定相关索引，例如 SELECT /*+ USE_INDEX_MERGE(t1, idx_a, idx_b) */ * FROM t1 WHERE t1.a > 10 OR t1.b > 10;。当查询存在除全表扫描外的单索引扫描可选时，优化器可能不会自动选择索引合并，需要通过 Hint 指定。注意 Hint 参数是索引名而不是列名。",
+      "gold_sources": [
+        [
+          "optimizer-hints.md",
+          "explain-index-merge.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "choose-index.md",
+        "choose-index.md",
+        "choose-index.md",
+        "choose-index.md",
+        "choose-index.md",
+        "choose-index.md",
+        "choose-index.md",
+        "best-practices/multi-column-index-best-practices.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "answer": "文档中没有关于“两个字段创建联合唯一索引、使用多条 OR 查询无法命中索引”的具体处理方法。\n\n片段中只能提供一些通用原则，不能直接回答联合唯一索引场景：\n\n- 对于 `OR` 条件，优化器会分别处理每个条件并为每部分生成范围；范围有重叠时合并为一个连续范围，否则保留为多个独立范围，这些范围都可用于索引扫描 [8]。\n- 当多个 `OR` 嵌套在由 `AND` 连接的条件中，且子条件需要展开表达式才能直接对应索引列时，TiDB 可能无法充分利用过滤条件；片段示例中通过手动展开 `OR` 条件，使 TiDB 能够充分利用这些条件 [2][4]。但这属于多值索引场景的示例，不能直接等同于联合唯一索引的处理方式。",
+      "correct": 0,
+      "judge_reason": "系统回答未给出参考答案中的 USE_INDEX_MERGE Hint 处理方法，反而表示文档中没有具体处理方法，属于没答出问题关键点。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0665",
+      "type": "real",
+      "question": "使用 tidb 用户以 no-sudo 方式部署后，设置开机自启，重启机器后 TiDB 实际并没有自启动。",
+      "reference": "no-sudo 模式下使用 systemd 用户实例，需要以 root 执行 loginctl enable-linger tidb 为用户启用驻留，并用 loginctl show-user -p Linger tidb 确认 Linger=yes，这样重启后用户服务才会自动启动。",
+      "gold_sources": [
+        [
+          "tiup/tiup-cluster-no-sudo-mode.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "tiup/tiup-component-cluster-enable.md",
+        "tiup/tiup-component-dm-enable.md",
+        "tiup/tiup-cluster-no-sudo-mode.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：** 主要原因是 no-sudo 模式下 TiDB 由 `tidb` 用户的 **systemd user 实例**托管，如果没有用 `root` 为该用户执行 `loginctl enable-linger tidb` 启用驻留，该 user 实例在用户未登录时不会启动，机器重启后服务自然也就不会自启 [1][2]。\n\n**原因与排查要点：**\n\n1. **必须为 `tidb` 用户启用 linger。** 文档要求以 `root` 用户执行 `loginctl enable-linger tidb`，并用 `loginctl show-user -p Linger tidb` 确认输出为 `Linger=yes`，这样 systemd 用户实例才能在用户未登录时（包括开机时）自动启动 [1]。\n2. **确认 `systemd user` 模式本身已正常。** no-sudo 模式要求每台目标机器都为 `tidb` 用户启动 `systemd user` 模式，文档强调“该步骤是必须的，请勿跳过”；可用 `systemctl --user` 无报错来验证 [2][5]。\n3. **确认拓扑文件中使用了 user 模式。** `topology.yaml` 的 `global` 模块需设置 `systemd_mode: \"user\"`；若不设置，默认是 `system`，即需要 sudo 权限，与 no-sudo 部署方式不符 [3]。\n4. **确认已执行过 `tiup cluster enable`。** 该命令会到节点上执行 `systemctl enable <service>` 来开启服务自启 [6]。\n5. **重启顺序也可能影响可用性。** 集群整体重启时，服务启动顺序由节点操作系统启动顺序决定；顺序不对时（如先起 TiKV 后起 PD），集群可能仍然无法提供服务，但这与“服务完全没自启”是不同层面的问题 [6]。\n\n**建议做法：** 在每台机器上用 `root` 执行 `loginctl enable-linger tidb` 并校验 `Linger=yes` [1]，再确认 `systemd_mode: \"user\"` 已写入拓扑、`tiup cluster enable` 已执行 [3][6]，然后重启验证。",
+      "correct": 1,
+      "judge_reason": "系统正确指出需以 root 为 tidb 用户执行 loginctl enable-linger tidb 并确认 Linger=yes，才能让 systemd 用户实例在重启后自启动，与参考答案一致。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0666",
+      "type": "real",
+      "question": "在会话1对一条数据执行 for update 后不提交，会话2执行 for update skip locked 仍能查询到该数据，是否说明 skip locked 失效？怎么解决？",
+      "reference": "TiDB 目前不支持 `SKIP LOCKED` 语法，它被列在“不支持的功能特性”中。因此会话2仍能查询到数据并不能说明 `skip locked` 失效，而是该语法在 TiDB 中未被支持。",
+      "gold_sources": [
+        [
+          "mysql-compatibility.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-transaction-restraints.md",
+        "mysql-compatibility.md",
+        "sql-statements/sql-statement-select.md",
+        "pessimistic-transaction.md",
+        "develop/dev-guide-transaction-restraints.md",
+        "faq/sql-faq.md",
+        "pessimistic-transaction.md",
+        "troubleshoot-lock-conflicts.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "answer": "不能据此判定“`SKIP LOCKED` 失效”。更准确地说：TiDB 文档已将 `SKIP LOCKED` 列为**不支持的功能特性** [2]；另外还要先排除会话1是否真的持有锁。\n\n1. **如果会话1是自动提交下执行 `SELECT FOR UPDATE`**：TiDB 中自动提交的 `SELECT FOR UPDATE` 不会加锁/不会等锁 [1][4]，所以会话2仍能查到该行是符合文档描述的。解决方式是会话1改用显式事务：`BEGIN; SELECT ... FOR UPDATE; ...`，在事务结束前不提交或回滚 [1]。\n\n2. **如果会话1已在显式悲观事务中持有该行锁**：TiDB 目前不支持 `SKIP LOCKED` 语法 [2]，因此不应依赖它跳过被锁行。需要“遇到锁不阻塞、直接返回”时，可使用 TiDB 支持的 `FOR UPDATE NOWAIT`，遇到锁会返回错误码 `3572` [3][7]。\n\n3. **如果可以等待锁**：可通过 `innodb_lock_wait_timeout` 控制等锁超时，默认 50 秒，超时返回错误码 `1205` [7]。\n\n如果业务目标必须是“跳过被锁行”，文档中没有给出 `SKIP LOCKED` 的等价替代用法说明；只能改用 `NOWAIT`、等锁超时或业务侧重试等方式规避锁冲突 [2][3][7]。",
+      "correct": 1,
+      "judge_reason": "系统正确指出TiDB不支持SKIP LOCKED，因此不能据此判定失效，并给出了NOWAIT、等锁超时或业务重试等可行规避方式。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 是否支持 SELECT ... FOR UPDATE 中的 SKIP LOCKED 语法，其语义和版本限制是什么",
+          "TiDB 悲观事务中 FOR UPDATE 对数据行的锁定机制，以及 SKIP LOCKED 在哪些情况下不会跳过其他未提交事务已锁定的行",
+          "如何排查并解决 TiDB 中 SKIP LOCKED 未跳过被锁定行的问题（事务模式配置、autocommit、乐观与悲观事务差异等）"
+        ]
+      }
+    },
+    {
+      "id": "v2-0668",
+      "type": "real",
+      "question": "主从 TiDB 集群通过 CDC 同步，主库修改 3 亿数据的大表结构（耗时约 2 小时）后 CDC 同步中断报 ErrReachMaxTry/invalid connection，从库上出现很多条相同的 ALTER TABLE SQL。原因是什么，如何解决？",
+      "reference": "耗时较长的 DDL 会导致 changefeed 在下游执行失败或阻塞，同步停止时 checkpoint-ts 为出错 DDL 的 finish-ts。处理时在 TiCDC 日志搜 `apply job` 找到该 DDL 的 `start-ts`；暂停 changefeed，手动在下游执行该 DDL，再把 `start-ts` 加入 `ignore-txn-start-ts` 后恢复。若想重试可用 resume，若跳过则用 ignore 配置。",
+      "gold_sources": [
+        [
+          "ticdc/troubleshoot-ticdc.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "dm/dm-best-practices.md",
+        "ticdc/troubleshoot-ticdc.md",
+        "ticdc/troubleshoot-ticdc.md",
+        "tidb-upgrade-migration-guide.md",
+        "ticdc/troubleshoot-ticdc.md",
+        "ticdc/ticdc-ddl.md",
+        "ticdc/ticdc-bidirectional-replication.md",
+        "ticdc/ticdc-faq.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "answer": "文档中没有关于 `ErrReachMaxTry`、`invalid connection` 这两个具体报错的说明，也没有针对“主库执行耗时 2 小时的大表结构变更”这一场景的专门排障步骤。片段中只有部分相关机制和通用处理原则，不能完整回答根因，但可以说明如下：\n\n**关于“从库出现多条相同 ALTER TABLE”这一现象**\n\n片段 [6] 描述了一个机制：当下游是 TiDB 时，TiCDC 会**异步执行创建和添加索引的 DDL**——把 `ADD INDEX` / `CREATE INDEX` 同步到下游执行后立即返回，不等待完成。在此期间 TiCDC 执行同一张表的下一条 DDL 时，该 DDL 可能长期阻塞在 `queueing` 状态，**被 TiCDC 重复执行多次，重试时间过长时还会导致同步任务失败**[6]。这与“下游出现多条相同 DDL、同步中断”的现象一致，但注意该描述**仅限 `ADD INDEX` / `CREATE INDEX`**；如果你的大表变更不属于建/加索引，片段没有对应解释。\n\n**片段给出的缓解/处理手段**\n\n1. 版本层面：从 v8.4.0 开始，如果拥有下游数据库的 `SUPER` 权限，TiCDC 会定期执行 `ADMIN SHOW DDL JOBS` 查询异步 DDL 的状态，等索引创建完成后再继续同步，从而避免同步任务失败（代价是同步延迟加剧）[6]。\n2. 若 DDL 已导致 changefeed 停止，通用做法是：暂停该 changefeed，在 TiCDC log 中搜寻 `apply job` 字段确认该 DDL 的 `start-ts`，手动在下游执行该 DDL，然后把该 `start-ts` 加入 changefeed 的 `ignore-txn-start-ts` 配置项，再恢复 changefeed[2][3]。\n3. 若希望直接重试这条 DDL，可用 `cdc cli changefeed resume` 恢复同步任务[3]。\n4. 注意：虽然把 `start-ts` 设为 `checkpoint-ts` + 1 后重建任务也能跳过该 DDL，但会丢失 `checkpointTs+1` 时刻的 DML 变更，**严禁在生产环境这么做**[3]。\n5. 对于大表 DDL，可参考双向复制场景中的思路：暂停该表的写入，等写入全部同步完成后再手动执行 DDL，完成后再恢复写入[7]。\n\n建议对大表 DDL 事先评估：若无法保证下游 DDL 在合理时间内完成，优先采用“暂停写入 → 手动执行 DDL → 恢复”的方式，避免 changefeed 因 DDL 重试而中断。",
+      "correct": 0,
+      "judge_reason": "系统明确表示不能完整回答根因，未给出耗时 DDL 导致下游失败/阻塞及 checkpoint-ts 为出错 DDL finish-ts 的结论；解决步骤虽基本正确，但原因部分缺失，整体未完整答对。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiCDC 同步上游执行耗时很长的大表 ALTER TABLE 时，为什么 changefeed 会报 ErrReachMaxTry 和 invalid connection 错误并中断？",
+          "为什么 TiCDC 同步中断后下游 TiDB 从库上会出现很多条相同的 ALTER TABLE 语句，TiCDC 的 DDL 重试与 checkpoint 机制是怎样的？",
+          "TiCDC changefeed 因 DDL 导致同步中断后如何恢复，如何跳过卡住的 DDL 或重启 changefeed、开启 safe mode？",
+          "如何避免大表 DDL 导致 TiCDC 同步中断，需要调整哪些参数（如 gc-ttl、事务大小、DDL 同步超时）和操作规范？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0669",
+      "type": "real",
+      "question": "TiDB 有没有类似回收站功能？如果想要误删除数据，有没有好的办法快速恢复？",
+      "reference": "TiDB 从 v6.4.0 起引入完整的 Flashback 功能，可原地快速恢复 GC 时间内的数据到指定时间点。在误操作场景下，推荐使用 Flashback 来恢复数据，具体可参考 Flashback 集群和 Flashback 数据库语法。",
+      "gold_sources": [
+        [
+          "faq/backup-and-restore-faq.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/backup-and-restore-faq.md",
+        "sql-statements/sql-statement-flashback-table.md",
+        "sql-statements/sql-statement-flashback-database.md",
+        "faq/sql-faq.md",
+        "sql-statements/sql-statement-flashback-table.md",
+        "br/backup-and-restore-overview.md",
+        "faq/migration-tidb-faq.md",
+        "garbage-collection-overview.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**文档中没有名为“回收站”的功能**，但 TiDB 提供了 **Flashback（闪回）**，可以在 GC 保留时间内**原地快速恢复**误删除或误更新的数据，这正是误操作场景下推荐的恢复方式 [1]。\n\n**1. 误删表 / 库 / 数据怎么快速恢复**\n\n- 从 v6.4.0 起引入了完整的 Flashback 功能，支持把数据原地恢复到指定时间点，误操作场景下推荐使用 [1]。\n- `FLASHBACK TABLE`（4.0 引入）可以恢复被 `DROP` 或 `TRUNCATE` 删除的表及其数据 [2]。\n- `FLASHBACK DATABASE`（v6.4.0 引入）可以恢复被 `DROP` 删除的数据库及其数据 [3]。\n- 如果是误更新、需要回到某个时间点，可用 Flashback 集群恢复到指定时间点 [1]。\n\n**2. 关键前提：必须在 GC 保留时间内**\n\n- 恢复的前提是数据还没被 GC 清理掉，即被删除的对象必须发生在 `tikv_gc_safe_point` 时间**之后** [2][3]。\n- 保留时长由系统变量 `tidb_gc_life_time` 控制，默认 `10m0s` [2][4]；默认配置下 GC 每 10 分钟触发一次，保留最近 10 分钟的数据 [8]。\n- 因此误删后要**尽快**操作，或事先把 `tidb_gc_life_time` 调大 [4]。\n- 可以用 `SELECT * FROM mysql.tidb WHERE variable_name = 'tikv_gc_safe_point';` 查询当前 safe point [2][3]。\n\n**3. 为什么会有这个时间窗口（原理）**\n\n删除表时 TiDB 实际上只删除元信息，把待删数据的范围记到 `mysql.gc_delete_range`，由后台 GC Worker 定期清理超过 GC lifetime 的 key；`FLASHBACK TABLE` 就是抢在 GC 真正删数据之前，恢复表元信息并删掉对应的 GC 任务记录 [5]。\n\n**4. 另一个保底手段：PITR**\n\n如果有备份，还可以通过 `br restore point` 恢复到集群历史任意时间点，它会自动读取恢复时间点之前最近的快照备份和日志备份数据 [6]；普通快照备份也可以恢复到备份时的状态 [6]。另外 TiDB 也支持历史数据回溯（Flashback Query），且支持 DDL [7]。",
+      "correct": 1,
+      "judge_reason": "系统正确说明 TiDB 无“回收站”但有 Flashback，可在 GC 保留时间内原地快速恢复误删数据，并推荐用于误操作恢复，事实与参考答案一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 是否提供类似回收站（recycle bin）的功能来防止误删表或数据？",
+          "TiDB 中误删除表或数据后，如何使用 FLASHBACK 语句（如 FLASHBACK TABLE、FLASHBACK CLUSTER）快速恢复？",
+          "TiDB 的 GC 生命周期（gc life time）设置如何影响误删数据的恢复时间窗口？",
+          "TiDB 中如何通过 BR 备份恢复误删除的数据？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0670",
+      "type": "real",
+      "question": "现在AI时代，向量库用的比较多，真正分布式向量库不多，tidb是个选择，不知道对向量支持力度有多大？",
+      "reference": "TiDB 从 v8.4.0 起支持向量数据类型和向量搜索索引（Beta），向量最多 16383 维，支持 L2、余弦、负内积、L1 距离函数，可做向量搜索及与传统关系数据混合查询，并支持 ANN 查询；向量索引依赖 TiFlash，ANN 搜索召回率通常 90% 以上。向量列不能作主键、唯一索引或分区键。",
+      "gold_sources": [
+        [
+          "ai/reference/vector-search-data-types.md",
+          "releases/release-8.4.0.md",
+          "ai/integrations/vector-search-integration-overview.md",
+          "ai/reference/vector-search-limitations.md",
+          "ai/reference/vector-search-improve-performance.md",
+          "ai/reference/vector-search-index.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "ai/reference/vector-search-index.md",
+        "releases/release-8.4.0.md",
+        "ai/reference/vector-search-data-types.md",
+        "ai/integrations/vector-search-integration-overview.md",
+        "develop/dev-guide-vector-search.md",
+        "ai/reference/vector-search-data-types.md",
+        "ai/concepts/vector-search-overview.md",
+        "ai/integrations/vector-search-integrate-with-langchain.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "结论：从文档来看，TiDB 对向量的支持是**成体系的一套能力**（向量类型 + 向量索引 + 距离函数 + 自动嵌入 + 与关系数据的混合查询），不只是“能存向量”这么简单；但向量数据类型目前仍是 Beta 版本 [3]。\n\n具体支持力度分点如下：\n\n- **数据类型**：提供 `VECTOR`（任意维度）和 `VECTOR(D)`（固定维度 D）两种单精度浮点向量类型，最多支持 16383 维 [3][2][4]。\n- **索引算法**：目前支持 HNSW（Hierarchical Navigable Small World）向量搜索索引 [1]。注意该索引**依赖 TiFlash**，使用前需确保集群已部署 TiFlash 节点 [2]。\n- **距离函数**：支持 L2 距离（欧式距离）、余弦距离、负内积和 L1 距离（曼哈顿距离）[2]。\n- **查询模式**：可直接创建含向量类型的表并插入向量数据做向量搜索，也支持**向量数据与传统关系数据的混合查询** [2]。\n- **自动嵌入**：可以用纯文本直接做向量搜索，由 TiDB 后台把文本转成向量，支持 Amazon Titan、Cohere、Jina AI、OpenAI、Gemini、Hugging Face、NVIDIA NIM 等模型 [5]；也可以使用自部署的开源嵌入模型或第三方嵌入 API 生成向量 [4]。\n- **产品形态与版本**：适用于 TiDB Self-Managed、TiDB Cloud Starter、Essential 和 Dedicated；Self-Managed 和 Dedicated 需 v8.4.0 或更高（推荐 v8.5.0 或更高）[3]。\n- **兼容性提醒**：向量数据类型为 TiDB 特有，MySQL 不支持 [6]。\n\n关于你提到的“真正分布式向量库不多”这一点：文档片段没有对 TiDB 的分布式架构做专门说明，只能从片段得知向量搜索索引能力建立在 TiFlash 之上、需要集群中有 TiFlash 节点 [2]，这不能直接用来评价其分布式向量库的定位。",
+      "correct": 1,
+      "judge_reason": "系统回答了TiDB向量支持的主要能力（向量类型、维度上限、HNSW索引、距离函数、混合查询、Beta、依赖TiFlash、版本要求），与参考答案事实一致，未答的召回率和主键/分区限制等问题未明确问到，不扣分。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0673",
+      "type": "real",
+      "question": "加了一层 select 后排序就没有效果了，是新版本都有这个问题吗？",
+      "reference": "符合 SQL 标准：SQL 标准不要求子查询按 ORDER BY 排序。TiDB 从 v6.1.0 引入系统变量 tidb_remove_orderby_in_subquery，v7.2.0 起默认值为 ON，优化器改写会移除子查询中的 ORDER BY，以避免不必要的排序操作；如需依赖子查询排序，可将其设为 OFF。",
+      "gold_sources": [
+        [
+          "system-variables.md",
+          "releases/release-7.2.0.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-unstable-result-set.md",
+        "faq/sql-faq.md",
+        "sql-statements/sql-statement-add-index.md",
+        "character-set-and-collation.md",
+        "develop/dev-guide-unstable-result-set.md",
+        "develop/dev-guide-get-data-from-single-table.md",
+        "develop/dev-guide-get-data-from-single-table.md",
+        "topn-limit-push-down.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "answer": "**结论：这不是某个新版本才出现的问题，也不是 bug；原因是外层查询没有 `ORDER BY`，按 SQL 语义本就不保证顺序。** 文档片段没有专门讲“嵌套一层 select 后内层 order by 失效”的具体规则，下面依据通用原则推断。\n\n- **顺序只由 `ORDER BY` 保障，与版本无关**：只有使用 `order by` 语法才会保障结果集顺序输出；不含 `order by` 的语句结果展现顺序容易不稳定，想按顺序输出必须明确把排序字段加到 `order by` 子句中 [1]。\n- **返回顺序“视情况而定”，不是缺陷**：省略 `ORDER BY` 时返回结果的顺序与 MySQL 不一致“不是 bug”，返回顺序视不同情况而定，不保证统一；无论是否期待有序，都推荐使用 `ORDER BY` [2]。因此换版本、换执行计划都可能让顺序变化 [2]。\n- **对你这种写法的做法**：把排序放在最外层查询的 `ORDER BY` 中，而不是只放在内层 select 里（这是 [1][2] 原则的推断：内层排序若不体现在最外层 `ORDER BY`，外层结果顺序就没有保障）。\n- **还需注意排序字段唯一性**：当 `order by` 值相同时结果会不稳定；应让 `order by` 的值唯一，不唯一就继续添加排序字段直到组合唯一，结果才稳定 [5]。\n\n**未找到的部分**：片段中没有“哪些版本存在/不存在该行为”的版本清单，无法据此判断特定版本差异。",
+      "correct": 0,
+      "judge_reason": "系统未答出参考答案中的关键版本信息（v6.1.0引入tidb_remove_orderby_in_subquery、v7.2.0起默认ON会移除子查询ORDER BY），反而称与版本无关且未找到版本清单，与参考答案矛盾。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0674",
+      "type": "real",
+      "question": "嵌套子查询排序问题：子查询倒序，外层查询依然升序，数据量在10w左右，为什么会这样？",
+      "reference": "TiDB 优化器在 tidb_remove_orderby_in_subquery 为 ON 时会移除子查询中的 ORDER BY，以避免不必要的排序；SQL 标准也不要求子查询结果按 ORDER BY 排序，所以外层查询不保证沿用子查询的倒序。如需最终结果有序，应在外层查询加 ORDER BY；若应用依赖子查询排序，可将该变量设为 OFF。",
+      "gold_sources": [
+        [
+          "system-variables.md",
+          "releases/release-7.2.0.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "releases/release-7.2.0.md",
+        "system-variables.md",
+        "explain-subqueries.md",
+        "explain-subqueries.md",
+        "develop/dev-guide-unstable-result-set.md",
+        "explain-subqueries.md",
+        "develop/dev-guide-use-subqueries.md",
+        "develop/dev-guide-use-subqueries.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "文档中没有针对“10w 左右数据量”的具体说明；这个现象与数据量无关，是优化器对子查询 `ORDER BY` 的改写行为导致的 [1][2]。\n\n**先纠正前提**：外层查询看到“升序”，并不意味着外层真的在排序，而是因为子查询的 `ORDER BY` 被移除了，最终结果的顺序不再由子查询保证 [1][2]。\n\n**原因与依据**：\n\n1. 从 v7.2.0 起，系统变量 `tidb_remove_orderby_in_subquery` 的默认值由 `OFF` 改为 `ON`，优化器改写会移除子查询中的 `ORDER BY` 子句，以避免不必要的排序操作 [1][2]。\n2. ISO/IEC SQL 标准只要求 `ORDER BY` 对顶层查询结果排序，并不要求子查询结果按 `ORDER BY` 排序，因此移除子查询排序符合标准 [1][2]。\n3. 如果你的集群是从旧版本升级上来的，默认不会修改该行为 [1]。\n\n**如何解决**：\n\n- 如果确实需要指定的顺序，应在外层查询中添加 `ORDER BY`，或使用窗口函数在外层处理排序 [1][2]。\n- 如果应用依赖子查询内的排序，可以把 `tidb_remove_orderby_in_subquery` 改为 `OFF`（作用域为 SESSION | GLOBAL，可持久化到集群）[1][2]。\n- 另外，即使在外层加了 `ORDER BY`，若排序字段值不唯一，结果仍可能不稳定，需要补充更多排序字段直到组合唯一 [5]。",
+      "correct": 1,
+      "judge_reason": "系统回答正确指出是 tidb_remove_orderby_in_subquery 导致子查询 ORDER BY 被移除，并说明 SQL 标准不保证子查询排序，外层需加 ORDER BY 或将该变量设为 OFF，与参考答案事实一致。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0676",
+      "type": "real",
+      "question": "上游 MySQL 对表执行 truncate，下游 TiDB 对应表没有同步 truncate 清空数据；分表合并场景下，清理上游部分参与合并的表，下游合并后的总表也没有反应。这种需要怎么配置？",
+      "reference": "分表合并任务不支持 TRUNCATE TABLE，DM 的 sync 单元会自动忽略上游分表的 TRUNCATE TABLE 语句；同样，sharding group 任务不支持 DROP DATABASE/TABLE，sync 也会自动忽略上游分表的 DROP DATABASE 和 DROP TABLE。因此上游 truncate/drop 不会同步到下游合并表。",
+      "gold_sources": [
+        [
+          "dm/feature-shard-merge-pessimistic.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "migrate-small-mysql-shards-to-tidb.md",
+        "dm/feature-shard-merge-pessimistic.md",
+        "dm/feature-shard-merge-pessimistic.md",
+        "migrate-with-pt-ghost.md",
+        "dm/shard-merge-best-practices.md",
+        "sql-statements/sql-statement-truncate.md",
+        "dm/shard-merge-best-practices.md",
+        "dm/feature-online-ddl.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "answer": "分表合并场景下，文档中没有能开启 `TRUNCATE` 同步的配置项。这不是漏配，而是 DM 对分表合并任务的明确限制。\n\n- `sharding group` 数据迁移任务不支持 `TRUNCATE TABLE` 语句；DM-worker 的 binlog 复制单元（sync）会自动忽略上游分表的 `TRUNCATE TABLE` 语句 [2][3]。因此，上游部分参与合并的分表执行 `TRUNCATE` 后，下游合并总表没有反应，是符合该限制的。\n- 不要寄希望于 `online-ddl: true` 解决该问题：它用于兼容上游使用 gh-ost / pt-osc 的 online DDL 场景 [4]，不是 `TRUNCATE` 同步开关。\n- 如果“清理”指 `DROP DATABASE/TABLE`，分表合并任务同样不支持，DM 也会自动忽略上游分表的 `DROP DATABASE` 和 `DROP TABLE` 语句 [3]。\n- 普通非分表合并的单表迁移中 `TRUNCATE` 是否同步、如何配置，当前片段未找到依据；片段 [6] 只说明 TiDB 的 `TRUNCATE` 语法与 MySQL 兼容，不涉及 DM 同步行为。",
+      "correct": 1,
+      "judge_reason": "系统明确说明分表合并任务不支持 TRUNCATE 同步、DM sync 会自动忽略，且 DROP DATABASE/TABLE 也同样不支持，与参考答案一致，回答了“如何配置”即无法配置。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "DM 从 MySQL 同步到 TiDB 时，上游执行 TRUNCATE TABLE 下游不同步，DM 对 TRUNCATE TABLE 的支持情况和处理规则是什么",
+          "分库分表合并场景（shard-mode）下，上游分表执行 DROP TABLE 或 TRUNCATE TABLE 时 DM 的处理逻辑，以及下游合并总表为何无变化",
+          "DM 任务配置中与上游 DDL（含 TRUNCATE/DROP）处理相关的配置项（如 online-ddl、shard-mode、过滤规则、route-rules）应如何设置"
+        ]
+      }
+    },
+    {
+      "id": "v2-0677",
+      "type": "real",
+      "question": "表数据量1500w，现在用datax运行sql做导入导出，性能非常低，导入要2小时，导出要1小时。想问有没有快速的导入导出文件的方法，字段格式和分隔符要能自定义。",
+      "reference": "导出可用 Dumpling，导入可用 TiDB Lightning。Dumpling 可通过 -t 增加线程、-r 开启表内并发、--compress 压缩提高导出效率；导出 CSV 时可用 --csv-separator、--csv-delimiter 自定义格式和分隔符，CSV 文件可用 TiDB Lightning 导入。",
+      "gold_sources": [
+        [
+          "dumpling-overview.md",
+          "ecosystem-tool-user-case.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "tidb-lightning/tidb-lightning-data-source.md",
+        "batch-processing.md",
+        "dumpling-overview.md",
+        "tidb-lightning/tidb-lightning-data-source.md",
+        "dumpling-overview.md",
+        "releases/release-7.2.0.md",
+        "dumpling-overview.md",
+        "dumpling-overview.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "answer": "文档中没有 DataX 这个第三方工具的内容，因此无法评价它的性能或给它的调优建议；但片段里有 TiDB 官方的导出/导入方案，以及可自定义分隔符的选项，可以据此回答。\n\n**结论：导出用 Dumpling，导入用 `IMPORT INTO`（目标为空表时优先）或 TiDB Lightning，两者都支持自定义分隔符和字段格式。**文档未给出 1500 万行这类规模下的具体耗时预期，下面的做法都是通用提速原则。\n\n**一、导出：用 Dumpling**\n- 用 `-t` 指定导出线程数，增加线程数可提高并发度、加快导出，但会加大数据库内存消耗，不宜设置过大，一般不超过 64 [3][7]。\n- 用 `-r` 开启表内并发：上游是 TiDB 时按 Region 信息划分，具体取值不影响划分算法；对 MySQL，主键（或复合主键首列）为 INT/STRING 时也有效 [3][7]。\n- 用 `-F 256MiB` 控制单个文件大小，例如官方示例命令为 `tiup dumpling -u root -P 4000 -h 127.0.0.1 --filetype sql -t 8 -o /tmp/test -r 200000 -F 256MiB` [7]。\n- 存储 I/O 带宽不足时可用 `--compress gzip|snappy|zstd` 压缩导出数据加速，代价是每个文件单独压缩会增加 CPU 消耗 [3]。\n\n**二、导入**\n- 首选 `IMPORT INTO`：专为数据导入设计，无需单独部署 TiDB Lightning，即可把 CSV、SQL、PARQUET 快速导入到一张空表，优点是速度快、比 Lightning 更易用；限制是不满足事务 ACID、使用限制较多，官方建议合适场景下用它替代 TiDB Lightning [2]。7.2.0 中该语句集成了 Lightning 物理导入模式能力；若数据文件在 S3/GCS 且开启分布式执行框架，还能拆分子任务到多个 TiDB 节点并行导入 [6]。\n- 若用 TiDB Lightning 导入 SQL 文件，注意它无法快速切分单个 SQL 文件，因此不能靠加并发提升单个文件的速度，导出时应避免单文件过大，通常单文件 256MiB 左右性能最佳 [1]——这与上面 Dumpling 用 `-F` 分文件正好配套。\n\n**三、自定义字段格式与分隔符**\n- Dumpling 导出：`--csv-separator`（各值分隔符；数据含逗号时建议用非常见组合字符，支持不可见字符如 `$'\\001'`）、`--csv-delimiter`（字符类型定界符）、`--csv-null-value`（空值表示）、`--csv-line-terminator`（行尾换行符，支持 `\\r\\n` 和 `\\n`）、`--csv-output-dialect`（按 snowflake/redshift/bigquery 格式导出）[8][5]。\n- TiDB Lightning 导入 CSV：在 `tidb-lightning.toml` 的 `[mydumper.csv]` 下配置 `separator`（默认 `,`）、`delimiter`（默认 `\"`）、`terminator`（默认空表示 `\\n` 和 `\\r\\n`）、`header`、`not-null`、`null`、`backslash-escape`、`trim-last-separator` 等 [4]。\n\n另需注意：Dumpling 导出不区分字符串与关键字，Boolean 的 `true`/`false` 导出后会变成 `1`/`0` [5]，如目标端对此敏感需提前处理。",
+      "correct": 1,
+      "judge_reason": "系统给出了用 Dumpling 导出、用 TiDB Lightning/IMPORT INTO 导入的快速方案，并回答了两者均支持自定义分隔符和字段格式，与参考答案事实一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 有哪些快速批量导入大量数据（千万行级别）的方法，例如 TiDB Lightning 和 IMPORT INTO，各自适用场景和导入速度如何",
+          "TiDB 有哪些快速将大量数据导出到文件的方法，例如 Dumpling，导出速度如何",
+          "使用 Dumpling 导出 CSV 和 TiDB Lightning 导入 CSV 时，如何自定义字段分隔符、引用符等格式参数"
+        ]
+      }
+    },
+    {
+      "id": "v2-0681",
+      "type": "real",
+      "question": "5.4 到 8 如何做实时同步？如果做不到实时同步，能不能做增量同步，以减少切换时间？",
+      "reference": "可使用 TiCDC 进行 TiDB 集群间的增量数据同步；也可用 BR 和 TiCDC 将增量数据实时从主集群同步到从集群。TiCDC 通过拉取 TiKV 变更日志实现增量同步，支持同步到 TiDB、MySQL、Kafka 及存储服务等下游。",
+      "gold_sources": [
+        [
+          "migration-overview.md",
+          "replicate-between-primary-and-secondary-clusters.md",
+          "ticdc/ticdc-data-replication-capabilities.md",
+          "ticdc/ticdc-overview.md",
+          "mysql-compatibility.md",
+          "dr-solution-introduction.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "replicate-between-primary-and-secondary-clusters.md",
+        "ticdc/ticdc-compatibility.md",
+        "migrate-from-tidb-to-tidb.md",
+        "migrate-large-mysql-shards-to-tidb.md",
+        "migrate-from-tidb-to-tidb.md",
+        "migration-overview.md",
+        "ticdc/ticdc-compatibility.md",
+        "tidb-upgrade-migration-guide.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "文档中没有专门针对 v5.4 到 v8.x 这一具体版本跨度的实时同步方案，但可以依据片段中的跨版本兼容性原则和迁移升级流程给出结论。\n\n**结论：v5.4 到 v8 的实时同步无法从文档获得兼容性保证；但可以做增量同步来缩短切换时间，前提是 TiCDC 版本与旧集群的大版本保持一致。**\n\n**1. 为什么实时同步不能保证**\n\n- 老架构 TiCDC 不保证在跨版本的 TiDB/TiKV/PD 混合部署环境中提供正式的向上和向下兼容性；新架构 TiCDC 只对 v7.5.0 及以上版本的 TiDB 集群提供向下兼容性 [7]。\n- 因此，v5.4（旧集群）到 v8.x（新集群）这种跨大版本场景，文档没有给出可以持续实时同步的兼容性承诺。\n\n**2. 增量同步以减少切换时间：可行**\n\n文档中“迁移升级 TiDB 集群”的流程正是针对旧集群到新集群的跨版本迁移，做法是用全量备份加 TiCDC 增量同步缩短切换窗口 [8]：\n\n- 先对旧集群做全量备份，并记录备份的准确时间戳 TSO [8]。\n- 新集群准备好后，建立从旧集群到新集群的正向同步通道；创建 Changefeed 时，把 `--start-ts` 设为该备份 TSO，以避免数据丢失 [8]。\n- 注意：TiCDC 组件的版本需与旧集群的大版本保持一致 [8]。\n- 同步期间持续检查 `tso` 或 `checkpoint` 是否在持续推进 [8]。\n- 切换时先确认 changefeed 状态，例如 `state` 为 `stopped`、`checkpoint` 时间晚于停写时间，再把业务写入迁移到新集群 [5]。\n\n**3. 相关通用方案**\n\n- 配置 TiDB 主集群与其从集群、将增量数据实时从主集群同步到从集群，可使用 BR 和 TiCDC [1]。\n- TiCDC 可用于 TiDB 集群间的增量数据同步 [6]；创建 changefeed 时 `--start-ts` 需设置为实际的备份时间点（BackupTS）[3]。\n\n综上：文档不支持你“v5.4 到 v8 直接实时同步”的预期；建议按迁移升级流程，用与旧集群大版本一致的 TiCDC 做增量同步，把停机切换时间压缩到切换阶段。",
+      "correct": 1,
+      "judge_reason": "系统给出了用TiCDC/BR+TiCDC做增量同步并可缩短切换时间的方案，虽对实时同步兼容性表述保守，但与参考答案关键事实一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiCDC 是否支持从 TiDB 5.4 集群向 TiDB 8.x 集群同步数据，跨大版本的兼容性如何？",
+          "如何配置 TiCDC changefeed 实现从 TiDB 5.4 到 TiDB 8 的实时增量数据同步？",
+          "如何使用 Dumpling 和 TiDB Lightning 先做全量导出导入、再用 TiCDC 做增量同步来减少切换时间？",
+          "在从 TiDB 5.4 迁移到 TiDB 8 的切换阶段，如何确认上下游数据一致并控制停机时间？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0684",
+      "type": "real",
+      "question": "br 8.5.1 的工具可以备份恢复 8.5.2 的集群吗？br 工具的兼容性在哪个官方文档有写？",
+      "reference": "BR 工具兼容性写在《TiDB 备份与恢复概述》的“兼容性 > 版本间兼容性”中。文档建议使用与 TiDB 集群相同大版本的 BR 工具；BR 会检查工具与集群版本是否兼容，不兼容会报错。版本兼容矩阵显示 v8.5.0 备份可恢复到 v8.5.0 及以上。因此 8.5.1 的 BR 工具与 8.5.2 集群同属 v8.5 大版本，可按同大版本使用。",
+      "gold_sources": [
+        [
+          "br/backup-and-restore-overview.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "br/backup-and-restore-overview.md",
+        "placement-rules-in-sql.md",
+        "replicate-between-primary-and-secondary-clusters.md",
+        "releases/release-8.5.5.md",
+        "br/br-checkpoint-restore.md",
+        "br/backup-and-restore-overview.md",
+        "br/backup-and-restore-overview.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：按文档的同大版本原则，BR 8.5.1 用于 8.5.2 集群通常可以；但更稳妥的做法是直接用与目标集群版本一致的 BR 8.5.2，尤其是做 PITR/日志恢复时。[1][4]**\n\n依据和做法：\n\n- BR 会先检查自身版本与 TiDB 集群版本是否兼容，不兼容会报错停止；官方建议使用与 TiDB 集群**相同大版本**的 BR，并避免跨大版本备份恢复。8.5.1 和 8.5.2 同属 v8.5 大版本，因此按此原则可以使用。[1]\n- 全量/日志备份兼容矩阵中，v8.5.0 备份可恢复到 v8.5.0 及以上；且仅备份非系统表业务数据时，所有版本之间均兼容。[6]\n- 但文档也明确建议 BR 版本与**目标 TiDB 集群版本一致**，例如在 v8.5.4 集群上做 PITR 就用 BR v8.5.4；因此 8.5.2 集群更推荐用 BR 8.5.2。[4]\n- 断点恢复不建议跨大版本；8.5.1→8.5.2 虽同大版本，仍建议版本对齐。[5]\n\n**兼容性写在哪个官方文档：**\n\n- 主要在《TiDB 备份与恢复概述》的 **“兼容性 > 版本间兼容性”** 章节，即 `br/backup-and-restore-overview.md`，里面有 BR 与集群版本、备份/恢复目标版本的兼容矩阵。[1][6]\n- 特定版本的问题还会写在对应 **Release Notes 的“兼容性变更”** 中，例如 8.5.5 的 PITR 版本一致性说明。[4]",
+      "correct": 1,
+      "judge_reason": "系统回答指出 8.5.1 BR 与 8.5.2 集群同属 v8.5 大版本、按同大版本原则可用，并准确说明兼容性写在《TiDB 备份与恢复概述》的“兼容性 > 版本间兼容性”章节，与参考答案事实一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "BR 工具 8.5.1 版本能否备份和恢复 TiDB 8.5.2 版本的集群（跨小版本兼容性）",
+          "BR 工具的版本兼容性说明写在哪个官方文档页面"
+        ]
+      }
+    },
+    {
+      "id": "v2-0686",
+      "type": "real",
+      "question": "使用普通用户（非 sudoer）安装 TiDB 集群时报错，环境不允许使用 root 用户，也禁止 su 和 sudo，请问 TiDB 是否支持非 root 的普通用户安装？",
+      "reference": "TiDB 支持使用 TiUP no-sudo 模式部署，普通用户无需加入 sudoers、无需配置免密 sudo。部署时需在 topology.yaml 的 global 中设置 systemd_mode: \"user\"；默认 system 模式需要使用 sudo 权限。还需为普通用户启用 systemd user 模式，且部分检查项修复等操作仍需 root 完成。",
+      "gold_sources": [
+        [
+          "tiup/tiup-cluster-no-sudo-mode.md",
+          "tiup/tiup-cluster-topology-reference.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "quick-start-with-tidb.md",
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "production-deployment-using-tiup.md",
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "tiup/tiup-cluster-no-sudo-mode.md",
+        "tiup/tiup-cluster-no-sudo-mode.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "支持。TiDB 提供了 TiUP 的 no-sudo 模式，专门用于以普通用户（无需 sudo 权限）部署运维线上集群 [1][8]。你遇到报错，很可能是因为没有按该模式修改拓扑文件和用户环境。\n\n以下是文档中要求的关键点：\n\n1. **拓扑文件加上 `systemd_mode: \"user\"`**：在 `topology.yaml` 的 `global` 模块新增 `systemd_mode: \"user\"`，否则默认值为 `system`，会要求 sudo 权限 [1]。\n\n2. **`deploy_dir` / `data_dir` 必须选普通用户可访问的路径**：no-sudo 模式下 `tidb` 用户无权使用 `/data`，示例用相对路径（实际为 `/home/tidb/data/tidb-deploy` 等），也可以由 root 建目录后 `chown` 给 `tidb:tidb` [1]。\n\n3. **无需配置 sudo 免密**：no-sudo 模式下不需要把 `tidb` 用户加入 `sudoers` 文件 [3]。\n\n4. **必须为 `tidb` 用户启动 `systemd user` 模式，不可跳过**：设置 `XDG_RUNTIME_DIR=/run/user/$(id -u)`，并由 root 执行 `systemctl start user@${uid}.service` [3][4]。\n\n5. **注意检查项无法自动修复**：no-sudo 模式下 `tidb` 用户没有 sudo 权限，`tiup cluster check ... --apply` 无法自动修复失败项，文档要求用 `root` 用户在目标机器上手动修复；同时需跳过文档中“手动配置 SSH 互信及 sudo 免密码”这一步 [6]。你提到环境不允许 root 用户，这一环节与文档描述存在冲突，需要你结合现场权限安排处理。\n\n另外，文档说明对 CentOS 仅支持 CentOS 8 及以上版本 [8]；准备阶段示例命令中出现了用 `sudo -iu tidb` 切换用户的写法 [3][4]，在禁止 sudo/su 的环境中执行时需留意。",
+      "correct": 1,
+      "judge_reason": "系统明确回答支持 TiUP no-sudo 模式，并覆盖了设置 systemd_mode: \"user\"、无需 sudoers/免密 sudo、启用 systemd user 模式以及部分修复仍需 root 等与参考答案一致的关键事实。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0688",
+      "type": "real",
+      "question": "TiCDC 可以实现把 TiDB 的 A 库同步到 MySQL 的 B 库吗？",
+      "reference": "从 v8.5.7 起，TiCDC 支持表路由，可将上游表如 sales.orders 路由到下游不同库表如 archive.sales_orders，因此可用于将 A 库的表同步到 MySQL 的 B 库。但该配置只适用于 DML 和表级 DDL；库级 DDL 需能确定唯一目标库，并需提前创建下游目标库、避免上游自动同步的库级 DDL。",
+      "gold_sources": [
+        [
+          "ticdc/ticdc-table-routing.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "ticdc/ticdc-sink-to-mysql.md",
+        "ticdc/ticdc-data-replication-capabilities.md",
+        "ticdc/ticdc-overview.md",
+        "ecosystem-tool-user-guide.md",
+        "ticdc/ticdc-sink-to-mysql.md",
+        "ticdc/ticdc-overview.md",
+        "glossary.md",
+        "migration-overview.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "answer": "文档片段中没有关于“库名映射/改名”的内容。因此，**无法根据这些片段确认 TiCDC 能直接把 TiDB 的 A 库同步成 MySQL 的 B 库（即把库名从 A 改成 B）**；但可以确认 TiCDC 支持把 TiDB 的增量数据同步到 MySQL 兼容数据库。\n\n依据和说明：\n\n- TiCDC 支持 TiDB → MySQL（或其他兼容 MySQL 协议的数据库）的低延迟增量数据同步 [1][3][4]。\n- TiCDC 提供表级别数据同步能力，支持在同步过程中过滤数据库、表、DML、DDL [3]，但“过滤”并不等同于“把库名 A 映射/改名为 B”，片段中没有提到库名重命名或映射配置。\n- 因此，按现有片段只能得出：同步到 MySQL 兼容库是支持的；至于不同库名之间的映射，片段未提供依据。",
+      "correct": 0,
+      "judge_reason": "系统未答出TiCDC可通过表路由将A库表同步到MySQL B库这一参考答案结论，反而表示片段未提供依据、无法确认库名映射。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0689",
+      "type": "real",
+      "question": "MySQL 有 binlog，TiDB 有吗？开启后对性能影响大吗？能记录 SQL 执行并像 MySQL 一样基于全量备份恢复到某个时间点吗？",
+      "reference": "从 v8.4.0 起 TiDB Binlog 被移除（v8.3 起完全废弃），不再支持 Pump/Drainer；增量同步改用 TiCDC，按时间点恢复用 BR PITR。日志备份记录 TiKV 中的数据变更，结合定期全量快照备份可恢复到任意时间点；单独运行日志备份对性能影响约 5%。",
+      "gold_sources": [
+        [
+          "br/br-pitr-guide.md",
+          "basic-features.md",
+          "br/backup-and-restore-overview.md",
+          "releases/release-8.4.0.md",
+          "releases/release-8.5.0.md",
+          "releases/release-7.5.0.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "br/br-pitr-guide.md",
+        "ecosystem-tool-user-guide.md",
+        "dashboard/continuous-profiling.md",
+        "br/br-pitr-guide.md",
+        "system-variables.md",
+        "basic-features.md",
+        "ticdc/ticdc-overview.md",
+        "releases/release-5.4.0.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "结论：TiDB 曾提供 TiDB Binlog，但已废弃并在 v8.4.0 移除；现在增量同步应使用 TiCDC，按时间点恢复应使用 PITR。TiDB 也支持记录 SQL 执行，但那是 general log，不是 MySQL 式 binlog；PITR 则通过“全量快照备份 + 日志备份”恢复到指定时间点。\n\n- **TiDB 是否还有 binlog**：从 v7.5.0 起 TiDB Binlog 的数据同步功能被废弃，v8.3.0 完全废弃，v8.4.0 被移除；增量同步请用 TiCDC，PITR 请用 PITR [6]。TiCDC 通过拉取 TiKV 变更日志实现增量同步，可输出到 TiDB、MySQL、Kafka、Confluent [2]。\n- **开启后对性能影响大吗**：片段中没有 TiDB Binlog 或日志备份开启后的性能影响数据。能参考的是 TiCDC：实验室环境中 TiCDC 对 TiDB 集群的性能影响可降低到 5% 以下 [8]；这不能直接等同于 TiDB Binlog 或 PITR 日志备份的影响。\n- **能否记录 SQL 执行**：可以开启 `tidb_general_log` 在日志中记录所有 SQL 语句，默认关闭；只有执行成功的语句会被记录，失败的语句不会进入 general log [5]。但这属于 general log，不是 binlog。TiCDC 也不保证准确还原引起数据变更的 SQL 语句，只保证输出的变更事件与上游变更等价 [7]。\n- **能否基于全量备份恢复到某个时间点**：可以，使用 PITR。前提是开启日志备份并定期执行快照（全量）备份 [1]；恢复时用 `tiup br restore point` 指定恢复时间点、该时间点之前最近的快照备份和日志备份数据，br 会自动读取并恢复所需数据 [4]。",
+      "correct": 0,
+      "judge_reason": "性能影响部分未答出参考答案的“日志备份对性能影响约5%”，反而称没有相关数据，故关键点不符。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 是否提供类似 MySQL binlog 的变更日志功能，TiCDC 和 TiDB Binlog 分别是什么",
+          "开启 TiDB Binlog 或 TiCDC 对 TiDB 集群性能的影响有多大",
+          "TiDB 如何基于全量备份进行时间点恢复（PITR），恢复到指定时间点的操作方法",
+          "TiDB 是否能记录 SQL 执行语句，如何开启 general log 或查看慢查询日志"
+        ]
+      }
+    },
+    {
+      "id": "v2-0690",
+      "type": "real",
+      "question": "请问 TiDB 有审计日志吗？默认是开启的吗？如何满足测评公司既要又要还要的要求？",
+      "reference": "TiDB 企业版提供数据库审计功能。v7.1.0 增强了该功能，支持过滤器与规则、JSON 格式规则定义、日志轮替和空间管理、TEXT/JSON 两种输出格式以及日志内容脱敏。该功能为企业版特性。",
+      "gold_sources": [
+        [
+          "releases/release-7.1.0.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-component-cluster-audit.md",
+        "clinic/clinic-data-instruction-for-tiup.md",
+        "log-redaction.md",
+        "releases/release-4.0.0-beta.1.md",
+        "tidb-configuration-file.md",
+        "command-line-flags-for-tidb-configuration.md",
+        "log-redaction.md",
+        "releases/release-7.1.0.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.14285714285714285,
+      "evidence_recall": 0.0,
+      "answer": "TiDB 有审计日志，但“默认是否开启”在这几个片段里找不到依据；至于“测评公司既要又要还要”的具体要求，文档中没有这部分内容，下面只补充片段里与审计、日志相关的通用能力。\n\n- **有审计日志**：PingCAP Clinic 的采集说明中列出了审计日志文件 `tidb-audit.log.json`，采集参数为 `--include=log` [2]。此外，4.0.0 Beta.1 的 Release Notes 提到新增“审计日志记录用户登录失败”的功能 [4]；7.1.0 Release Notes 提到企业版增强了数据库审计功能，包括更细粒度的事件过滤控制、更友好的过滤条件设置、新增 JSON 文件输出格式、审计日志生命周期管理 [8]。\n\n- **默认是否开启**：这一问在提供的片段中未找到依据。片段只涉及日志脱敏默认关闭（`tidb_redact_log` 默认为 `OFF`）[3]、慢查询日志默认开启（`tidb_enable_slow_log` 默认 `true`）[5]，都没有说明审计日志开关的默认状态。\n\n- **“既要又要还要”**：文档中没有这部分内容，无法针对具体测评要求作答。可参考的通用原则是：审计日志可通过 Clinic 以 `--include=log` 采集 [2]；企业版提供更细粒度审计过滤和 JSON 输出等能力 [8]；若担心日志中泄露用户数据，可开启日志脱敏，将 `global.tidb_redact_log` 设为 `ON` 或 `MARKER`，设置后所有新 session 产生的日志都会脱敏 [3][7]。这些通用能力不能直接对应“测评公司”的具体要求。",
+      "correct": 0,
+      "judge_reason": "系统未回答审计日志默认是否开启，也未明确企业版审计功能如何满足测评要求，只表示未找到依据/无法对应，未给出问题所问结论。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 是否提供审计日志功能，如何开启审计日志？",
+          "TiDB 审计日志默认是否开启？",
+          "如何配置 TiDB 审计日志以满足测评公司对审计记录的要求？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0691",
+      "type": "real",
+      "question": "使用 SQL 查询后杀掉指定进程，但执行成功后仍能查询到，进程杀不掉怎么办？",
+      "reference": "在 TiDB v6.1.0 之前或未启用 Global Kill 时，kill session_id 默认不生效；需要先连接到正在执行该语句/任务的 TiDB 实例，再执行 KILL TIDB session_id。若客户端连接其他 TiDB 实例或有代理，KILL 可能无法终止。启用 Global Kill 后，KILL 或 KILL TIDB 可跨节点转发执行。",
+      "gold_sources": [
+        [
+          "faq/manage-cluster-faq.md",
+          "sql-statements/sql-statement-kill.md",
+          "statistics.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-kill.md",
+        "sql-statements/sql-statement-kill.md",
+        "sql-statements/sql-statement-kill.md",
+        "privilege-management.md",
+        "faq/manage-cluster-faq.md",
+        "troubleshoot-tidb-cluster.md",
+        "non-transactional-dml.md",
+        "sql-statements/sql-statement-kill.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：** 出现“执行 KILL 成功、但进程仍查得到”，最常见的原因是 Global Kill 没有真正生效：在 TiDB v6.1.0 之前的版本，或 `enable-global-kill` 未启用时，`kill session_id` 默认不生效，客户端必须连接到正在执行该语句的 TiDB 实例，再执行 `kill tidb session_id` [5]。此外还要排除权限和“当前 batch 尚未跑完”这两种情况。\n\n**排查与处理步骤：**\n\n1. **先看清进程在哪个实例上。** 用 `SELECT ID, USER, INSTANCE, INFO FROM INFORMATION_SCHEMA.CLUSTER_PROCESSLIST;` 同时取到 session ID 和所属 TiDB 实例地址 [2]，后续 KILL 要针对这个 INSTANCE。\n2. **确认 Global Kill 是否可用，并改用正确写法。** 从 v6.1.0 起新增 Global Kill（由 `enable-global-kill` 控制，默认启用），启用时直接 `kill session_id` 即可；对于 v6.1.0 之前的版本，或未启用 Global Kill 时，需要客户端连接到正在执行语句的那个 TiDB 实例，然后执行 `kill tidb session_id` [5]。注意：如果客户端连接到其他 TiDB 实例，或客户端与集群之间有代理，`kill tidb session_id` 可能被路由到其他实例，从而错误地终止别的会话 [5]。\n3. **确认权限。** 使用 `KILL` 终止其他用户的会话，需要拥有 `SUPER` 或 `CONNECTION_ADMIN` 权限 [4]。\n4. **如果终止的是非事务 DML，请留意它是分批执行的。** 通过 `KILL TIDB <processlist_id>` 终止非事务语句时，TiDB 只取消当前正在执行的 batch 之后的所有 batch，执行结果信息需要从日志里查看 [7]，因此不会立刻从 processlist 消失。\n5. **如果要终止的对象是 DDL。** 应执行 `admin show ddl jobs` 找到 job ID，再执行 `admin cancel ddl jobs 'job_id'` [5]；从 v6.2.0 开始，`KILL` 语句也可以终止正在执行的 DDL 作业 [8]。",
+      "correct": 1,
+      "judge_reason": "系统回答准确说明了 Global Kill 未生效时的原因，并给出需连接正在执行语句的 TiDB 实例后执行 kill tidb session_id 等与参考答案一致的解决方案。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0693",
+      "type": "real",
+      "question": "TiDB 三节点，为什么只有 1.3.2.3 的 /tmp 下有 tidb 和 tidb-4000.sock 文件，其他两台没有？还有 open /tmp/tidb/tmp_ddl-4000: permission denied 报错。",
+      "reference": "TiDB 的 temp-dir 默认是 /tmp/tidb，目录不存在时启动会自动创建；只有执行需要本地临时存储的操作（如 Fast Online DDL）时才会在该节点使用临时文件。运行 TiDB 的用户需对 /tmp/tidb 有读写权限，否则 Fast Online DDL 会报 permission denied/产生问题，应把该目录所有权授予 tidb 用户。",
+      "gold_sources": [
+        [
+          "check-before-deployment.md",
+          "tidb-configuration-file.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "command-line-flags-for-tidb-configuration.md",
+        "faq/manage-cluster-faq.md",
+        "tidb-configuration-file.md",
+        "check-before-deployment.md",
+        "tidb-configuration-file.md",
+        "tidb-troubleshooting-map.md",
+        "troubleshoot-tidb-cluster.md",
+        "system-variables.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "answer": "**结论：`permission denied` 是因为运行 TiDB 的操作系统用户对 `/tmp/tidb` 没有读写权限；只有 1.3.2.3 上有 `/tmp/tidb` 和 `tidb-4000.sock`，说明该节点的 tidb-server 使用了默认临时目录 `/tmp/tidb` 并在该路径创建了目录、生成了 unix socket，其他节点没有在相同路径生成。**\n\n1. **这些文件分别是什么**\n   - `/tmp/tidb` 是 TiDB 配置项 `temp-dir` 的默认值，用于存放 TiDB 的临时数据 [1][5]。\n   - `tidb-4000.sock` 是 tidb-server 使用 MySQL 协议时监听的本地 unix 套接字文件 [8]。\n   - `tmp_ddl-4000` 属于 Fast Online DDL 使用的临时文件：开启 Fast Online DDL 后，部分 DDL 要读写临时文件，位置由 `temp-dir` 定义 [4][5]。\n\n2. **为什么只有 1.3.2.3 有这些文件**\n   - `temp-dir` 默认是 `/tmp/tidb`，如果目录不存在，TiDB 启动时会自动创建 [5]。因此 1.3.2.3 上存在该目录，说明该节点的 tidb-server 以该路径作为临时目录启动并创建了它。\n   - socket 文件存在，说明该节点的 tidb-server 在该路径生成了 unix socket [8]。\n   - 其他两台没有，说明它们没有在 `/tmp/tidb` 创建目录、也没有在该路径生成 socket；具体是 `temp-dir` 配置不同、socket 路径不同，还是其他原因，需要逐节点核对 tidb-server 的配置和启动用户。片段只能说明这些文件的生成条件，不能直接给出你集群三节点差异的具体原因。\n\n3. **`open /tmp/tidb/tmp_ddl-4000: permission denied` 怎么处理**\n   - 需要确保运行 TiDB 的操作系统用户对 `temp-dir` 指向的目录有读写权限；如果 TiDB 不是以 `root` 权限启动，要检查目录权限并进行正确设置 [4]。\n   - 如果目录创建失败，或 TiDB 对该目录没有读写权限，Fast Online DDL 运行时可能产生不可预知的问题 [5]。\n   - 另外，默认目录 `/tmp/tidb` 使用 tmpfs，建议显式指定为磁盘上的目录，例如 `/data/tidb-deploy/tempdir` [4]，这样也能避开 `/tmp` 下的权限和临时文件系统问题。",
+      "correct": 1,
+      "judge_reason": "系统回答覆盖了 temp-dir 默认值、自动创建、Fast Online DDL 临时文件及权限不足导致 permission denied 的核心事实，并给出正确排查方向，与参考答案一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 实例运行时生成的 /tmp/tidb 目录和 tidb-4000.sock 文件分别是什么作用，是否每个 TiDB 节点都会生成",
+          "open /tmp/tidb/tmp_ddl-4000: permission denied 报错的原因和解决方法",
+          "TiDB 的临时文件目录相关配置项（tmp-dir、tmp-storage-path 等）的说明和默认值"
+        ]
+      }
+    },
+    {
+      "id": "v2-0694",
+      "type": "real",
+      "question": "亿级表恢复后，如果不先清除 TiFlash 副本，打开表就会报错 1105-Exception；清除 TiFlash 后可正常打开和查询。如何才能让恢复的表可以使用 TiFlash？是恢复命令的原因还是已有文件损坏？",
+      "reference": "PITR 目前不支持在恢复阶段直接将数据写入 TiFlash；恢复完成后 br 会执行 ALTER TABLE ... SET TIFLASH REPLICA，因此 TiFlash 副本不能马上可用，需要等待一段时间从 TiKV 节点同步数据。可通过 INFORMATION_SCHEMA.tiflash_replica 的 progress 查看同步进度。",
+      "gold_sources": [
+        [
+          "faq/backup-and-restore-faq.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/backup-and-restore-faq.md",
+        "system-variables.md",
+        "develop/dev-guide-create-table.md",
+        "tiflash/troubleshoot-tiflash.md",
+        "tiflash/create-tiflash-replicas.md",
+        "benchmark/benchmark-tidb-using-ch.md",
+        "faq/backup-and-restore-faq.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "开头先说明：文档中没有关于“1105-Exception”报错和“亿级表”规模的具体说明，因此无法据此判断该报错的直接原因；但就“恢复后 TiFlash 不可用”这一点，片段给出的机制更倾向于恢复流程本身，而不是已有文件损坏。\n\n**1. 恢复后 TiFlash 为何一开始不可用**\n\nPITR 目前不支持在恢复阶段直接把数据写入 TiFlash；数据恢复完成后，br 才会执行 `ALTER TABLE table_name SET TIFLASH REPLICA ***`，因此 TiFlash 副本不能立刻可用，需要等待一段时间从 TiKV 节点同步数据 [1]。也就是说，恢复后 TiFlash 副本是重新构建、异步同步的，并不是恢复命令写错了，也不能据此认定原有 TiFlash 文件损坏。\n\n**2. 如何让恢复后的表用上 TiFlash**\n\n- 确认表已设置 TiFlash 副本：TiFlash 不会自动同步数据，需要手动指定同步表，执行 `ALTER TABLE {table_name} SET TIFLASH REPLICA {count};`；若 `{count}` 为 0 则表示删除同步副本 [3]。\n- 等待同步完成：查询 `INFORMATION_SCHEMA.tiflash_replica`，其中 `PROGRESS` 为 0 到 1 的同步进度，1 表示已完成；`AVAILABLE` 为 1 表示副本可用 [6]。PITR 场景下也可通过该表的 `progress` 信息查看同步进度 [1]。\n- 同步完成后，TiDB 会基于成本优化选择 TiKV 或 TiFlash 进行查询，也可直接指定读取 TiFlash [3]。\n\n**3. 关于“文件损坏”的判断**\n\n只有当 TiFlash 数据文件确实损坏时，才需要按“下线对应 TiFlash 节点 → 清除该节点相关数据 → 重新在集群中部署 TiFlash 节点”的步骤处理 [4]。你描述的现象（清除 TiFlash 副本后表可正常打开和查询、重建副本需等待同步）与片段 [1] 所述的“恢复后副本需重建并同步”相符，因此优先按副本重建和同步进度排查；1105 的具体含义和亿级表下的行为，文档中没有这部分内容。",
+      "correct": 1,
+      "judge_reason": "系统正确说明 PITR 恢复阶段不支持直接写入 TiFlash、恢复后 br 会设置 TiFlash 副本并需等待从 TiKV 同步，且可通过 INFORMATION_SCHEMA.tiflash_replica 的 progress 查看进度，并判断原因倾向恢复流程而非文件损坏。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "亿级表恢复后，如果未清除 TiFlash 副本，打开表报错 1105-Exception 的原因是什么？",
+          "如何让恢复后的表正常使用 TiFlash 副本？",
+          "恢复表报错 1105-Exception 是恢复命令（如 BR）导致，还是已有 TiFlash 文件损坏导致？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0696",
+      "type": "real",
+      "question": "TiDB 分布式事务相比 MySQL 单机事务，优势和代价分别是什么？",
+      "reference": "TiDB 事务可基于单实例事务实现跨节点事务，适合 MySQL 单台容量受限而需分库分表或需要强一致分布式事务的场景；但两阶段提交会使网络交互增多，强一致复制等开销使小表场景性能可能不如单机 MySQL，事务数据量过大时还易导致内存暴涨。",
+      "gold_sources": [
+        [
+          "optimistic-transaction.md",
+          "faq/manage-cluster-faq.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/manage-cluster-faq.md",
+        "faq/tidb-faq.md",
+        "develop/dev-guide-transaction-restraints.md",
+        "develop/dev-guide-transaction-restraints.md",
+        "best-practices/tidb-best-practices.md",
+        "troubleshoot-write-conflicts.md",
+        "mysql-compatibility.md",
+        "faq/tidb-faq.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "结论：TiDB 用分布式事务换取跨节点、跨数据中心的 ACID 能力和并行计算能力；代价是：小数据量或高频更新少量行的场景性能不如单机 MySQL，并且事务大小受限，冲突和大事务会带来额外开销。\n\n**优势**\n\n1. **原生支持分布式 ACID 事务**：无论是一个地方几个节点，还是跨多个数据中心的多个节点，TiDB 均支持 ACID 分布式事务；事务模型基于 Google Percolator，并做了优化 [2][5]。\n2. **通过并行计算发挥优势**：TiDB 的设计目标是解决 MySQL 单机容量限制导致的分库分表场景，以及需要强一致性和完整分布式事务的场景，优势在于尽量把计算下推到存储节点并行执行 [1]。\n3. **相比 XA 方案更优**：MySQL 是单机数据库，只能靠 XA 满足跨库事务；TiDB 本身通过 Percolator 事务模型支持分布式事务，性能稳定性比 XA 高很多 [8]。\n\n**代价**\n\n1. **小数据量发挥不了并行优势**：小表（比如千万级以下）不适合 TiDB，因为数据量少、Region 有限 [1]。\n2. **少量行高频更新不如单机 MySQL**：最极端的例子是计数器表，几行记录高频更新，在 TiDB 中会变成存储引擎上的几个 KV，只落在一个 Region、一个节点上，再加上后台强一致性复制开销，以及 TiDB 引擎到 TiKV 引擎的开销，最终表现不如单个 MySQL [1]。乐观事务在高并发冲突场景下同样低效，因为只有提交时才做冲突检测，冲突需要重试，之前的操作全部作废 [5][6]。\n3. **大事务受限且提交慢**：分布式事务要做两阶段提交，底层还要做 Raft 复制，事务过大会使提交过程非常慢，并卡住 Raft 复制流程 [5]。单个事务最大容量为 1 TiB（v4.0 以下为 100 MiB），建议每 100～500 行写入一个事务 [4]。\n\n补充：片段中没有 TiDB 与 MySQL 在特定规模或机型下的精确性能对比数值，以上只是定性说明。",
+      "correct": 0,
+      "judge_reason": "系统回答未提及参考答案中的关键代价：事务数据量过大时易导致内存暴涨。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 分布式事务的实现机制与特点（Percolator 模型、两阶段提交）",
+          "MySQL InnoDB 单机事务的实现机制与局限",
+          "TiDB 分布式事务相比 MySQL 单机事务的优势",
+          "TiDB 分布式事务的代价与开销（延迟、性能损耗、使用限制）"
+        ]
+      }
+    },
+    {
+      "id": "v2-0697",
+      "type": "real",
+      "question": "TiDB 支持在线扩容，扩容前后有没有需要规避的风险？扩容后数据均衡阶段会影响业务吗？业务侧需要做哪些配合工作？",
+      "reference": "扩容前先使用 `tiup cluster check <cluster-name> scale-out.yml --cluster` 检查集群潜在风险，并用 `--apply` 自动修复；确认后再执行 `tiup cluster scale-out` 扩容。",
+      "gold_sources": [
+        [
+          "scale-tidb-using-tiup.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/manage-cluster-faq.md",
+        "scale-tidb-using-tiup.md",
+        "tidb-troubleshooting-map.md",
+        "faq/migration-tidb-faq.md",
+        "tiup/tiup-cluster.md",
+        "releases/release-2.0-rc.3.md",
+        "faq/manage-cluster-faq.md",
+        "scale-tidb-using-tiup.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "answer": "你的前提基本正确：文档明确 TiDB 可以在**不影响线上服务**的情况下扩容 [1]。但扩容前仍建议按文档做检查，扩容后数据迁移一般由 PD 自动完成，业务侧主要配合新增 TiDB Server 接入负载均衡。\n\n1. **扩容前/后的风险规避**\n   - 执行 `scale-out` 前，先用 `tiup cluster check` 检查潜在风险，再用 `check --apply` 自动修复 [2]。\n   - 该检查能力需要 **tiup cluster v1.9.3 及后续版本**，操作前先升级版本 [2]。\n   - 扩容拓扑文件只写入新增节点，不要包含已存在节点 [5]。\n   - 扩容后可用 `tiup cluster display` 检查集群状态 [5]。\n   - 如扩容了 PD，后续若要缩容，应避免扩容后直接一次性缩容所有扩容前已存在的 PD；如确需操作，先把 PD leader 切到新扩容的 PD 节点 [8]。\n\n2. **扩容后数据均衡阶段是否影响业务**\n   - 按文档设计，在线扩容不影响线上服务 [1]；新增 TiKV 后，PD 会自动把部分数据迁移到新节点，**无需人工介入** [7]。\n   - 片段没有给出均衡阶段对业务延迟、IO 等性能影响的量化说明，不能进一步判断具体影响程度。\n\n3. **业务侧需要做的配合**\n   - 如果新增的是 **TiDB Server**，需要把新节点加入前端 Load Balancer 配置 [7]。\n   - 数据迁移和 PD 调度由 PD 自动完成，业务侧不需要参与 [7]。\n   - 读容量可通过增加 TiDB Server 扩展，写容量可通过增加 TiKV 节点扩展 [4]。",
+      "correct": 1,
+      "judge_reason": "系统回答覆盖了扩容前检查与自动修复、在线扩容对业务影响及业务侧负载均衡配合，核心事实与参考答案一致且无矛盾。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 在线扩容（增加 TiKV 节点）前后需要注意哪些风险和注意事项",
+          "TiDB 扩容后 PD 进行 Region 数据均衡调度会对业务性能和延迟产生什么影响",
+          "TiDB 在线扩容期间业务侧需要做哪些配合工作（如限流、低峰期操作、监控观察）"
+        ]
+      }
+    },
+    {
+      "id": "v2-0698",
+      "type": "real",
+      "question": "混合部署 3 个节点，每个节点都有 TiDB、TiKV、PD，64 核 CPU，readpool.unified.max-thread-count 设置多大合理？降低该参数能否解决业务高峰期单节点 CPU 打满的问题？",
+      "reference": "该参数默认是机器线程数的 80%，混合部署时需手动指定，可先设为期望 TiKV 使用 CPU 线程数的 80%；按公式 readpool.unified.max-thread-count = cores * 0.8 / TiKV 数量核算（每节点一个 TiKV 时 64 核约 51.2）。调小线程池会损失部分性能以换取整体稳定，建议先按实际负载观察各线程池使用峰值再调整。",
+      "gold_sources": [
+        [
+          "best-practices/three-nodes-hybrid-deployment.md",
+          "hybrid-deployment-topology.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "best-practices/three-nodes-hybrid-deployment.md",
+        "dynamic-config.md",
+        "hybrid-deployment-topology.md",
+        "best-practices/three-nodes-hybrid-deployment.md",
+        "tune-tikv-thread-performance.md",
+        "troubleshoot-cpu-issues.md",
+        "best-practices/three-nodes-hybrid-deployment.md",
+        "tikv-configuration-file.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：文档没有给出“3 节点、每节点 TiDB/TiKV/PD 混部、64 核”下 `readpool.unified.max-thread-count` 的精确推荐值；不能把“降低该参数”当作解决业务高峰期单节点 CPU 打满的通用方案，应先确认 CPU 打满是否由 UnifyReadPool 引起。**\n\n**1. 该参数设多大合理**\n- 混合部署下不能直接照搬默认值。该参数默认取机器线程数的 80%，但混合部署场景需要手动计算并指定，可以先设置成“期望 TiKV 使用的 CPU 线程数”的 80% [1]。\n- 更稳妥的做法是先用默认配置跑一次实际负载，观察各线程池实际使用量，再缩减利用率不高的线程池 [1]。\n- 调优目标上，UnifyReadPool 的 CPU 使用率通常建议控制在线程池大小的 60%～90% 之间；对于重读且峰值 CPU 利用率超过 80% 的集群，可考虑开启 `readpool.unified.auto-adjust-pool-size` 自动调整线程池大小 [5]。\n- 三节点混合部署最佳实践的测试中最终采用 `readpool.unified.max-thread-count: 6`，但这是该测试环境的配置，不能直接等同于你 64 核环境的推荐值 [4]。\n\n因此，64 核全混合部署下，文档只能给出方法：**按你希望分配给 TiKV 的 CPU 线程数计算，先取其 80%，再结合实际负载监控调整**；不能仅凭“64 核”给出一个确定数值 [1][4]。\n\n**2. 降低该参数能否解决高峰期单节点 CPU 打满**\n- 降低该参数可以限制 UnifyReadPool 的线程数量，减少该线程池的 CPU 开销和线程切换；混合部署下本身就需要通过参数限制线程池和后台任务资源，以牺牲部分性能换取整体稳定性 [1][4][5]。\n- 但 CPU 打满不一定由该线程池导致。CPU Load 升高的常见原因包括热点问题、整体负载高；需要排查慢查询和昂贵查询，优化 query、补索引、批量执行，必要时扩容 [6]。\n- 所以应先看监控确认是否主要是 UnifyReadPool 占用高：如果是，可调低该参数并观察；如果是热点、慢查询或整体负载高，单纯降低该参数不能根本解决 [5][6]。",
+      "correct": 0,
+      "judge_reason": "系统未按参考答案给出64核混合部署按公式核算约51.2这一关键答案，反而称无法给出确定数值，第一问关键点缺失且与参考答案矛盾。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "混合部署（3 节点，每节点同时部署 TiDB、TiKV、PD，64 核）场景下，TiKV 的 readpool.unified.max-thread-count 推荐的设置方法和取值是多少？",
+          "TiKV 的 readpool.unified.max-thread-count 参数的作用是什么，调小该参数会如何影响 CPU 使用率和查询处理能力？",
+          "TiDB 混合部署时各组件（TiDB、TiKV、PD）的 CPU 资源如何规划分配，业务高峰期单节点 CPU 打满的常见原因和排查优化手段有哪些？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0699",
+      "type": "real",
+      "question": "BR 增量备份依赖 GC-safe-point，频繁 DDL 场景下，增量备份数据一致性保障方案？",
+      "reference": "增量备份需保证备份时间范围内多版本数据不被 GC，可调整 tidb_gc_life_time 大于备份间隔；原生增量已停止迭代，推荐日志备份与恢复（PITR）代替。频繁 DDL 下，增量恢复依赖备份时间点快照过滤 DDL；批量重命名表可能导致恢复失败，建议之后做全量备份并用最新全量替代增量。搭配日志备份时，ADD INDEX、MODIFY COLUMN、REORG PARTITION 等 DDL 无法回放，需注意 --allow-pitr-from-incremental 检查。",
+      "gold_sources": [
+        [
+          "br/br-incremental-guide.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "br/br-incremental-guide.md",
+        "br/br-checkpoint-backup.md",
+        "releases/release-8.3.0.md",
+        "br/br-incremental-guide.md",
+        "br/br-snapshot-manual.md",
+        "faq/backup-and-restore-faq.md",
+        "faq/backup-and-restore-faq.md",
+        "replicate-between-primary-and-secondary-clusters.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "先确认你的前提：增量备份确实需要防止多版本数据被 GC，并且 BR 会维护 GC safe-point，因此这一前提基本正确。但文档中没有专门针对“频繁 DDL 场景下增量备份数据一致性保障”的方案说明；文档给出的是增量备份在 DDL 方面的一系列限制，并且明确增量备份功能已停止开发迭代，推荐改用日志备份与恢复功能 [1]。\n\n**1. 关于 GC-safe-point**\n- 增量备份需要保证备份时间范围内的多版本数据没有被 TiDB GC 回收；例如每小时做一次增量备份，就需要把 GC Lifetime 调整为大于 1 小时 [1]。\n- 通常不需要手动设置 GC：BR 已支持自适应 GC，会自动把 `backupTS`（默认是最新 PD timestamp）注册到 PD 的 `safePoint`，保证 GC Safe Point 在备份期间不向前移动 [5]。\n- 断点重试场景需要特别注意：br 工具退出后，PD 中的 `gc-safepoint` 无法及时更新，数据可能已被 GC；未指定 `gcttl` 时默认保留约 1 小时，可以用 `--gcttl` 延长，例如 `--gcttl 54000`（15 小时）[2]。\n\n**2. 频繁 DDL 场景下增量备份的限制（这些限制直接影响一致性）**\n- 增量恢复依赖备份时间点的库表快照来过滤增量 DDL，因此，在增量备份过程中被删除的表，恢复后可能仍然存在，需要手动删除 [4]。\n- 增量备份尚不支持批量重命名表；如果备份过程中发生了批量重命名，可能导致恢复失败。建议在批量重命名后做一次全量备份，恢复时用最新的全量备份替代增量数据 [4]。\n- 从 v8.3.0 起新增 `--allow-pitr-from-incremental`，默认值为 `true`，即增量备份兼容后续日志备份；该模式下增量恢复前会对需要回放的 DDL 进行严格检查，但目前尚不支持 `ADD INDEX`、`MODIFY COLUMN`、`REORG PARTITION`；因此，要搭配使用增量备份和日志备份，必须确保增量备份过程中没有上述 DDL，否则它们无法被正确回放 [3][4]。\n- 如果整个恢复流程中只需要增量恢复而不考虑日志备份，可以把该参数设为 `false`，以跳过增量恢复阶段的检查 [4]。\n\n**3. 建议**\n面对频繁 DDL 的场景，文档给出的方向是用日志备份与恢复功能（PITR）替代增量备份，因为该功能已停止开发迭代 [1]。至于如何在频繁 DDL 下系统性保证一致性，文档片段中没有对应方案，只能依据上述限制做规避：避免批量重命名表、避开三类不支持的 DDL，并以全量备份作为兜底 [4]。",
+      "correct": 1,
+      "judge_reason": "系统回答覆盖了GC-safe-point调整、频繁DDL下快照过滤与批量重命名限制、全量备份兜底、PITR推荐及--allow-pitr-from-incremental对三类DDL的限制，事实与参考答案一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "BR 增量备份如何依赖 GC-safe-point，GC-safe-point 在 BR 增量备份中的作用是什么？",
+          "频繁 DDL 对 BR 增量备份的数据一致性有什么影响？",
+          "在频繁 DDL 场景下，BR 增量备份保障数据一致性有哪些机制、配置或操作建议？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0701",
+      "type": "real",
+      "question": "上游 MySQL 有外键 ON DELETE CASCADE，DM 同步到 TiDB 后，主表删除时子表没跟着删，确认下游也建了外键，是不是 DM 对 CASCADE 支持有限？要怎么处理？",
+      "reference": "v8.5.6 之前，DM 会在下游创建外键，但会话 foreign_key_checks=OFF，外键约束不强制执行，因此上游 ON DELETE CASCADE 不会同步到下游，主表删除时子表不会跟着删。v8.5.6 起 DM 才以实验特性支持同步包含外键约束的表，且存在限制；旧版本不能依赖下游外键自动级联。",
+      "gold_sources": [
+        [
+          "dm/dm-compatibility-catalog.md",
+          "foreign-key.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "dm/dm-compatibility-catalog.md",
+        "foreign-key.md",
+        "foreign-key.md",
+        "dm/dm-safe-mode.md",
+        "constraints.md",
+        "dm/dm-compatibility-catalog.md",
+        "foreign-key.md",
+        "dm/dm-safe-mode.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "结论：**不完全是“DM 对 CASCADE 支持有限”这么简单**——更可能的原因是：下游虽然建了外键，但 DM 在同步会话中关闭了 `foreign_key_checks`，导致外键约束不被强制执行，级联删除自然不会发生 [3][6]。能否同步 CASCADE 取决于 DM 版本和配置。\n\n### 原因确认\n\n- **v8.5.6 之前**：DM 在下游同步时会关闭 `foreign_key_checks`（设为 `OFF`）。因此，即使下游建了外键，级联操作也不会从上游同步到下游 [3][6]。此时“主表删了、子表没删”是预期行为，不是下游建表问题。\n- **从 v8.5.6 开始**：DM 以**实验特性**支持同步包含外键约束的表，但需要你在下游任务会话中设置 `foreign_key_checks=1`，否则相关约束仍不会强制执行 [1][8]。\n\n### 处理方式\n\n1. **升级 DM 到 v8.5.6 及以上**，并在下游任务会话中设置 `foreign_key_checks=1` [3][8]。注意该功能是实验特性，不建议在生产环境直接使用 [1]。\n2. **确保 `block-allow-list` 包含外键依赖链中的所有祖先表**。当 `foreign_key_checks=1` 时，如果过滤掉祖先表，DM 会在增量复制期间报错并暂停任务 [6]。\n3. **确保源端与下游的外键元信息一致**。如果 DM 检测到不一致，请运行 `binlog-schema update --from-target` 重新同步元信息 [6]。\n4. **确保上游使用标准外键定义**。例如子表外键应引用父表中的完整主键或唯一键；非标准定义（如只引用复合主键的一部分）可能导致上游级联行为不一致，DM 不会在同步过程中修正这类 schema 问题 [1]。\n5. **注意 `UPDATE` 限制**：当 `foreign_key_checks=1` 且安全模式启用时，如果 `UPDATE` 修改了主键或唯一键值，DM 无法正确同步 `ON UPDATE CASCADE`，会拒绝该语句并暂停任务；如需同步此类语句，请将 `safe-mode` 设置为 `false` [4][6]。\n\n如果暂时无法升级或不想启用该实验特性，那么 DM 会继续关闭 `foreign_key_checks`，级联删除不会同步到下游，需要你在应用层或下游另行处理子表数据一致性 [3][6]。",
+      "correct": 1,
+      "judge_reason": "系统回答正确指出 v8.5.6 前 DM 会话关闭 foreign_key_checks 导致外键级联不生效，v8.5.6 起实验性支持需设置 foreign_key_checks=1，并给出处理方式，与参考答案一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "DM 同步 MySQL 数据时是否支持外键 ON DELETE CASCADE 的级联删除同步，DM 对外键和外键级联行为的处理机制与已知限制是什么",
+          "TiDB 从哪个版本开始支持外键约束，TiDB 外键是否支持 ON DELETE CASCADE 级联删除行为，以及有哪些使用限制",
+          "上游 MySQL 使用外键级联删除、下游 TiDB 也建有外键时，DM 同步导致子表数据未跟随删除，应该怎么处理（关闭外键改由应用或 DM 处理、下游数据不一致的修复方案）"
+        ]
+      }
+    },
+    {
+      "id": "v2-0702",
+      "type": "real",
+      "question": "TiDB 的 SQL 语法和 MySQL 有细微差异，哪些常用 MySQL 函数在 TiDB 里不兼容，有没有替换方案？",
+      "reference": "TiDB 不支持的功能特性中包括 XML 函数、空间类型（GIS/GEOMETRY）函数、自定义函数，以及存储过程与函数等。",
+      "gold_sources": [
+        [
+          "mysql-compatibility.md",
+          "develop/dev-guide-third-party-tools-compatibility.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/tidb-faq.md",
+        "mysql-compatibility.md",
+        "mysql-compatibility.md",
+        "functions-and-operators/string-functions.md",
+        "mysql-compatibility.md",
+        "functions-and-operators/miscellaneous-functions.md",
+        "develop/dev-guide-third-party-tools-compatibility.md",
+        "functions-and-operators/string-functions.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "answer": "**结论：TiDB 并不支持“少数常用函数”，通常是整类功能缺失**：触发器、存储过程/函数、自定义函数、XML 函数、GIS 空间函数等尚未支持；对于正则函数，TiDB 支持这些函数，但行为与 MySQL 有差异。文档明确给出的替换方案只有一项：用 JSON 相关能力替代 XML 函数。\n\n下面逐类说明依据：\n\n1. **整体兼容性**：TiDB 支持 MySQL 8.x 的绝大部分语法，但当前不支持触发器、存储过程、自定义函数等 [1]；TiDB 高度兼容 MySQL 协议以及 MySQL 8.x 常用功能和语法，但也有部分功能尚未支持 [2]。对于字符串函数和其他函数，TiDB 支持 MySQL 8.0 中的大部分函数 [8][6]。\n\n2. **明确不支持的功能**（这些功能中没有函数，但属于用户可能遇到的功能缺失）：存储过程与函数、触发器、事件、自定义函数、全文语法与索引、空间类型的函数（GIS/GEOMETRY）、XML 函数、X-Protocol、列级权限、`XA` 语法等 [5]。第三方工具兼容性文档也把存储过程与函数、触发器、事件、自定义函数、空间类型相关功能、`XA` 语法列为典型不支持项，并说明这些不兼容属于预期行为 [7]。\n\n3. **替换方案**：文档只给出了一处明确对应关系。TiDB 不支持某些 MySQL 功能的原因之一是“有更好的解决方案，例如用 JSON 取代 XML 函数” [2]。也就是说，XML 函数可以改用 JSON 相关能力。对于存储过程、自定义函数、GIS 函数等，片段中没有给出替代方案，这里不做推测。\n\n4. **正则函数：TiDB 支持这些函数，但行为与 MySQL 不一致**（容易被误判为“不兼容”）：\n   - 空串替换：`REGEXP_REPLACE(\"\", \"^$\", \"123\")` 在 MySQL 中返回 `\"\"`（不替换空串），在 TiDB 中返回 `\"123\"`（会替换空串）[4]。\n   - 捕获组关键字：MySQL 用 `$`，TiDB 用 `\\\\`，并且 TiDB 只支持编号 0 到 9 的捕获组；例如 `SELECT REGEXP_REPLACE('abcd','(.*)(.{2})$','\\\\1')` 在 TiDB 中返回 `ab` [4]。\n   - 具体各正则函数 `REGEXP_INSTR()`、`REGEXP_LIKE()`、`REGEXP_REPLACE()`、`REGEXP_SUBSTR()` 与 MySQL 的兼容情况，文档指向专门的正则函数兼容性章节 [3]。\n   - 应对方式：迁移时把正则中的 `$1` 之类改写为 `\\\\1` 形式，并注意空串场景的结果差异 [4]。\n\n另外，关于函数列表本身，TiDB 支持 MySQL 8.0 的**大部分**字符串函数和其他函数 [8][6]；但具体是哪些函数支持、哪些不支持，需要查阅各函数分类文档，不能仅凭“大部分”这一表述逐项断言。",
+      "correct": 1,
+      "judge_reason": "系统回答覆盖了参考答案列出的不兼容项（XML函数、空间类型函数、自定义函数、存储过程与函数），并给出了XML函数可用JSON替代的替换方案，事实一致无矛盾。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0703",
+      "type": "real",
+      "question": "5.4 版本乐观锁正常，升级 7.1 后同并发场景锁超时激增，悲观锁也无法彻底解决，高并发更新频繁触发 1205，请问该从哪些参数、事务策略入手调优？",
+      "reference": "升级后重点看：tidb_pessimistic_txn_fair_locking 对从 v7.0 前升级的集群默认关闭；单点悲观锁冲突频繁时可开启该加强唤醒模型，减少无效唤醒和重试，但可能带来吞吐下降。内存悲观锁默认开启，锁通常只存于 Region leader 内存，不落盘、不同步 Raft，可降低加锁开销，提升悲观事务吞吐并降低延迟。",
+      "gold_sources": [
+        [
+          "troubleshoot-lock-conflicts.md",
+          "system-variables.md",
+          "releases/release-6.0.0-dmr.md",
+          "pessimistic-transaction.md",
+          "tikv-configuration-file.md",
+          "glossary.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "troubleshoot-lock-conflicts.md",
+        "pessimistic-transaction.md",
+        "troubleshoot-lock-conflicts.md",
+        "best-practices/high-concurrency-best-practices.md",
+        "develop/dev-guide-optimize-sql-best-practices.md",
+        "troubleshoot-lock-conflicts.md",
+        "system-variable-reference.md",
+        "releases/release-3.0.1.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "answer": "**先说明：文档中没有关于“5.4 乐观锁正常、升级 7.1 后锁超时激增”这一版本行为差异的内容，也没有说明具体原因（例如历史设计或版本改动），因此无法从片段判断为什么 7.1 上冲突变多。** 片段只能给出参数和事务策略层面的通用调优方向。\n\n**一、参数层面**\n\n- `innodb_lock_wait_timeout`：它定义 SQL 语句层面的最大允许等锁时间，即一条语句期望加锁却一直获取不到锁时，超过该时间就不再尝试加锁，并向客户端返回报错；等锁超时返回的错误码就是 `1205` [1][2]。默认值为 `50` 秒 [2]。注意它只是控制“等多久”，调大不会减少冲突本身。\n- `tidb_constraint_check_in_place_pessimistic`：用于控制需要检查唯一性约束的悲观锁是否可以跳过 [2]。如果业务里有大量唯一键冲突写入，这一项与锁等待行为相关。\n- `tidb_pessimistic_txn_fair_locking`：该变量从 v7.0.0 版本开始引入，7.1 版本可用，片段只列出了引用它的文档 [7]，**未给出它的具体作用说明和推荐配置值，不能据此给出调参结论**。\n- latch：SQL 层的 latch 用于在写入冲突较频繁的场景中提前发现事务冲突，减少 TiDB 与 TiKV 提交时的写写冲突重试；如果场景是存量数据跑批，不存在写入冲突，可以关闭 latch，以减少细小对象的内存分配 [4]。\n\n**二、事务策略层面**\n\n- **锁的持有时间**：悲观锁在事务提交或回滚时才释放，其他尝试修改该行的写事务会被阻塞；读操作不会被阻塞，因为 TiDB 使用 MVCC [2]。因此，事务越长、更新同一行的并发越多，等锁越容易堆积，可以把缩短事务、降低热点行的更新并发作为方向。\n- **快速失败**：支持 `FOR UPDATE NOWAIT`，遇到锁时不阻塞等待，而是直接返回错误码 `3572` [2]；在高并发更新场景下控制阻塞扩大。\n- **死锁**：多个事务各自获取锁会形成死锁，会被检测器自动发现，其中一个事务会被随机终止并返回 `1213` [2]。\n- **数据未命中也会加锁**：`Point Get` / `Batch Point Get` 没有读到数据时，依然会对给定主键或唯一键加锁，阻塞其他事务对相同键加锁或写入 [2]。\n\n**三、定位手段**\n\n- 用 Lock View 排查：事务被长时间阻塞时，可以从 `TIDB_TRX` / `CLUSTER_TIDB_TRX` 或 `PROCESSLIST` / `CLUSTER_PROCESSLIST` 判断 [3]；如果是会话在等待 schema 更改，则可能是元数据锁 [6]。\n- 当等锁超时出现非常频繁时，文档的建议是从业务逻辑角度进行调整 [1]；事务冲突的定位与解决整体可参考锁冲突处理文档 [5]。",
+      "correct": 0,
+      "judge_reason": "系统未答出参考答案关键点：tidb_pessimistic_txn_fair_locking 对从 v7.0 前升级集群默认关闭、开启可减少无效唤醒和重试但可能降吞吐，以及内存悲观锁默认开启的作用，反而称未提供具体作用说明，不能给出调参结论。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 7.1 中高并发更新频繁触发 1205 lock wait timeout 的常见原因和排查方法是什么？",
+          "TiDB 7.1 悲观事务模式有哪些相关参数和事务策略配置（如悲观锁、公平锁、锁等待超时）可以减少锁冲突？",
+          "TiDB 从 5.4 升级到 7.1 后乐观锁和悲观锁的行为、锁等待超时机制有哪些变化？",
+          "高并发更新场景下 TiDB 有哪些参数和事务策略可调优以减少锁冲突与 1205（如锁等待超时、事务重试、批量更新、热点拆分）？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0704",
+      "type": "real",
+      "question": "建表时使用 pre_split_regions 参数预分配 regions，发现 LEADER_STORE_ID 有时候都在同一个节点，有时候多数分布在一个节点，不会适当均匀分布，这是为什么？",
+      "reference": "PRE_SPLIT_REGIONS 建表成功后只是预切分 Region（数量为 2^(PRE_SPLIT_REGIONS)），预切分后还需打散。tidb_scatter_region 控制建表完成后是否等待预切分和打散 Region 完成后再返回：设为 global 时 TiDB 会按整个集群的数据分布情况打散新建表的 Region；否则不会等待打散完成，可能未打散完成就进行写入，因此 Leader 分布可能尚未均匀。",
+      "gold_sources": [
+        [
+          "sql-statements/sql-statement-split-region.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-split-region.md",
+        "system-variables.md",
+        "best-practices/pd-scheduling-best-practices.md",
+        "best-practices/pd-scheduling-best-practices.md",
+        "auto-random.md",
+        "system-variables.md",
+        "best-practices/pd-scheduling-best-practices.md",
+        "sql-statements/sql-statement-split-region.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "你的前提需要修正一下：`PRE_SPLIT_REGIONS` 只负责“预切分成 `2^(PRE_SPLIT_REGIONS)` 个 Region”，它本身**不保证这些 Region 或 Leader 被打散到各节点**。Leader 是否均匀，主要取决于 `tidb_scatter_region` 是否开启，以及 PD 后续的调度结果。\n\n**1. 最常见原因：没有开启 `tidb_scatter_region`（或设置不当）**\n\n- 该变量默认值是 `\"\"`，表示**建表后不打散表的 Region**[2]。这种情况下，预切分出来的 Region 可能仍集中在少数节点上，Leader 自然也就集中。\n- 如果建表后马上有大批量写入，应将其设置为 `global`，让 TiDB 根据整个集群的数据分布情况来打散新建表的 Region[1][2]。否则未打散完成就写入，会明显影响写入性能[1]。\n- 需要注意：启用该变量后，建表操作会等待 Region 打散完成才返回，建表语句执行时间可能延长数倍[2]。\n\n**2. 即使 Region 已打散，Leader 也不一定均匀**\n\n- PD 的打分机制决定了一般情况下不同 Store 的 Leader Count 和 Region Count **不能完全说明负载均衡状态**，需要从 TiKV 实际负载或存储占用判断是否真的不均衡[7]。\n- 如果存在大量空 Region 或小 Region，不同 Store 的 Leader 数量差别会特别大[7]。预切分出来的 Region 在建表初期往往数据量很小，容易出现这种情况。\n- 不同 Store 的软硬件环境存在差异时，也会导致分布差异，可通过调整 `leader-weight` 和 `region-weight` 来控制 Leader/Region 的分布[3][7]。例如把某 Store 的 `leader-weight` 设为 `2`，调度稳定后其 Leader 数量约为普通节点的 2 倍[3]。\n\n**3. 其他约束导致无法均衡**\n\n如果集群拓扑或调度器配置有限制（例如调度器未启用、存在 `evict-leader-scheduler`、Label property 限制等），也可能无法生成对应的 balance 调度，导致 Leader 分布不均衡[4]。\n\n**建议排查顺序：**\n\n1. 确认建表时是否设置了 `tidb_scatter_region = global`（或至少 `table`）[1][2]；\n2. 确认建表后是否等待打散完成再大批量写入[1]；\n3. 观察 PD 中各 Store 的打分是否接近；若接近但 Leader 数差异大，重点检查是否存在大量空 Region/小 Region，并考虑开启 Region Merge[7]；\n4. 若确有节点差异，再考虑调整 `leader-weight` / `region-weight`[3][7]。",
+      "correct": 1,
+      "judge_reason": "系统回答正确指出 PRE_SPLIT_REGIONS 仅预切分 Region、不保证打散，并说明 tidb_scatter_region 未开启或未等待打散完成会导致 Leader 分布不均匀，与参考答案事实一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 建表时 pre_split_regions 参数的作用是什么，预分裂出的 Region 的副本和 Leader 是如何分布的？",
+          "PD 的 Leader 均衡调度机制（如 leader-schedule-limit、Leader weight）是如何工作的，什么情况下不会把 Leader 均匀分布到各 TiKV 节点？",
+          "预分裂 Region 后 Leader 集中在少数节点的常见原因有哪些（如调度未及时触发、Region 合并、热点、Store 调度上限等）？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0705",
+      "type": "real",
+      "question": "升级 TiDB 版本后，JDBC 调用 SQL 出现结果集拉取阻塞，pipeline_queue_wait 等等待耗时高，除 JDBC 驱动参数外，可调整哪些会话及集群参数优化该问题？",
+      "reference": "可调整会话变量 tidb_max_chunk_size：复杂查询、大结果集场景建议设置为 1024~4096，以提升扫描吞吐；高并发、小事务 OLTP 可设为 128~256，以降低内存占用并提升 limit 查询速度。",
+      "gold_sources": [
+        [
+          "tidb-performance-tuning-config.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/sql-faq.md",
+        "sql-statements/sql-statement-explain-analyze.md",
+        "system-variables.md",
+        "tune-tikv-memory-performance.md",
+        "develop/java-app-best-practices.md",
+        "alert-rules.md",
+        "develop/java-app-best-practices.md",
+        "tikv-configuration-file.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "answer": "**结论：**片段里没有针对 `pipeline_queue_wait` 偏高的会话或集群参数调优项；而且 `pipeline_queue_wait` 与“JDBC 结果集拉取阻塞”不是同一环节，不能通过调 JDBC 或会话参数直接消除。片段中能用于缓解结果集拉取侧问题的会话变量只有两个：`tidb_enable_lazy_cursor_fetch` 和 `tidb_enable_tmp_storage_on_oom`。\n\n**1. 先纠正一个前提**\n- `pipeline_queue_wait` 是 TiFlash 采用 Pipeline 执行模型时，pipeline 在 CPU / IO Task Thread Pool 中等待的时间，属于 MPP task 的 `tiflash_wait` 统计项 [2]。它是执行阶段的等待，片段中没有给出任何用于降低该值的会话级或集群级参数。\n- 结果集拉取阻塞属于客户端取数环节，片段中对应的优化方式是 JDBC 侧行为（`FetchSize` 设为 `Integer.MIN_VALUE`、或使用 cursor fetch）[7]，不是会话参数。\n\n**2. 会话/系统变量层面（片段中有依据的部分）**\n- `tidb_enable_lazy_cursor_fetch`：设为 `ON` 时，TiDB 会尝试仅在客户端请求数据时才读取部分数据，以使用更少内存 [7]。这是片段中唯一直接作用于“按需拉取”的变量。\n- `tidb_enable_tmp_storage_on_oom`：设为 `ON` 时，在第二种取数方式下（TiDB 先把所有数据加载到节点再按 `FetchSize` 返回）可能触发落盘，把结果临时写入硬盘，从而缓解内存压力 [7]。\n- 注意：这两种方式本身是 JDBC API 层的选择，推荐第一种（`FetchSize = Integer.MIN_VALUE`），比第二种实现更简单且效率更高 [7]。\n\n**3. 集群参数层面**\n- 片段中没有能直接优化 `pipeline_queue_wait` 或结果集拉取阻塞的集群参数。\n- 相近但**不能回答本问题**的项：`tidb_sysproc_scan_concurrency` 是 GLOBAL 变量，用于设置 TiDB 执行内部 SQL（如统计信息自动更新）时 scan 操作的并发度 [3]，与业务查询取数无关；TiKV 的 `readpool.coprocessor.high-concurrency` 是处理高优先级 Coprocessor 请求（如点查）的线程池线程数，默认 CPU * 0.8 [8]，属于读请求处理能力，片段未说明它与 `pipeline_queue_wait` 有关。\n- 另外，升级后若问题是排序规则变化引起的（而非等待耗时），做法是在 JDBC URL 中配置 `connectionCollation`（如 `utf8mb4_bin`），这是驱动参数而非会话参数 [1]。",
+      "correct": 0,
+      "judge_reason": "系统未给出参考答案中的 tidb_max_chunk_size 会话变量及其建议值，反而称没有可调会话参数，未答到问题关键点。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 中 pipeline_queue_wait 等待耗时高表示什么，如何定位结果集拉取阻塞的原因",
+          "升级 TiDB 后出现 JDBC 结果集拉取阻塞时，可以调整哪些 TiDB 会话变量（例如扫描并发、结果集分页、内存限制相关参数）来优化",
+          "针对结果集拉取阻塞与 pipeline_queue_wait 高的问题，可以调整哪些 TiKV 或集群级别配置参数（例如 coprocessor、存储线程、结果集传输相关参数）来优化"
+        ]
+      }
+    },
+    {
+      "id": "v2-0706",
+      "type": "real",
+      "question": "TiDB 的统计信息自动收集时机是什么时候，手动ANALYZE TABLE后依旧走错索引该怎么修复？",
+      "reference": "自动收集在表修改行数与总行数比值大于 tidb_auto_analyze_ratio，且当前时间处于 tidb_auto_analyze_start_time 和 tidb_auto_analyze_end_time 之间时触发；表行数小于1000不触发。手动 ANALYZE 后仍走错索引，可用 USE_INDEX 等 Optimizer Hints 强制索引，或用执行计划管理、SQL Bind 固定执行计划。",
+      "gold_sources": [
+        [
+          "tidb-troubleshooting-map.md",
+          "wrong-index-solution.md",
+          "statistics.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "wrong-index-solution.md",
+        "faq/sql-faq.md",
+        "explain-walkthrough.md",
+        "wrong-index-solution.md",
+        "statistics.md",
+        "tidb-troubleshooting-map.md",
+        "statistics.md",
+        "system-variables.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：** TiDB 的统计信息自动收集不是固定时刻执行，而是在满足“数据修改比例阈值 + 允许的时间窗”后由后台触发；手动 `ANALYZE TABLE` 后仍走错索引，说明通常不是简单的统计信息过期问题，应优先用 `USE_INDEX` 强制索引，或用执行计划管理 / SQL Bind 固定执行计划，并排查等值查询下的估算问题。\n\n**1. 自动收集统计信息的时机**\n- 当一张表或分区表的单个分区达到 1000 条记录，且“修改数/当前总行数”比例大于 `tidb_auto_analyze_ratio` 时，会自动触发 `ANALYZE`；该变量默认值为 `0.5`，即默认超过 50% 行被修改时触发。[2][8]\n- 自动收集还会受 `tidb_auto_analyze_start_time` 和 `tidb_auto_analyze_end_time` 时间窗限制，只有当前时间在时间窗内才触发。[5][8]\n- 表行数小于 1000 时，TiDB 不会触发自动更新，避免小表因少量修改频繁触发。[5]\n- 只有 `tidb_enable_auto_analyze` 为 `ON` 时才会触发自动收集；也可以通过该变量关闭自动收集。[2][8]\n\n**2. 手动 `ANALYZE TABLE` 后依旧走错索引的修复方式**\n- 先看统计信息健康度。如果健康度接近 100%，说明可能刚执行过 `ANALYZE`，此时错误索引可能与 TiDB 的行数估算逻辑有关；对于等值查询，可能是 Count-Min Sketch 引起的，需要先检查这种特殊情况。[1]\n- 如果不是上述特殊情况，可以使用 Optimizer Hints 中的 `USE_INDEX` 或 `use index` 强制选择索引；也可以使用执行计划管理中的方式，非侵入地更改查询行为。[1]\n- 也可以使用 SQL Bind 功能固定执行计划，这是 v3.0 及以上版本可用的缓解方式。[6]\n- 如果是等值查询或 `IN` 查询，且仍在用 Statistics Version 1，Count-Min Sketch 的哈希冲突会导致估算不准确；可设置 `tidb_analyze_version = 2` 并对所有对象重新运行 `ANALYZE`。[7]",
+      "correct": 1,
+      "judge_reason": "系统回答完整覆盖了自动收集的触发条件（修改比例阈值、时间窗、表行数小于1000不触发）以及手动ANALYZE后仍走错索引的修复方式（USE_INDEX、执行计划管理、SQL Bind），与参考答案事实一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 统计信息自动收集（auto analyze）在什么时机触发，相关配置项（如 run-auto-analyze、auto-analyze 相关变量）如何设置？",
+          "手动执行 ANALYZE TABLE 后 TiDB 仍然选错索引，如何排查统计信息是否生效（如查看 mysql.stats_*、SHOW STATS_HEALTHY、EXPLAIN 执行计划）？",
+          "TiDB 中纠正走错索引的修复手段有哪些，如何使用 USE INDEX / FORCE INDEX 等优化器提示或重建统计信息来强制走正确索引？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0710",
+      "type": "real",
+      "question": "创建范围分区表后，带条件查询依旧扫描全部分区，分区裁剪未生效，该从哪些方面排查解决？",
+      "reference": "可排查：查询条件是否按分区键过滤并能下推到分区表；分区裁剪只在查询计划生成阶段生效，执行阶段才取得的过滤条件不会裁剪；Range 分区的分区表达式须为 col 或 fn(col) 简单形式，查询条件为 =、>、<、>=、<=，fn 须为单调函数（如 UNIX_TIMESTAMP、TO_DAYS、EXTRACT）；不能下推到 TiKV 的表达式不支持裁剪。",
+      "gold_sources": [
+        [
+          "partitioned-table.md",
+          "partition-pruning.md",
+          "best-practices/tidb-partitioned-tables-best-practices.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "partitioned-table.md",
+        "partitioned-table.md",
+        "explain-partitions.md",
+        "partitioned-table.md",
+        "explain-partitions.md",
+        "partitioned-table.md",
+        "explain-partitions.md",
+        "partitioned-table.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：** 范围分区表的分区裁剪未生效，通常要从“查询条件能否下推到分区表”“条件在哪个阶段产生”“分区表达式与比较符是否受支持”这几方面排查，并用 `EXPLAIN` 确认实际访问的分区。\n\n排查方向：\n\n1. **确认查询条件已下推到分区表。** 分区裁剪依赖分区表上的查询条件；如果条件不能下推（例如外连接 ON 子句中的 `t2.x > 5` 无法推到 `t1`），就无法裁剪；只有能由连接条件推出 `t1.x > 5` 时才只访问 `p1` [1]。\n\n2. **确认过滤条件在查询计划生成阶段就已确定。** 分区裁剪只作用于计划生成阶段；如果过滤条件要等到执行阶段才能获得（例如每读一行 `t2` 都要去分区表 `t1` 查询的场景），就不会做裁剪 [4]。\n\n3. **检查分区表达式和比较符是否符合 Range 分区要求。** 分区表达式必须是 `col` 或 `fn(col)` 的简单形式，查询条件为 `>`、`<`、`=`、`>=`、`<=` 才支持裁剪；若为 `fn(col)`，`fn` 必须是单调函数。目前 TiDB 支持的单调函数只有 `UNIX_TIMESTAMP()` 和 `TO_DAYS()` [6]。例外是 `floor(unix_timestamp(ts))` 作为分区表达式时也支持裁剪 [2]。\n\n4. **检查表达式能否下推到 TiKV。** 若 `fn` 不被 TiKV 支持，优化阶段不会把 `fn(col)` 推到分区节点，而是挂在 Selection 节点上，此时不支持分区裁剪 [4]。\n\n5. **避免 non-sargable 的写法。** 例如 `WHERE YEAR(d) = 2017` 会被视为 non-sargable，导致访问所有分区 [3][5]。\n\n6. **用 `EXPLAIN` 核对是否真的裁剪。** 查看 `access object` 列是否只列出了需要的分区（如只列出 `p2017`）；如果列出全部或 `p2016..pMax`，说明没有裁剪 [3][7][5]。\n\n7. **考虑动态裁剪模式。** 可通过 `set @@tidb_partition_prune_mode = 'dynamic';` 开启动态裁剪模式 [8]。",
+      "correct": 0,
+      "judge_reason": "系统覆盖了主要排查方向，但错误地称仅支持 UNIX_TIMESTAMP 和 TO_DAYS 作为单调函数，与参考答案列出的 EXTRACT 矛盾。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 范围分区表的分区裁剪在哪些查询条件下会生效，哪些 SQL 写法会导致分区裁剪失效？",
+          "如何用 EXPLAIN 或 EXPLAIN ANALYZE 查看 TiDB 查询是否发生分区裁剪？",
+          "TiDB 分区裁剪失效的常见原因有哪些，例如分区键类型转换、函数表达式、预处理语句、动态裁剪开关等？",
+          "如何通过改写 SQL 或调整 TiDB 配置使范围分区表查询触发分区裁剪？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0714",
+      "type": "real",
+      "question": "在TiDB的乐观事务模型和悲观事务模型下，模拟“银行转账”这类存在热点账户高频并发更新的场景时，TPS和P99/P999延迟通常会受多大程度影响？有没有具体的参数调优实践或业务侧设计模式可以有效缓解“单点写”热点问题？",
+      "reference": "乐观事务在高冲突下会频繁重试，冲突严重时低效，推荐悲观事务或把计数器放Redis。单点悲观锁冲突频繁可启用tidb_pessimistic_txn_fair_locking，但可能吞吐下降。内存悲观锁（v6.0.0默认开启）可降约10%延迟、提升约10% QPS。热点表可用SHARD_ROW_ID_BITS打散行ID到多个Region，或用分区表分散写入。",
+      "gold_sources": [
+        [
+          "faq/sql-faq.md",
+          "system-variables.md",
+          "best-practices/tidb-best-practices.md",
+          "best-practices/high-concurrency-best-practices.md",
+          "best-practices/tidb-partitioned-tables-best-practices.md",
+          "releases/release-6.0.0-dmr.md",
+          "pessimistic-transaction.md",
+          "troubleshoot-lock-conflicts.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "dashboard/dashboard-key-visualizer.md",
+        "optimistic-transaction.md",
+        "system-variables.md",
+        "best-practices/high-concurrency-best-practices.md",
+        "develop/dev-guide-optimize-sql-best-practices.md",
+        "best-practices/tidb-best-practices.md",
+        "tikv-configuration-file.md",
+        "troubleshoot-hot-spot-issues.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "answer": "## 直接结论\n\n**文档中没有提供“银行转账”场景下 TPS、P99/P999 延迟受影响程度的具体数值或量化幅度**，也未包含针对特定规模和机型的压测数据；因此，无法给出“受多大程度影响”的具体数字。文档只能给出定性判断和若干可调参数、设计模式。\n\n## 一、乐观 vs 悲观事务在写冲突场景下的定性差异\n\n- 乐观事务只在真正提交时做冲突检测，有冲突就重试；冲突严重的场景效率较低，因为重试前的操作都是无效的，需重复执行。文档举的极端例子正是“把数据库当计数器用”：并发度高时一定会有严重冲突，导致大量重试甚至超时 [6]。\n- 悲观事务在执行阶段就上锁、先到先得，避免冲突下的重试，能保证冲突较多的事务的成功率；但业务本身冲突较少时，乐观锁性能更有优势 [6]。\n- 另外要注意版本前提：从 v8.0.0 起 `tidb_disable_txn_auto_retry` 被废弃，**乐观事务不再支持自动重试**；若仍用乐观模式发生冲突，需要在应用里捕获错误并重试。从 v3.0.8 起 TiDB 默认使用悲观事务模型 [2]。\n\n因此，对于热点账户的单点高频更新，按文档倾向应选悲观事务模式并配合下面的调优手段；但“TPS 下降多少、P99 涨多少”文档没有数据。\n\n## 二、可缓解“单点写”热点的参数与设计模式（均有文档依据）\n\n1. **开启加强的悲观锁唤醒模型**：`tidb_pessimistic_txn_fair_locking`（v7.0.0 引入，默认 `ON`；从 v7.0.0 之前版本升级上来的集群默认关闭）。它严格控制悲观锁单点冲突场景下的事务唤醒顺序，避免无效唤醒，降低随机性带来的延迟不确定性。适用场景正是“高频更新同一行数据”导致语句重试频繁、尾延迟高、甚至偶发 `pessimistic lock retry limit reached` [3]。\n   - 代价：可能对频繁锁冲突的事务造成一定吞吐下降（平均延迟上升）；且**仅对需要上锁单个 key 的语句有效**，一个语句同时对多行上锁时不生效 [3]。\n2. **悲观锁流水线化**：TiKV 配置 `pessimistic-txn.pipelined`（默认 `true`），检测满足加锁要求后立即通知 TiDB 执行后续请求并异步写入悲观锁，可降低大部分延迟、显著提升悲观事务性能；但有较低概率出现异步写锁失败导致提交失败 [7]。\n3. **打散写入热点**：将 `AUTO_INCREMENT` 改为 `AUTO_RANDOM`，让 TiDB 自动分配整型主键值、消除行 ID 连续性，从而打散热点；官方流量图显示替代后热点被明显打散 [4][8]。\n4. **业务/架构侧规避**：冲突严重场景推荐悲观锁，或在系统架构层面解决，例如把计数器放在 Redis 中 [6]；热点问题的更多缓解手段可参考高并发写入场景最佳实践 [1][5]。\n5. **控制事务大小**：分布式事务需两阶段提交并做 Raft 复制，事务过大导致提交很慢并卡住 Raft 复制流程，因此 TiDB 对事务大小做了限制 [6]；在转账这类事务中应避免把大批量操作塞进单个大事务。\n\n> 需要说明：上述参数能改善单点冲突下的唤醒顺序和加锁延迟，但文档未给出它们对 TPS、P99/P999 的量化影响，实际收益需自行压测验证。",
+      "correct": 0,
+      "judge_reason": "系统未提及参考答案中的内存悲观锁量化效果（约降10%延迟、提升约10%QPS）及SHARD_ROW_ID_BITS/分区表打散热点，并笼统称无量化数据，遗漏了关键调优实践。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 乐观事务模型和悲观事务模型在单行热点数据被高并发更新的场景下，分别会因为事务冲突、重试和加锁等待导致 TPS 和 P99/P999 延迟发生多大变化，二者有何差异？",
+          "在 TiDB 中缓解单点写热点、降低悲观事务锁冲突的参数调优实践有哪些，例如 pessimistic-txn.pipelined、in-memory pessimistic lock、tidb_pessimistic_txn_fair_locking、事务重试与 backoff 相关配置？",
+          "在银行转账这类单账户高频更新场景下，业务侧有哪些可行的设计模式可以打散或串行化单点写热点，例如账户拆分、合并批量更新、队列串行化、使用 TiDB 的 AUTO_INCREMENT/打散主键等？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0715",
+      "type": "real",
+      "question": "MySQL 视图、存储过程、触发器在 TiDB 中的支持情况如何？",
+      "reference": "TiDB 支持视图，但视图为只读，不支持物化视图，也不支持对视图执行 UPDATE、INSERT、DELETE、TRUNCATE 等写入操作；同时不支持存储过程与函数、触发器。",
+      "gold_sources": [
+        [
+          "views.md",
+          "faq/tidb-faq.md",
+          "sql-statements/sql-statement-do.md",
+          "develop/dev-guide-third-party-tools-compatibility.md",
+          "mysql-compatibility.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/tidb-faq.md",
+        "sql-statements/sql-statement-create-view.md",
+        "views.md",
+        "develop/dev-guide-third-party-tools-compatibility.md",
+        "develop/dev-guide-use-views.md",
+        "mysql-compatibility.md",
+        "mysql-compatibility.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "结论：TiDB 支持视图，但视图不可写入；存储过程和触发器目前均不支持。\n\n**视图**\n- TiDB 支持视图。视图是一张虚拟表，其结构由创建视图时的 `SELECT` 语句定义，可用于只暴露安全字段，也可把复杂查询简化为视图 [3][5]。\n- 在 TiDB 中，视图不可更新，不支持 `INSERT VIEW`、`UPDATE VIEW`，也不支持 `DELETE` 等写入操作；`WITH CHECK OPTION` 只做了语法兼容，但不生效 [6][2]。\n- 视图不支持 `ALTER VIEW`，可以用 `CREATE OR REPLACE` 替代；`ALGORITHM` 字段只做了语法兼容，但不生效，TiDB 只支持 MERGE 算法 [2]。\n\n**存储过程、触发器**\n- 这两者都属于 TiDB 不支持的功能，因此与 MySQL 不兼容；列出不支持的功能特性时，存储过程与函数、触发器都在列 [7]。TiDB 目前不支持触发器、存储过程、自定义函数等，TiDB 的产品常见问题中也明确说明，详见与 MySQL 兼容性对比 [1]。\n- 在第三方工具兼容性文档中，存储过程与函数和触发器同样被列为典型不支持特性；这类不兼容属于预期行为，不重复叙述 [4]。",
+      "correct": 1,
+      "judge_reason": "系统回答正确说明 TiDB 支持视图但不可写入，且不支持存储过程和触发器，与参考答案核心事实一致；未提物化视图属于附加说明，不影响答题。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 对 MySQL 视图的支持情况如何？",
+          "TiDB 对 MySQL 存储过程的支持情况如何？",
+          "TiDB 对 MySQL 触发器的支持情况如何？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0716",
+      "type": "real",
+      "question": "原来 MySQL 的 READ-COMMITTED 隔离级别下，通过 FOR UPDATE 实现简单扣库存。迁移到 TiDB 后出现乐观锁冲突或死锁，应该如何调整应用？",
+      "reference": "TiDB 悲观事务与 MySQL 基本兼容，SELECT FOR UPDATE 行为基本一致。应确保使用悲观事务：SET GLOBAL/SESSION tidb_txn_mode='pessimistic'，或 BEGIN PESSIMISTIC。READ-COMMITTED 仅在悲观事务下生效，乐观事务设置 RC 不生效。新集群默认悲观，升级集群可能仍乐观；全局悲观下自动提交仍可能乐观，可开启 pessimistic-auto-commit 避免死锁。",
+      "gold_sources": [
+        [
+          "faq/sql-faq.md",
+          "sql-statements/sql-statement-set-transaction.md",
+          "transaction-isolation-levels.md",
+          "pessimistic-transaction.md",
+          "system-variables.md",
+          "develop/dev-guide-tidb-basics.md",
+          "tidb-configuration-file.md",
+          "tidb-performance-tuning-config.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "troubleshoot-lock-conflicts.md",
+        "sql-statements/sql-statement-select.md",
+        "optimistic-transaction.md",
+        "develop/dev-guide-transaction-troubleshoot.md",
+        "develop/dev-guide-transaction-troubleshoot.md",
+        "develop/dev-guide-optimize-sql-best-practices.md",
+        "faq/sql-faq.md",
+        "system-variables.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.16666666666666666,
+      "evidence_recall": 1.0,
+      "answer": "文档中没有专门针对 READ-COMMITTED 隔离级别的说明，因此无法判断该隔离级别下 `FOR UPDATE` 扣库存与 MySQL 的具体差异。但从片段可以明确：迁移后出现“乐观锁冲突或死锁”，核心是先确认事务模型，再按模型调整应用。\n\n**1. 先确认是否跑在乐观事务模式**\n\nTiDB 从 v3.0.8 起默认使用悲观事务模型，与 MySQL 一致；悲观模式下 `SELECT FOR UPDATE` 的行为与 MySQL 基本一致 [3][7]。因此，如果你在 TiDB 中仍遇到“乐观锁冲突”，应先检查事务是否实际使用了乐观事务模式。乐观事务模式下，`SELECT FOR UPDATE` 在语句执行期间不会检测锁，不会像 PostgreSQL 那样在当前事务结束前阻止其他事务执行 `UPDATE`、`DELETE`、`SELECT FOR UPDATE`；它是在提交阶段参与冲突检测，发生写入冲突时包含 `SELECT FOR UPDATE` 的事务会提交失败 [2]。\n\n**2. 乐观事务模式下的应用调整：必须做应用层重试**\n\n- 从 v8.0.0 开始，`tidb_disable_txn_auto_retry` 被废弃，不再支持乐观事务自动重试；推荐改用悲观事务模式，或在应用里捕获错误并重试 [3][8]。\n- 重试逻辑应使用 `try ... catch ...` 捕获 SQL 执行异常，遇到以下错误时重试，遇到其他错误则回滚 [5]：\n  - `Error 8002: can not retry select for update statement`：`SELECT FOR UPDATE` 写入冲突报错 [5]。\n  - `Error 8022: KV error safe to retry`：事务提交失败报错 [5]。\n- 重试次数达到 `max_retries` 限制后应抛出错误 [5]。\n- 悲观事务的重试次数由 `max_retry_count` 控制，不走上述乐观事务自动重试变量 [8]。\n\n**3. 死锁的缓解**\n\n片段给出的通用建议是减小事务粒度：如果每次扣库存都是一个单独的事务，能避免死锁，但事务粒度太小不符合性能最佳实践，需要权衡 [4]。锁冲突的定位和解决可参考 TiDB 锁冲突问题处理；其中悲观锁冲突下的读写冲突，报错信息及处理建议同乐观锁模式 [1][6]。\n\n**4. READ-COMMITTED 相关**\n\n这一问在片段中没有依据，未找到 TiDB 在 READ-COMMITTED 下 `FOR UPDATE` 与 MySQL 差异的说明。片段仅说明悲观事务模型下与 MySQL 行为基本一致、不一致之处参考“和 MySQL InnoDB 的差异”，但不能据此展开具体结论 [2][7]。\n\n**建议的调整顺序**：确认并使用悲观事务模型 → 若必须用乐观模式，在应用层按 8002/8022 做重试 → 检查扣库存事务粒度是否过大以缓解死锁 [3][5][4]。",
+      "correct": 0,
+      "judge_reason": "系统未答出参考答案关键点：应确保使用悲观事务（tidb_txn_mode='pessimistic'或BEGIN PESSIMISTIC），且READ-COMMITTED仅在悲观事务下生效；系统反而称RC无依据、无法判断，与参考答案矛盾。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 中 SELECT ... FOR UPDATE 在 READ-COMMITTED 隔离级别下的加锁语义与 MySQL 有哪些差异？",
+          "TiDB 乐观事务和悲观事务的冲突检测与重试机制是什么，如何开启悲观事务？",
+          "TiDB 中扣库存场景如何设计事务以避免死锁和写冲突（锁顺序、事务粒度、UPDATE 扣减等）？",
+          "TiDB 出现 Write conflict 或 Deadlock found 报错时，应用层应如何捕获并重试事务？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0717",
+      "type": "real",
+      "question": "TiDB 采用计算存储分离架构，该设计带来哪些优势？",
+      "reference": "TiDB 采用计算存储分离架构，计算层和存储层可按需分别在线扩容或缩容，扩缩容过程对应用运维人员透明；该架构带来出色的扩展性和弹性的扩缩容能力，计算最大支持 512 节点。",
+      "gold_sources": [
+        [
+          "overview.md",
+          "tidb-distributed-execution-framework.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "tidb-distributed-execution-framework.md",
+        "overview.md",
+        "overview.md",
+        "dr-solution-introduction.md",
+        "tiflash/tiflash-disaggregated-and-s3.md",
+        "faq/manage-cluster-faq.md",
+        "releases/release-7.4.0.md",
+        "tidb-architecture.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "是的，你的前提正确：TiDB 采用计算、存储分离架构，其中 TiDB 是计算层，TiKV 是存储层 [4]。这一设计带来的优势主要有：\n\n1. **计算与存储可分别按需在线扩缩容，且对应用透明**：可以按需对计算、存储分别进行在线扩容或缩容，扩缩容过程中对应用运维人员透明 [2]。这也是 TiDB“一键水平扩缩容”和弹性扩缩容能力的基础 [2][8]。\n\n2. **整体扩展性更好**：纯分布式架构配合计算存储分离，使 TiDB 拥有良好的扩展性，并支持弹性的扩缩容 [8]；计算层最大支持 512 节点、集群容量最大支持 PB 级别 [3]。\n\n3. **便于实现 HTAP 资源隔离**：TiKV 行存引擎与 TiFlash 列存引擎可按需部署在不同机器上，从而解决 HTAP 场景下的资源隔离问题 [2]。\n\n4. **进一步发挥分布式资源优势**：从 v7.1.0 起引入的分布式执行框架（DXF），目标是对基于该框架的任务进行统一调度与分布式执行，并提供整体和单个任务两个维度的资源管理能力，更好地满足资源使用预期 [1]。\n\n补充：TiFlash 自身也支持存算分离架构：从 v7.4.0 起正式支持，计算节点和写入节点可单独扩缩容，独立调整计算或数据存储能力 [7]。",
+      "correct": 1,
+      "judge_reason": "系统回答覆盖了计算存储分离架构的优势：计算与存储可分别在线扩缩容、对应用透明、扩展性和弹性扩缩容能力，以及计算最大支持512节点，且与参考答案事实一致。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0718",
+      "type": "real",
+      "question": "我们团队从 MySQL 迁移到 TiDB 后，发现原本在 MySQL 里用得好好的自增主键，到了 TiDB 高并发写入时性能反而变差了，监控显示只有一个 TiKV 节点在忙。这该怎么分析和解决？",
+      "reference": "原因是整数型自增主键的值顺序递增，新行总在 Region 末端追加，写入集中在一个 Region、单个存储节点上，形成写热点。解决方法是将 AUTO_INCREMENT 改为 AUTO_RANDOM，使主键随机分布、离散写入，打散自增主键带来的热点；BIGINT 主键可通过 ALTER TABLE 切换。",
+      "gold_sources": [
+        [
+          "troubleshoot-hot-spot-issues.md",
+          "best-practices/high-concurrency-best-practices.md",
+          "develop/dev-guide-create-table.md",
+          "auto-random.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/manage-cluster-faq.md",
+        "auto-increment.md",
+        "releases/release-8.5.7.md",
+        "troubleshoot-hot-spot-issues.md",
+        "auto-increment.md",
+        "best-practices/high-concurrency-best-practices.md",
+        "shard-row-id-bits.md",
+        "troubleshoot-hot-spot-issues.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.25,
+      "evidence_recall": 1.0,
+      "answer": "这是自增主键“尾部写入”造成的写热点，不是自增功能本身变慢：大量 INSERT 都落在最后一个 Region 上，而这个 Region 只在一个 TiKV 节点上，所以监控上只有一个节点忙 [7][4]。可以从定位和改写主键两方面处理。\n\n**1. 先定位确认**\n\n用 TiDB Dashboard 的流量可视化功能，可以把热点排查缩小到表级别；写入热点的典型表现是写入流量图出现明亮斜线，并随 Region 增多呈阶梯状 [8]。鼠标移到亮色块上能看到具体是哪张表或索引流量大 [8]。\n\n**2. 解决写入热点**\n\n- **改用 `AUTO_RANDOM`**：把建表语句中的 `AUTO_INCREMENT` 改为 `AUTO_RANDOM`，由 TiDB 生成随机分布且空间耗尽前不重复的主键，达到离散写入、打散热点的目的 [4][6]。它适用于“主键只需保证唯一、不包含业务意义”的场景；注意改后主键不再是自增的，需要用 `LAST_INSERT_ID()` 获取上次分配的主键值 [4]。\n- **非聚簇索引主键或无主键的表**：这类表用的是内部隐式自增 `_tidb_rowid`，大量 INSERT 同样会集中写入单个 Region，可通过设置 `SHARD_ROW_ID_BITS` 把 rowid 打散到多个 Region 来缓解热点（如 `SHARD_ROW_ID_BITS = 4` 表示 16 个分片）[7]。\n\n**3. 纠正一个常见误解**\n\n如果你的想法是靠 `AUTO_ID_CACHE 1` 来“修好”自增性能，那方向不对：`AUTO_ID_CACHE 1` 只是让 ID 严格全局递增、间隙显著缩小（默认缓存模式每个 TiDB 实例会缓存一段 ID，可能一次跳到 30001 这种间隙）[5][2]，它解决的是 ID 连续性/间隙问题，并不能消除“递增主键集中写尾部”的热点，因此不能替代上面的打散方案。另外，如果表本身很小、Region 有限，TiDB 也发挥不了并行优势 [1]，这类场景需要单独评估。",
+      "correct": 1,
+      "judge_reason": "系统正确指出自增主键尾部写入造成单 Region、单 TiKV 节点写热点，并给出改用 AUTO_RANDOM 离散写入等解决方案，与参考答案事实一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 中自增主键 AUTO_INCREMENT 的 ID 分配机制是什么，为什么高并发写入时会在单个 TiKV 节点上产生写入热点",
+          "如何通过 TiDB Dashboard 的热点可视化或 TiKV 监控指标分析定位写入热点所在的 Region 和表",
+          "使用 AUTO_RANDOM 列或 SHARD_ROW_ID_BITS 打散自增主键写入热点的方法、适用场景与注意事项",
+          "AUTO_ID_CACHE 等自增 ID 缓存参数对 TiDB 高并发写入性能的影响及如何配置"
+        ]
+      }
+    },
+    {
+      "id": "v2-0722",
+      "type": "real",
+      "question": "集群开启日志备份并执行 br restore point 恢复到指定时间点后，对已同步 TiFlash 副本的业务表执行查询 SQL，TiFlash 引擎查询返回空数据，切换至 TiKV 引擎可正常查询，TiFlash 副本无法自动同步恢复后数据。",
+      "reference": "PITR 不支持在恢复阶段直接将数据写入 TiFlash；数据恢复完成后，br 会执行 ALTER TABLE table_name SET TIFLASH REPLICA，因此 TiFlash 副本不能马上可用，需要等待一段时间从 TiKV 节点同步数据。可查询 INFORMATION_SCHEMA.tiflash_replica 表中的 progress 信息查看同步进度。",
+      "gold_sources": [
+        [
+          "faq/backup-and-restore-faq.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/backup-and-restore-faq.md",
+        "br/br-pitr-manual.md",
+        "releases/release-6.2.0.md",
+        "tiflash/create-tiflash-replicas.md",
+        "br/br-pitr-guide.md",
+        "br/backup-and-restore-overview.md",
+        "tidb-lightning/tidb-lightning-physical-import-mode.md",
+        "benchmark/benchmark-tidb-using-ch.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "你的现象基本符合 PITR 对 TiFlash 的限制：**PITR 恢复阶段不会直接把数据写入 TiFlash，恢复后 TiFlash 副本需要重新从 TiKV 同步数据，因此不能马上查到恢复后的数据**；但“TiFlash 副本无法自动同步”这个前提要分情况确认——恢复后的集群可能还需要手动恢复 TiFlash 副本。\n\n具体依据和排查方式：\n\n1. **原因：PITR 不直接恢复 TiFlash 数据**\n   - PITR 目前不支持在恢复阶段直接将数据写入 TiFlash；恢复完成后，br 会执行 `ALTER TABLE table_name SET TIFLASH REPLICA ***`，TiFlash 副本需要等待一段时间从 TiKV 节点同步数据，不能马上可用 [1]。\n   - 因此你看到 TiKV 能正常查询、TiFlash 返回空数据，符合“TiFlash 副本尚未完成同步”的表现。\n\n2. **先检查 TiFlash 副本状态和同步进度**\n   - 查询 `INFORMATION_SCHEMA.tiflash_replica` 表中的 `progress` 信息来查看同步进度 [1]。\n   - 可参考类似语句：\n     ```sql\n     SELECT * FROM information_schema.tiflash_replica WHERE TABLE_SCHEMA = '你的库名';\n     ```\n     `AVAILABLE=1` 表示副本可用，`PROGRESS=1` 表示 TiFlash 副本已完成同步 [8]。\n   - 如果 `PROGRESS` 还未到 1，需要等待其从 TiKV 同步完成，而不是立即查询 TiFlash [1][8]。\n\n3. **确认恢复后的集群是否缺少 TiFlash 副本**\n   - 文档也提示：如果备份集群包含 TiFlash，执行 PITR 后恢复集群的数据**不包含 TiFlash 副本，需要手动恢复 TiFlash 副本** [3]。\n   - 所以不要默认恢复后原 TiFlash 副本一定已经自动建好；如果查询发现副本不存在或未建立，需要手动为表建立 TiFlash 副本：\n     ```sql\n     ALTER TABLE table_name SET TIFLASH REPLICA count;\n     ```\n     `count` 表示副本数，`0` 表示删除副本 [4]。\n   - TiFlash 接入 TiKV 集群后默认不会开始同步数据，需要通过 DDL 为特定表建立 TiFlash 副本 [4]。\n\n总结：先查 `information_schema.tiflash_replica` 的 `AVAILABLE` 和 `PROGRESS`；若副本存在但未完成，等待同步；若恢复后没有 TiFlash 副本，则按 PITR 限制手动执行 `ALTER TABLE ... SET TIFLASH REPLICA ...` 恢复 TiFlash 副本，再等待其从 TiKV 同步完成 [1][3][4][8]。",
+      "correct": 1,
+      "judge_reason": "系统回答说明了PITR不直接写TiFlash、恢复后需等待从TiKV同步、可查tiflash_replica的progress等关键事实，与参考答案一致；额外的手动恢复副本说明不影响核心结论。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "日志备份并执行 br restore point 恢复到指定时间点后，TiFlash 副本是否支持自动同步恢复后的数据？",
+          "BR restore point 对包含 TiFlash 副本的表有哪些限制、兼容性说明或已知问题？",
+          "恢复后 TiFlash 查询返回空数据时，如何重建 TiFlash 副本并触发数据同步？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0723",
+      "type": "real",
+      "question": "滚动重启 TiDB 节点时前端连接大量断开，有无平滑重启配置减少抖动？",
+      "reference": "可以开启 TiDB 的优雅下线，配置 graceful-wait-before-shutdown，指定关闭服务器时 TiDB 等待的秒数，使客户端有时间断开连接。等待期间 HTTP 状态显示失败，负载均衡器可重新路由流量。使用 TiProxy 时，该值应比应用最长事务持续时间大 10 秒以上，以避免 TiDB server 下线时客户端连接中断；停止时 TiDB 会按该值等待所有会话断开。",
+      "gold_sources": [
+        [
+          "tidb-configuration-file.md",
+          "tiproxy/tiproxy-overview.md",
+          "faq/manage-cluster-faq.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "tiproxy/tiproxy-overview.md",
+        "releases/release-7.6.0.md",
+        "tiproxy/tiproxy-overview.md",
+        "storage-engine/titan-configuration.md",
+        "tiup/tiup-component-cluster-reload.md",
+        "tiup/tiup-component-cluster-patch.md",
+        "releases/release-5.0.0.md",
+        "releases/release-5.0.0-rc.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "answer": "**结论：有。** 官方方案是用 TiProxy 的连接保持功能，并配合 `graceful-wait-before-shutdown` 配置，让 TiDB 在关闭前留出时间，使连接平滑迁移，客户端不受影响。\n\n**1. 为什么断开**\n\n- 用 `tiup cluster restart` 重启集群时，TiDB server **不是**滚动重启，因此会断开连接，应尽量避免使用；而 `tiup cluster upgrade` 升级和 `tiup cluster reload` 重新加载配置时，TiDB server 是滚动重启的 [1]。\n\n**2. 平滑连接的做法：TiProxy**\n\n- TiProxy 位于客户端和 TiDB server 之间，提供负载均衡和**连接保持**，在滚动重启、滚动升级、缩容等维护操作中，可把连接平滑迁移到其他 TiDB server，让客户端不受影响 [2]。\n- 启用方式：为已有集群启用 TiProxy 时，需要配置 `graceful-wait-before-shutdown`（示例值为 30），并用 `tiup cluster reload <cluster-name> -R tidb` 重新加载配置使其生效 [3]。\n- 启用后，**客户端应连接 TiProxy 端口，而不是 TiDB server 端口**，否则连接保持不生效 [3]。\n\n**3. 两点注意**\n\n- 片段 [1] 说明 `reload` 是滚动重启，因此连接不会断开；片段 [3] 却说明 reload 后 TiDB 滚动重启，客户端连接会断开。两者描述不一致，请以实际测试为准；不过，按 [2] 的设计意图，接入 TiProxy 后这类维护期间的断连应被平滑掉。\n- 如果抖动来自 PD/TiKV 的 leader 迁移，可用 `tiup cluster reload` 或 `tiup cluster patch` 的 `--transfer-timeout`（默认 600 秒）控制最长等待时间；超时后会跳过等待并直接重启，此时服务性能可能出现抖动 [5][6]。该参数与 TiDB server 的客户端连接无关，不能替代 TiProxy 解决上面的问题。",
+      "correct": 1,
+      "judge_reason": "系统答出了可通过 graceful-wait-before-shutdown 优雅下线并配合 TiProxy 连接保持来平滑连接，核心结论与参考答案一致。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0724",
+      "type": "real",
+      "question": "业务离线数据同步场景，使用单条事务执行批量 INSERT，单次写入约 45 万行业务明细数据，提交阶段抛出 transaction is too large 错误，整条事务回滚。想咨询规范的批量写入优化方案。",
+      "reference": "TiDB 单事务大小有限制，批量 INSERT 应拆成小事务/分 Batch，控制每事务行数。transaction too large 是事务总大小超限（默认约100MB），可调大 txn-total-size-limit（最大10G，受内存影响）；大批量无冲突写入可设 tidb_dml_type='bulk'（需 autocommit），或使用 Pipelined DML（限 autocommit INSERT）。",
+      "gold_sources": [
+        [
+          "best-practices/tidb-best-practices.md",
+          "faq/migration-tidb-faq.md",
+          "batch-processing.md",
+          "tidb-performance-tuning-config.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "faq/migration-tidb-faq.md",
+        "system-variables.md",
+        "tidb-lightning/data-import-best-practices.md",
+        "transaction-overview.md",
+        "non-transactional-dml.md",
+        "best-practices/tidb-best-practices.md",
+        "faq/migration-tidb-faq.md",
+        "ticdc/monitor-ticdc.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：45 万行放在一个事务里本身就远超 TiDB 的规范写入量，报 `transaction is too large` 符合预期，正确做法是拆分提交或改用非事务/批量导入手段，而不是靠调大限制硬扛。**\n\n**前提纠正**\n- 官方最佳实践建议**每个事务不超过 200 行，且单行数据小于 100k**，否则可能性能不佳；无论 INSERT、UPDATE 还是 DELETE，都建议分 Batch 或加 Limit 限制 [6]。\n- 单个事务的总大小默认不超过 100 MB，实际大小还取决于服务器剩余可用内存，且 TiDB 进程内存消耗相对事务大小会放大，最大可能达到提交事务大小的 2～3 倍以上 [4]。另外单行（单条 KV entry）不超过 6 MB [4][1]。\n\n**推荐方案（按优先级）**\n\n1. **分批提交（最通用，首选）**\n   把 45 万行的单条 INSERT 拆成多批，每批控制在 200 行左右、单行小于 100k 的量级；写入类操作同样通过分 Batch 的方式限制事务大小 [6]。批次大小可以结合单行大小估算，确保单事务远低于 100 MB 默认上限 [4]。\n\n2. **离线场景优先考虑 TiDB Lightning 物理导入**\n   如果目标是导入到空表或空集群（新表、新索引、全量备份恢复），TiDB Lightning 物理导入模式是高效工具；源文件 10 TiB 以内用单实例，超过 10 TiB 用多实例并行导入 [3]。数据导入过程为性能考虑不执行完整事务流程，因此只保证导入结束后数据的 ACID，适合新数据导入而非对已有在线表做增量变更 [7]。\n\n3. **满足条件时使用非事务 DML 语句**\n   非事务 DML 语句用于在特定场景下绕过大事务的事务大小限制，用一条语句完成原本需拆成多个事务的任务，效率更高、占用资源更少 [5]。适用前提是：批量操作与在线业务没有时间或数据上的交集（隔离性不必要），且操作幂等或易于重试（原子性不必要）[5]。\n\n4. **调大事务上限只能作为辅助，不能根治**\n   `txn-total-size-limit` 可调大（FAQ 中说明最大可调到 10G [1]，事务概览中说明最大支持 1 TB [4]，两处表述不一致，请以你所使用版本文档为准），`txn-entry-size-limit` 也可调整，最大 120 MB [1]。但实际限制受机器物理内存制约 [1][4]，且大事务提交慢、写冲突概率上升、失败回滚开销大 [1]，45 万行的量级不建议走这条路。\n\n5. **不要用已废弃的 batch-dml 开关**\n   `tidb_dml_batch_size` 与废弃的 batch-dml 特性相关，可能导致数据损坏，不建议开启；替代方案就是非事务 DML 语句 [2]。并且只有该变量为 0 时才符合 ACID 要求，否则无法保证原子性和隔离性 [2]。\n\n**落地建议**：日常增量同步用「分批 INSERT（每批约 200 行级）」；全量初始化/重建表用 TiDB Lightning 物理导入；确认无并发访问且幂等可重试时，再用非事务 DML 语句处理大批量操作。",
+      "correct": 1,
+      "judge_reason": "系统正确指出单事务45万行会触发事务大小限制，核心方案是拆分为小事务/分Batch并控制每事务行数，同时说明可调大txn-total-size-limit但受内存制约，并给出非事务DML/批量导入等方案，与参考答案事实一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 报错 transaction is too large 的原因是什么，与事务大小限制相关的配置项（如 txn-total-size-limit）有哪些？",
+          "TiDB 中使用批量 INSERT 写入大量数据时，规范的分批提交方案是什么，如何设置单批次行数或数据量以避免事务过大？",
+          "TiDB 离线数据同步场景下，大批量数据导入推荐使用哪些工具或方式（如 TiDB Lightning、LOAD DATA），各自适用条件是什么？",
+          "TiDB 中如何查看和估算单个事务已写入的数据量或内存占用，以便合理划分批量写入批次？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0725",
+      "type": "real",
+      "question": "有一个按天分区的单表（340+分区、约9亿条、400G），需要把半年前的数据挪到同库一模一样的备份表。试过 BR 无法直接恢复到备份表，AI 建议用 Dumpling + Lightning 导出，想请教该方案可行性和注意事项，或有没更好的办法。",
+      "reference": "可使用 EXCHANGE PARTITION 交换分区和非分区表，类似重命名表操作。例如：ALTER TABLE partitioned_table EXCHANGE PARTITION p1 WITH TABLE non_partitioned_table；交换的是 p1 分区表与 non_partitioned_table。需确保交换入分区中的所有行与分区定义匹配，否则交换会失败。",
+      "gold_sources": [
+        [
+          "partitioned-table.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "dumpling-overview.md",
+        "tidb-lightning/tidb-lightning-distributed-import.md",
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "br/br-snapshot-manual.md",
+        "tidb-lightning/data-import-best-practices.md",
+        "backup-and-restore-using-dumpling-lightning.md",
+        "releases/release-5.4.0.md",
+        "best-practices/tidb-best-practices.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "answer": "## 结论\n\n从文档片段看，**Dumpling + Lightning 这个方案不是这个场景的首选**：片段明确说 Dumpling 适合“全量备份少量数据（例如小于 50 GiB）且不要求备份速度”的场景，大量数据建议用 BR [6]。你这里是在同一个数据库内把数据复制到另一张结构相同的表，更贴近文档给出的 `INSERT INTO ... SELECT` 复制做法 [3]，配合分批写入的限制 [8]。\n\n## 分点说明\n\n**1. 关于 BR 无法直接恢复到备份表**\n你能确认的部分是：BR 恢复单个数据库时，由于备份元文件 `backupmeta` 记录了数据库名，**只能恢复到同名的数据库**，文档也推荐把备份恢复到另一个集群的同名数据库中 [4]。但片段只覆盖了库级恢复；至于表级恢复时能否重命名表，片段没有涉及，因此这一问未找到依据。因此，“BR 不能直接落到改名后的备份表”这个前提与片段能推出的结论方向一致（至少库级只能同名）[4]。\n\n**2. Dumpling + Lightning 的可行性**\n- 可行，但在这个数据量级上，这不是文档推荐的路径：400G 远超“小于 50 GiB”的适用区间；片段同时说明 Dumpling 也能导出大量数据，但 BR 是更好的工具 [6]。\n- Dumpling 支持用 table-filter 筛选数据 [1]，理论上可以只导出半年前的那部分数据。\n- 注意事项（片段能提供的）：如果走 Lightning 导入，源文件按主键有序可以达到最优导入性能；多个实例导入的源文件之间，主键/唯一索引重叠越少越好；每个表的二级索引数量、大小会影响导入速度，索引越少导入越快 [5]；配置参数方面可关注 `region-concurrency`、`send-kv-pairs`、`disk-quota`、`GOMEMLIMIT` [5]；另外，数据校验也是影响导入的关键因素之一 [5]。\n- **未找到依据的部分**：Lightning 按 `data-source-dir` 读取数据 [2]，但片段中没有说明如何把 Dumpling 导出的数据写入**另一张表名的表**（即库表重命名），这一环节无法从片段确认，需要你自己核实。\n\n**3. 更贴合场景的做法（基于片段）**\n在同一个数据库内复制数据，片段给出的现成做法是 Pipelined DML：\n```sql\nSET tidb_dml_type = \"bulk\";\nSET tidb_mem_quota_query = 0;\nSET tidb_enable_mutation_checker = OFF;\nINSERT INTO fa_new SELECT * FROM fa;\n```\n片段记录的效果是“1.2 亿行复制耗时 58m 42s” [3]。需要说明：该示例出自“分区表与非分区表之间转换”的最佳实践 [3]，并不等同于你这个“原表→备份表”的场景，但它至少说明同库内大批量复制可以用这种方式完成，可作为方案选项之一。\n\n同时注意事务大小限制：建议每个事务不超过 200 行、单行小于 100k，Insert/Update/Delete 都通过分 Batch 或加 Limit 限制 [8]；如果你还要从原表删除半年前的数据，文档建议用 `Delete from t where xx limit 5000` 循环删除，并以 `Affected Rows == 0` 作为结束条件；如果条件允许，应细化 Where 条件，避免一次性大删除越删越慢 [8]。\n\n**4. 关于分区维度的操作（如分区交换、按分区删除）**\n片段中没有这部分内容，因此无法据此给出建议。",
+      "correct": 0,
+      "judge_reason": "参考答案给出的更好办法是使用 EXCHANGE PARTITION 交换分区与非分区表，系统回答未提及该方法且称分区交换无依据、无法建议，漏答了问题关键点。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "Dumpling 导出单张分区表中半年前的数据（带 --where 过滤条件或指定分区）并用 TiDB Lightning 导入到同库中已存在的备份表，这个方案的可行性和注意事项有哪些（例如目标表已存在时如何配置、backend 选择、GC 设置、导入限速、数据冲突与唯一索引校验）",
+          "TiDB 是否支持用 EXCHANGE PARTITION 或 INSERT INTO ... SELECT 按分区直接把历史数据搬到备份表，这种做法的可行性、事务大小限制、GC 与限流注意事项",
+          "BR 能否通过恢复时指定库名或重命名表（如恢复到另一个 database、使用 -f 或表名映射）把数据恢复到同库的备份表，以及对应的限制",
+          "TiDB Lightning 向已存在的分区表导入大批量数据时的性能与注意事项（分区表支持情况、索引与 auto_increment、导入后统计信息收集）"
+        ]
+      }
+    },
+    {
+      "id": "v2-0728",
+      "type": "real",
+      "question": "7.1.1 升级到 8.5.1，CentOS 7 系统，可以直接升级吗？准备新集群部署 7.1.1，BR 迁移、TiCDC 拉平后原地升级到 8.5.1，会不会有不可控问题或已知问题？",
+      "reference": "可以。TiDB 从 v8.5.1 起恢复对 CentOS Linux 7 的兼容性测试和支持；在 CentOS 7 上部署或升级 TiDB v8.5 版本，需使用 v8.5.1 或以上版本。v8.4.0 和 v8.5.0 曾移除 CentOS 7 支持，升级到这些版本会导致集群不可用。",
+      "gold_sources": [
+        [
+          "releases/release-8.5.0.md",
+          "releases/release-8.5.1.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "releases/release-8.5.1.md",
+        "ticdc/ticdc-compatibility.md",
+        "releases/release-8.5.1.md",
+        "ticdc/ticdc-faq.md",
+        "releases/release-8.5.0.md",
+        "smooth-upgrade-tidb.md",
+        "releases/release-8.5.6.md",
+        "tidb-upgrade-migration-guide.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：CentOS 7 上可以直接升级到 TiDB 8.5.1——从 v8.5.1 起 TiDB 恢复了对 CentOS 7 的兼容性支持；但绝不能升到 8.5.0（8.4.0/8.5.0 已移除 CentOS 7 支持，升级会导致集群不可用）[1][5]。**\n\n关于你问的“会不会有不可控问题或已知问题”：文档片段中没有 7.1.1→8.5.1 的完整已知问题清单，无法据此保证“无问题”；但片段里有几个与你这个方案直接相关的限制和风险点，需要提前处理：\n\n**1. CentOS 7 上的版本要求**\n- 在 CentOS 7 上部署或升级到 TiDB v8.5 版本，必须使用 v8.5.1 或以上版本 [1]。\n- 由于 CentOS Linux 7 已 EOL，官方强烈建议将生产环境迁移到受支持的操作系统（如 Rocky Linux 9.1 及以上），并且未来版本会停止对 CentOS 7 的兼容性支持 [1]。\n\n**2. BR + TiCDC 组合的已知限制（与你的“BR 迁移、TiCDC 拉平”直接相关）**\n- BR 是直接生成 SST 文件导入 TiKV，**Changefeed 无法保证完整捕获通过 BR 恢复的数据** [4]。所以“BR 全量 + TiCDC 增量拉平”这种组合，增量链路对 BR 恢复的部分数据可能捕获不全，这是片段明确指出的限制。\n- 版本行为差异：v8.2.0 之前，如果集群中存在运行中的 Changefeed 任务，BR 会拒绝创建恢复任务；从 v8.2.0 开始，仅当 BR 恢复数据的 backupTs 小于所有 Changefeed 的 checkpointTs 时才允许创建恢复任务 [4]。你的新集群是 7.1.1（早于 v8.2.0），因此**不能先建好 Changefeed 再做 BR 恢复**，否则 BR 会拒绝；需要调整执行顺序。\n\n**3. TiCDC 跨大版本升级要求**\n- v8.1.x → v8.5.x 属于跨大版本升级，**不建议在 TiDB 集群滚动升级期间持续运行 Changefeed**，建议按“暂停所有 Changefeed → 滚动升级 TiDB 集群 → 恢复 Changefeed”执行 [2]。\n- 如果涉及老架构 TiCDC 升级到新架构，也需要先暂停所有 Changefeed 再升级 [2]。所以“原地升级到 8.5.1”这一步不能带着运行中的 Changefeed 直接滚。\n\n**4. 升级前评估**\n- 该迁移升级方案适用于 v6.5.0 及以上版本集群，7.1.1 满足 [8]。\n- 检查 TiCDC 适用性：待同步表需包含有效索引；TiCDC 暂不支持 Sequence、TiFlash DDL 同步等；切换过程中应尽量避免在上游集群执行 DDL [8]。\n\n**5. 一个可考虑的简化点（基于片段推断）**\n片段明确允许在 CentOS 7 上**直接部署** v8.5.1 或以上版本 [1]。如果你的目标端就是 8.5.1，从片段看并没有“必须先部署 7.1.1 再原地升级”的要求；直接部署 8.5.1 可以少一次跨大版本 TiCDC 升级和架构切换。不过片段没有讨论你这种特定迁移方案的整体设计，这一点仅供参考。\n\n**6. 平滑升级选项**\n如果使用 TiUP 管理集群，TiUP 从 v1.14.0 起自适应支持平滑升级，直接使用 `tiup cluster upgrade` 即可，无需特殊操作；目前不支持 `tiup cluster patch` 方式 [6]。",
+      "correct": 1,
+      "judge_reason": "系统明确回答 CentOS 7 上可直接升级到 8.5.1，并正确说明 v8.5.1 起恢复兼容、8.4.0/8.5.0 已移除支持会导致不可用，与参考答案事实一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 7.1.1 是否支持直接原地升级到 8.5.1，跨版本升级路径和滚动升级步骤有何要求",
+          "TiDB 8.5 LTS 对 CentOS 7 操作系统的支持情况，是否有操作系统版本限制或推荐",
+          "TiDB 8.5.1 版本的已知问题（known issues）中与升级相关的缺陷有哪些",
+          "使用 BR 做数据迁移、TiCDC 做增量同步后再原地升级到 8.5.1 时，BR 和 TiCDC 的版本兼容性有哪些注意事项"
+        ]
+      }
+    },
+    {
+      "id": "v2-0729",
+      "type": "real",
+      "question": "8.5.4版本newarch配置不起作用，表路由功能用不了。TiCDC节点已开启newarch并重启生效，但Changefeed任务启动报错；官方说8.5.4开启该配置就可以实现表路由同步。",
+      "reference": "TiCDC 表路由从 v8.5.7 才开始引入，8.5.4 没有该功能，仅开启 newarch 不能实现表路由。该功能仅适用于 TiCDC 新架构；从 v8.5.7 起可在 Changefeed 的 sink.dispatchers 中配置 target-schema 和 target-table，将上游表映射到指定下游库表名。",
+      "gold_sources": [
+        [
+          "ticdc/ticdc-table-routing.md",
+          "releases/release-8.5.7.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "releases/release-8.5.4.md",
+        "ticdc/ticdc-faq.md",
+        "ticdc/ticdc-table-routing.md",
+        "ticdc/ticdc-server-config.md",
+        "ticdc/troubleshoot-ticdc.md",
+        "ticdc/ticdc-table-routing.md",
+        "releases/release-8.5.7.md",
+        "ticdc/ticdc-architecture.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "answer": "**结论：问题不在 `newarch` 配置本身，而在于表路由功能从 v8.5.7 才引入，8.5.4 即使开启了新架构也无法使用表路由。** 你听到的“8.5.4 开启配置即可实现表路由”这一说法并不准确：8.5.4（更准确说是 v8.5.4-release.1 起）引入的是 `newarch` 开关本身，表路由是后续版本才加入的。\n\n逐点说明：\n\n1. **`newarch` 在 8.5.4 是可用的**：`newarch` 配置项从 v8.5.4-release.1 版本开始引入，默认 `false`（老架构），设为 `true` 即开启新架构 [4]；8.5.4 Release Notes 也确认设置该配置项为 `true` 即可启用新架构 [1]。所以“配置不生效”并非因为该开关在 8.5.4 不存在。\n\n2. **表路由功能要求 v8.5.7**：表路由文档明确标注“从 v8.5.7 开始引入”，且配置前需先启用 TiCDC 新架构 [3]；8.5.7 Release Notes 也写明“从 v8.5.7 起，TiCDC 新架构支持表路由功能”，可在 Changefeed 的 `sink.dispatchers` 中使用 `target-schema` 和 `target-table`，并且“该功能仅适用于 TiCDC 新架构” [7]。因此，在 8.5.4 上，即使 `newarch=true` 已生效，使用 `sink.dispatchers` 进行表路由仍不可用。\n\n3. **建议做法**：将 TiCDC 集群升级到 v8.5.7 或以上版本，并保持新架构开启，再按表路由文档配置 `sink.dispatchers`（`matcher`、`target-schema`、`target-table` 字段）[3][6][7]。注意：对于同一个上游库的表路由到不同目标库时，库级 DDL（`CREATE/DROP/ALTER DATABASE`）必须能确定唯一目标库，否则该 DDL 同步会失败，因此需要提前创建下游目标库 [3]。\n\n4. **关于 Changefeed 启动报错**：片段中没有你遇到的具体报错信息，因此无法据此定位原因；若升级到 8.5.7 后仍有报错，需要根据实际的错误内容再排查。",
+      "correct": 1,
+      "judge_reason": "系统明确指出表路由从 v8.5.7 才引入，8.5.4 仅开启 newarch 无法使用表路由，并说明需在 v8.5.7+ 通过 sink.dispatchers 配置 target-schema/target-table，与参考答案一致。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiCDC 8.5.4 中 newarch 配置项的开启方式、生效条件以及是否需要其他配套配置",
+          "TiCDC Changefeed 启动失败（启动报错）的常见原因和排查方法",
+          "TiCDC 表路由（table routing / sink rules）功能的配置方法及在 8.5.4 版本中的支持情况"
+        ]
+      }
+    },
+    {
+      "id": "v2-0732",
+      "type": "real",
+      "question": "在服务器资源充足的情况下，哪些数据库参数可以调大？",
+      "reference": "对于 32 核及以上的实例，建议增大 TiKV 线程池以充分利用资源：可将 server.grpc-concurrency 调为 10，raftstore.apply-pool-size 调为 4，raftstore.store-pool-size 调为 4，raftstore.store-io-pool-size 调为 2。",
+      "gold_sources": [
+        [
+          "tidb-performance-tuning-config.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "pipelined-dml.md",
+        "tune-tikv-memory-performance.md",
+        "develop/dev-guide-connection-parameters.md",
+        "schema-cache.md",
+        "tiflash/tune-tiflash-performance.md",
+        "performance-tuning-practices.md",
+        "faq/sql-faq.md",
+        "develop/dev-guide-connection-parameters.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "answer": "结论：文档里明确提到“资源充足/内存充足时可以调大”的参数主要有 4 个，但每个都有适用场景，不能一概而论。\n\n**可以调大的参数：**\n\n1. **`tidb_mem_quota_query`**：在 Pipelined DML 场景下，建议至少设置为 2 GiB；如果 TiDB 内存充足，可以适当调大，避免执行器等部分的内存使用超出限制 [1]。\n2. **`scheduler-concurrency`**：通常保持默认值即可；在**导数据**的情况下，建议将该参数设置为 1024000 [2]。\n3. **`scheduler-worker-pool-size`**：这个参数控制写入线程数；当写入操作比较频繁、通过 `top -H -p tikv-pid` 看到 `sched-worker-pool` 线程特别忙时，需要调大该参数，以增加写线程个数 [2]。\n4. **`tidb_schema_cache_size`**：适用于有**大量数据库和表**（例如 10 万以上）的场景。当监控显示 schema 缓存命中率较低（一般低于 70% 会对 QPS 和延迟有明显影响），并且业务对 QPS 和延迟敏感时，建议调大该参数，并保持命中率在 85% 以上 [4]。\n\n**需要反向操作的参数（避免误解为“资源多就都调大”）：**\n\n- `split-table`：如果需要创建大量表（例如 10 万张以上），建议设置为 `false`，以减少 Region 数量并降低 TiKV 内存 [4]。\n- `performance.force-init-stats`：建议关闭，以减少 TiDB 启动时间 [4]。\n\n因此，“资源充足”只是调大的前提之一，还要结合具体场景（例如是否导入数据、是否写入频繁、库表数量是否很大）来判断；盲目调大不一定有益。",
+      "correct": 0,
+      "judge_reason": "系统回答未列出参考答案中的 server.grpc-concurrency、raftstore.apply-pool-size、raftstore.store-pool-size、raftstore.store-io-pool-size 等 TiKV 线程池参数，答成了其他参数，与标准答案不一致。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    },
+    {
+      "id": "v2-0733",
+      "type": "real",
+      "question": "使用 TiCDC 部署从库后，将主库慢 SQL 在从库回放，部分 SQL 比主库慢很多；主库执行计划用 TiFlash，从库用 IndexRangeScan，使用 hint READ_FROM_STORAGE 也无法强制从库 SQL 用 TiFlash，ignore_index 也无效，hint 看起来不生效。",
+      "reference": "MySQL 命令行客户端在 5.7.7 版本之前会默认清除 Optimizer Hints，导致 Hint 看起来不生效；可换新版本客户端，或在启动 mysql 客户端时加上 --comments 选项。",
+      "gold_sources": [
+        [
+          "tiflash/use-tidb-to-read-tiflash.md",
+          "optimizer-hints.md",
+          "comment-syntax.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "tiflash/use-tidb-to-read-tiflash.md",
+        "develop/dev-guide-hybrid-oltp-and-olap-queries.md",
+        "optimizer-hints.md",
+        "ticdc/ticdc-compatibility.md",
+        "identify-slow-queries.md",
+        "optimizer-hints.md",
+        "optimizer-hints.md",
+        "tiflash/create-tiflash-replicas.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "answer": "文档中没有专门讲“TiCDC 从库回放时 hint 不生效”的排查步骤；但按片段可以明确：**TiCDC 不会同步 TiFlash 副本相关 DDL，从库不会自动获得主库的 TiFlash 副本设置。若从库表没有 TiFlash 副本，`READ_FROM_STORAGE(TIFLASH[...])` 会被忽略并产生 warning，无法强制走 TiFlash。** `IGNORE_INDEX` 为何无效，片段里没有具体说明。\n\n分点说明：\n\n1. **从库没有 TiFlash 副本是最可能原因**  \n   TiCDC 同步表到下游 TiDB 集群时，不支持为表创建 TiFlash 副本，也不支持同步 TiFlash 相关 DDL，例如 `ALTER TABLE ... SET TIFLASH REPLICA`、`ALTER DATABASE ... SET TIFLASH REPLICA` [4][8]。因此主库上的 TiFlash 副本设置不会通过 TiCDC 自动带到从库。  \n   而 Hint 指定的表如果在指定引擎上不存在副本，Hint 会被忽略，并产生 warning [1]。所以从库上使用 `READ_FROM_STORAGE(tiflash[...])` 无法强制走 TiFlash，很可能是因为从库该表没有 TiFlash 副本。\n\n2. **还需要确认 engine 隔离条件**  \n   Hint 必须在满足 engine 隔离的前提下才生效；如果 Hint 中指定的引擎不在 engine 隔离列表中，Hint 同样会被忽略并产生 warning [1]。因此也要确认从库的 engine 隔离设置允许使用 TiFlash。  \n   另外，若要使用 TiFlash，从库需要按表构建 TiFlash 副本 [8]。\n\n3. **`READ_FROM_STORAGE` 的别名和 CTE 限制**  \n   如果查询中给表设置了别名，Hint 中必须使用别名，否则 Hint 会失效 [1][2][6]。另外，对公共表表达式（CTE）设置 `read_from_storage` Hint 是不起作用的 [2]。可从这两点排查 SQL 写法。\n\n4. **`IGNORE_INDEX` 的作用有限，且片段未解释其无效原因**  \n   文档只说明 `IGNORE_INDEX` 是提示优化器对指定表忽略给出的索引 [3]。片段中没有说明你当前场景下 `IGNORE_INDEX` 为什么无效。需要强调：即使 `IGNORE_INDEX` 生效，它也只是影响索引选择，不能替代“从库存在 TiFlash 副本”和“engine 隔离允许 TiFlash”这两个 `READ_FROM_STORAGE` 生效条件 [1][3]。\n\n5. **执行计划变化本身也可能与统计信息有关**  \n   片段提到统计信息过时或误差可能导致同类 SQL 的执行计划发生变化、执行变慢 [5]。但这只能解释计划变化，不能解释 TiFlash Hint 在无副本时被忽略的问题。\n\n结论：先在从库确认该表是否有 TiFlash 副本、engine 隔离是否允许 TiFlash，并检查 Hint 是否因别名或 CTE 写法失效；若从库没有 TiFlash 副本，`READ_FROM_STORAGE` 无法强制走 TiFlash [1][4][8]。",
+      "correct": 0,
+      "judge_reason": "参考答案指出 hint 不生效是 MySQL 客户端 5.7.7 之前默认清除 Optimizer Hints 导致，系统回答未提及该关键原因，反而给出从库无 TiFlash 副本等无关解释。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiDB 的 READ_FROM_STORAGE hint 如何指定查询使用 TiFlash，以及哪些情况下该 hint 会不生效？",
+          "TiDB 的 IGNORE_INDEX hint 语法是什么，哪些情况下 IGNORE_INDEX hint 会无效或不生效？",
+          "使用 TiCDC 同步到下游 TiDB 集群后，下游 TiFlash 副本需要如何单独配置，为什么下游查询可能无法使用 TiFlash？",
+          "主库与 TiCDC 下游从库对同一 SQL 生成不同执行计划（TiFlash 与 IndexRangeScan）可能由哪些统计信息、副本状态或会话变量差异导致？"
+        ]
+      }
+    },
+    {
+      "id": "v2-0735",
+      "type": "real",
+      "question": "现在有一套 tidb 数据库，3tidb、3pd、3tikv、1tiflash，由于资源不够，打算将一台 Ubuntu 系统、arm 架构的服务器当作 tiflash 节点加入 tidb 数据库，请问这样加入是否有问题？",
+      "reference": "自 v6.3.0 起，Linux ARM64 架构部署 TiFlash 要求 CPU 支持 ARMv8，需确保命令 `grep 'crc32' /proc/cpuinfo | grep 'asimd'` 有输出；满足该条件才可部署。",
+      "gold_sources": [
+        [
+          "hardware-and-software-requirements.md",
+          "tiflash/troubleshoot-tiflash.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "hardware-and-software-requirements.md",
+        "hardware-and-software-requirements.md",
+        "scale-tidb-using-tiup.md",
+        "hardware-and-software-requirements.md",
+        "releases/release-6.3.0.md",
+        "hardware-and-software-requirements.md",
+        "scale-tidb-using-tiup.md",
+        "releases/release-4.0.2.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "answer": "**结论：ARM 架构本身可以，但 Ubuntu 不在文档给出的受支持操作系统列表中，这样加入存在兼容性风险；此外还需满足 TiFlash 的 CPU 指令集要求并完成扩容前的准备工作。**\n\n**1. 操作系统：Ubuntu 未列入支持列表**\n文档给出的支持操作系统及对应 CPU 架构（含 ARM 64）的清单为：Red Hat Enterprise Linux 9.4+/8.6+、Amazon Linux 2、Amazon Linux 2023、Rocky Linux 9.1+、银河麒麟 V10 SP1/SP2/SP3、统信 UOS V20、openEuler 24.03 LTS SP4+、macOS 14+ [6]。**该清单中不包含 Ubuntu**，因此这台机器的操作系统不在文档明确支持的范围内，建议改用清单内的发行版。\n\n**2. ARM 架构：可用，但对 CPU 有硬性要求**\nTiDB 支持部署在 ARM 架构硬件平台 [1]；在 Linux ARM64 架构平台部署 TiFlash 时，CPU 必须支持 ARMv8 架构，需确保命令 `grep 'crc32' /proc/cpuinfo | grep 'asimd'` 有输出，这样才能利用向量扩展指令集让 TiFlash 向量化引擎获得更好性能 [2][5]。特别提醒：该要求是**从 v6.3.0 开始**生效的 [2][5]，请确认你的集群版本。\n\n**3. 扩容前还需确认的两件事**\n- 确认当前 TiDB 版本支持 TiFlash，否则需先升级集群至 v5.0 以上版本 [3]。\n- 执行 `tiup ctl:v<CLUSTER_VERSION> pd -u http://<pd_ip>:<pd_port> config set enable-placement-rules true` 开启 PD 的 Placement Rules 功能 [3]。\n\n**4. 加入方式**\n按扩容流程准备 scale-out.yml 后执行 `tiup cluster scale-out <cluster-name> scale-out.yml`；若执行命令的用户与新增机器未打通互信，需用 `-p` 输入新机器密码或用 `-i` 指定私钥文件 [7]。",
+      "correct": 1,
+      "judge_reason": "系统回答明确给出了 ARM64 部署 TiFlash 的 CPU 要求及校验命令，并说明从 v6.3.0 起生效，与参考答案事实一致；额外补充 Ubuntu 兼容性风险等不影响判定。",
+      "route": {
+        "type": "complex",
+        "sub_questions": [
+          "TiFlash 是否支持 ARM64（aarch64）架构，从哪个 TiDB 版本开始支持，在 ARM 架构上运行 TiFlash 有哪些已知限制或不支持的功能",
+          "TiFlash 对操作系统（如 Ubuntu）及版本有哪些要求，其支持矩阵中 Ubuntu 的哪些版本和 CPU 架构组合受支持",
+          "在已有 TiDB 集群（3 TiDB、3 PD、3 TiKV、1 TiFlash）中新增一台 TiFlash 节点需要哪些操作步骤和注意事项，包括拓扑文件配置、扩容命令以及 PD 中与 TiFlash 相关的副本与调度参数设置"
+        ]
+      }
+    },
+    {
+      "id": "v2-0736",
+      "type": "real",
+      "question": "在全备快照中不存在目标表、且该表在日志备份窗口内创建时，对同一 restored-ts 重复执行 br restore point --filter，为什么会在集群中积累同名表？官方文档对此如何说明？",
+      "reference": "官方文档明确：不支持重复恢复某段时间区间的日志，多次重复恢复同一区间日志可能造成恢复后的数据不正确；第一次恢复集群还必须指定全量快照，否则可能因 Table ID 重写规则导致部分新创建表的数据不正确。",
+      "gold_sources": [
+        [
+          "br/br-pitr-manual.md"
+        ]
+      ],
+      "retrieved_sources": [
+        "br/br-pitr-manual.md",
+        "br/br-checkpoint-restore.md",
+        "br/br-checkpoint-restore.md",
+        "br/br-pitr-manual.md",
+        "br/br-pitr-manual.md",
+        "br/br-checkpoint-restore.md",
+        "faq/backup-and-restore-faq.md",
+        "br/br-checkpoint-restore.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "answer": "**文档中没有关于“重复执行 `br restore point --filter` 会在集群中积累同名表”这部分内容**，也没有解释这种积累的机制。相反，按片段中的说明，目标集群已存在匹配的库表时恢复会直接失败，而不是新建一份同名表：\n\n1. **过滤恢复的前提是目标集群没有匹配的库表**：使用过滤器恢复前，需确保目标集群中不存在与过滤器匹配的数据库或表，否则恢复将失败并报错 [5]。\n2. **恢复过程中也不能创建同名库表**：在线恢复过程中不要创建与恢复对象同名的库表，否则恢复任务会因冲突而失败；该过程中由 PITR 创建的表在恢复完成前不可读写 [1]。\n3. **快照中没有、但在日志窗口内创建的表仍可能被恢复**：过滤器匹配的是 `restored-ts` 时刻的表名，只要该表在 `restored-ts` 时刻匹配 `--filter`（即使之前某刻不匹配），PITR 就会恢复它 [1][5]。这是表被纳入恢复范围的依据，但片段并未由此推出“重复执行会累积同名表”的结论。\n4. **同一 `restored-ts` 重跑在文档中属于断点续跑场景**：重新执行恢复命令时需指定与断点记录相同的 `start-ts` 和 `restored-ts`，否则 br 报错提示时间范围与断点记录不同 [6][8]。片段没有描述续跑会额外产生同名表。\n\n因此，按文档的通用原则，正确的操作是：重跑前先确认目标集群中不存在与过滤器匹配的库表，避免冲突报错 [5]；至于“同名表积累”的具体原因，片段无法回答。",
+      "correct": 0,
+      "judge_reason": "系统称文档没有相关内容、无法解释同名表积累，未答出参考答案明确的不支持重复恢复同一区间日志及首次恢复需指定全量快照等说明，且与官方说明矛盾。",
+      "route": {
+        "type": "simple",
+        "sub_questions": []
+      }
+    }
+  ]
+}

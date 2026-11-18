@@ -78,7 +78,7 @@ def _make_chain():
     s = get_settings()
     if not s.index_dir.exists():
         sys.exit("还没有索引，请先运行 `tidb-rag index`")
-    return build_chain(make_retriever(s), make_llm(s))
+    return build_chain(make_retriever(s), make_llm(s), s.answer_prompt)
 
 
 def _print_result(result: dict) -> None:
@@ -151,6 +151,8 @@ def cmd_eval(args: argparse.Namespace) -> None:
     if out.exists() and not args.force:
         sys.exit(f"{out} 已存在。换一个 --name，或者加 --force 覆盖")
     testset = filter_split(load_testset(s.testset_path(version)), args.split)
+    if args.types:  # 只跑指定题型，调提示词时用来快速看效果
+        testset = [t for t in testset if t["type"] in args.types]
     if args.limit:
         testset = testset[: args.limit]
     versions = _check_versions(s, version)
@@ -167,7 +169,8 @@ def cmd_eval(args: argparse.Namespace) -> None:
     if args.retrieval_only:
         results = run_retrieval_eval(testset, retriever, s.eval_concurrency)
     else:
-        results = run_eval(testset, build_chain(retriever, make_llm(s)), make_llm(s), s.eval_concurrency)
+        prompt = args.prompt or s.answer_prompt
+        results = run_eval(testset, build_chain(retriever, make_llm(s), prompt), make_llm(s), s.eval_concurrency)
     plans = getattr(retriever, "plans", {})
     for row in results:  # 记下每道题走了哪条路由、拆出了哪些子问题，方便分析
         if row["question"] in plans:
@@ -190,6 +193,8 @@ def cmd_eval(args: argparse.Namespace) -> None:
         "route_per_query": s.route_per_query if route else None,
         "route_max_chunks": s.route_max_chunks if route else None,
         "avg_chunks": round(sum(len(r["retrieved_sources"]) for r in results) / len(results), 2),
+        "answer_prompt": None if args.retrieval_only else (args.prompt or s.answer_prompt),
+        "types": args.types,
         "judge_version": None if args.retrieval_only else JUDGE_VERSION,
     }
     save_results(results, summary, out, config)
@@ -363,7 +368,7 @@ def cmd_latency(args: argparse.Namespace) -> None:
     testset = filter_split(load_testset(s.testset_path()), "dev")
     picked = random.Random(0).sample(testset, min(args.n, len(testset)))
     retriever = make_retriever(s, None, rerank, route)
-    chain = build_chain(retriever, make_llm(s))
+    chain = build_chain(retriever, make_llm(s), s.answer_prompt)
     t_ret, t_all = [], []
     for n, item in enumerate(picked, 1):
         start = time.perf_counter()
@@ -432,6 +437,8 @@ def main() -> None:
     p.add_argument("--rerank", help="临时指定重排序模型，传空字符串表示不重排序；不指定则用配置里的 RERANK_MODEL")
     p.add_argument("--route", choices=("on", "off"), help="临时开关问题复杂度路由；不指定则用配置里的 ROUTE")
     p.add_argument("--top-k", type=int, help="临时指定给模型的依据条数（简单问题）")
+    p.add_argument("--prompt", help="临时指定回答提示词版本，见 chain.py 的 ANSWER_PROMPTS")
+    p.add_argument("--types", nargs="+", help="只跑这些题型，例如 --types real unanswerable_near unanswerable_far")
     p.add_argument(
         "--split", default="dev", choices=("dev", "holdout", "all"), help="跑哪部分题，默认开发集；保留集只在阶段收尾时跑"
     )
