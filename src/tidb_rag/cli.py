@@ -74,11 +74,11 @@ def cmd_index(args: argparse.Namespace) -> None:
     print(f"BM25 索引已写入 {s.bm25_path}")
 
 
-def _make_chain(mode: str | None = None, rerank: str | None = None):
+def _make_chain():
     s = get_settings()
     if not s.index_dir.exists():
         sys.exit("还没有索引，请先运行 `tidb-rag index`")
-    return build_chain(make_retriever(s, mode, rerank), make_llm(s))
+    return build_chain(make_retriever(s), make_llm(s))
 
 
 def _print_result(result: dict) -> None:
@@ -160,10 +160,18 @@ def cmd_eval(args: argparse.Namespace) -> None:
         f"{'，只测检索' if args.retrieval_only else ''}…"
     )
     rerank = s.rerank_model if args.rerank is None else args.rerank
+    route = s.route if args.route is None else args.route == "on"
+    if args.top_k:  # 对照实验用：不拆分，直接多给模型几条依据
+        s = s.model_copy(update={"top_k": args.top_k})
+    retriever = make_retriever(s, mode, rerank, route)
     if args.retrieval_only:
-        results = run_retrieval_eval(testset, make_retriever(s, mode, rerank), s.eval_concurrency)
+        results = run_retrieval_eval(testset, retriever, s.eval_concurrency)
     else:
-        results = run_eval(testset, _make_chain(mode, rerank), make_llm(s), s.eval_concurrency)
+        results = run_eval(testset, build_chain(retriever, make_llm(s)), make_llm(s), s.eval_concurrency)
+    plans = getattr(retriever, "plans", {})
+    for row in results:  # 记下每道题走了哪条路由、拆出了哪些子问题，方便分析
+        if row["question"] in plans:
+            row["route"] = plans[row["question"]]
     summary = summarize(results)
     config = {
         "testset": version,
@@ -178,10 +186,17 @@ def cmd_eval(args: argparse.Namespace) -> None:
         "fetch_k": s.fetch_k,
         "rerank_model": rerank or None,
         "rerank_candidates": s.rerank_candidates if rerank else None,
+        "route": route,
+        "route_per_query": s.route_per_query if route else None,
+        "route_max_chunks": s.route_max_chunks if route else None,
+        "avg_chunks": round(sum(len(r["retrieved_sources"]) for r in results) / len(results), 2),
         "judge_version": None if args.retrieval_only else JUDGE_VERSION,
     }
     save_results(results, summary, out, config)
     print(format_summary(summary))
+    if plans:
+        n_complex = sum(r.get("route", {}).get("type") == "complex" for r in results)
+        print(f"\n路由：{n_complex}/{len(results)} 道题判为复杂问题，平均每题 {config['avg_chunks']} 条依据")
     print(f"\n逐题结果已写入 {out}")
 
 
@@ -336,6 +351,37 @@ def cmd_evaljudge(args: argparse.Namespace) -> None:
         print(json.dumps(judge_check.summarize(review_dir / f"judge-{args.name}.xlsx"), ensure_ascii=False, indent=2))
 
 
+def cmd_latency(args: argparse.Namespace) -> None:
+    """逐题串行测延迟（不并发，否则测到的是排队时间）。分别记录检索耗时和端到端耗时。"""
+    import random
+    import time
+    from statistics import median, quantiles
+
+    s = get_settings()
+    rerank = s.rerank_model if args.rerank is None else args.rerank
+    route = s.route if args.route is None else args.route == "on"
+    testset = filter_split(load_testset(s.testset_path()), "dev")
+    picked = random.Random(0).sample(testset, min(args.n, len(testset)))
+    retriever = make_retriever(s, None, rerank, route)
+    chain = build_chain(retriever, make_llm(s))
+    t_ret, t_all = [], []
+    for n, item in enumerate(picked, 1):
+        start = time.perf_counter()
+        retriever.invoke(item["question"])
+        t_ret.append(time.perf_counter() - start)
+        start = time.perf_counter()
+        chain.invoke({"question": item["question"]})
+        t_all.append(time.perf_counter() - start)
+        print(f"\r  {n}/{len(picked)}", end="", flush=True)
+
+    def fmt(xs):
+        return f"中位数 {median(xs):.2f}s，P90 {quantiles(xs, n=10)[-1]:.2f}s，平均 {sum(xs) / len(xs):.2f}s"
+
+    print(f"\n配置：rerank={rerank or '无'}，route={'开' if route else '关'}，{len(picked)} 道开发集题目")
+    print(f"  检索耗时：{fmt(t_ret)}")
+    print(f"  端到端耗时（检索加生成）：{fmt(t_all)}")
+
+
 def cmd_evalcmp(args: argparse.Namespace) -> None:
     s = get_settings()
     version = args.testset or s.testset_version
@@ -384,6 +430,8 @@ def main() -> None:
     p.add_argument("--retrieval-only", action="store_true", help="只算检索指标，不生成答案也不阅卷（快且不花对话模型的钱）")
     p.add_argument("--testset", choices=("v1", "v2"), help="用哪一版评测集，默认 v2")
     p.add_argument("--rerank", help="临时指定重排序模型，传空字符串表示不重排序；不指定则用配置里的 RERANK_MODEL")
+    p.add_argument("--route", choices=("on", "off"), help="临时开关问题复杂度路由；不指定则用配置里的 ROUTE")
+    p.add_argument("--top-k", type=int, help="临时指定给模型的依据条数（简单问题）")
     p.add_argument(
         "--split", default="dev", choices=("dev", "holdout", "all"), help="跑哪部分题，默认开发集；保留集只在阶段收尾时跑"
     )
@@ -413,6 +461,12 @@ def main() -> None:
     p.add_argument("name", help="评测结果名，例如 baseline-run1")
     p.add_argument("--correct-sample", type=int, default=40, help="export 时抽多少道判为正确的题，默认 40")
     p.set_defaults(func=cmd_evaljudge)
+
+    p = sub.add_parser("latency", help="串行测量检索和端到端延迟")
+    p.add_argument("--n", type=int, default=30, help="测多少道题，默认 30")
+    p.add_argument("--rerank", help="重排序模型，传空字符串表示不重排序")
+    p.add_argument("--route", choices=("on", "off"), help="开关问题复杂度路由")
+    p.set_defaults(func=cmd_latency)
 
     p = sub.add_parser("evalcmp", help="逐题对比两次评测结果：几题变好、几题变差")
     p.add_argument("base", help="作为基准的结果名")

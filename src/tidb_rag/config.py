@@ -47,7 +47,9 @@ class Settings(BaseSettings):
     # 索引与检索
     index_dir: Path = PROJECT_ROOT / "data" / "index" / "chroma"
     collection: str = "tidb_docs"
-    top_k: int = 5
+    # 给模型几条依据。从 5 改为 8：开发集答案正确率两遍平均从 0.847 提高到 0.892，
+    # 跨文档题和真实问题提升最多（两遍一致变好 21 题、变差 1 题）
+    top_k: int = 8
     retriever_mode: str = "hybrid"  # vector / bm25 / hybrid
     fetch_k: int = 20  # 混合检索时每一路先取多少候选
     bm25_path: Path = PROJECT_ROOT / "data" / "index" / "bm25.pkl"
@@ -55,6 +57,12 @@ class Settings(BaseSettings):
     # 默认 qwen3-rerank：开发集上答案正确率两遍平均从 0.792 提高到 0.847（gte-rerank-v2 基本没有效果）。
     rerank_model: str = "qwen3-rerank"
     rerank_candidates: int = 20  # 先取多少条候选交给重排序模型
+    # 问题复杂度路由（见 routing.py）：复杂问题拆成子问题分别检索。默认开启（项目决定）。
+    # 实测：在 top_k=8 的基础上答案正确率 0.888，与不路由的 0.892 无显著差别；检索延迟中位数从 0.6s 增加到 2.7s。
+    # 需要低延迟时可设 ROUTE=false
+    route: bool = True
+    route_per_query: int = 3  # 复杂问题里，原问题和每个子问题各取几条
+    route_max_chunks: int = 8  # 复杂问题合并后最多给模型几条依据
 
     # 评测：评测集和结果放在 eval/ 下并提交到 git，这样不同版本的指标可以对比
     eval_dir: Path = PROJECT_ROOT / "eval"

@@ -88,15 +88,32 @@ class HybridRetriever(BaseRetriever):
 MODES = ("vector", "bm25", "hybrid")
 
 
-def make_retriever(settings: Settings, mode: str | None = None, rerank_model: str | None = None) -> BaseRetriever:
-    """rerank_model 为 None 时用配置里的 RERANK_MODEL；为空字符串时不重排序。"""
+def make_retriever(
+    settings: Settings, mode: str | None = None, rerank_model: str | None = None, route: bool | None = None
+) -> BaseRetriever:
+    """rerank_model 为 None 时用配置里的 RERANK_MODEL，为空字符串时不重排序；route 为 None 时用配置里的 ROUTE。"""
+    route = settings.route if route is None else route
+    if route:
+        from .chain import make_llm
+        from .routing import RoutedRetriever, make_planner
+
+        return RoutedRetriever(
+            planner=make_planner(make_llm(settings)),
+            single=make_retriever(settings, mode, rerank_model, route=False),
+            per_query=make_retriever(
+                settings.model_copy(update={"top_k": settings.route_per_query}), mode, rerank_model, route=False
+            ),
+            max_chunks=settings.route_max_chunks,
+        )
     mode = mode or settings.retriever_mode
     if mode not in MODES:
         raise RuntimeError(f"未知的检索模式 {mode}，可选：{', '.join(MODES)}")
     rerank_model = settings.rerank_model if rerank_model is None else rerank_model
     if rerank_model:
         # 先按原方式取更多候选，再交给重排序模型挑 top_k
-        base = make_retriever(settings.model_copy(update={"top_k": settings.rerank_candidates}), mode, rerank_model="")
+        base = make_retriever(
+            settings.model_copy(update={"top_k": settings.rerank_candidates}), mode, rerank_model="", route=False
+        )
         return RerankRetriever(base=base, model=rerank_model, api_key=settings.embed_key, k=settings.top_k)
 
     # 混合模式下每一路多取一些候选（fetch_k），融合后再截到 top_k
