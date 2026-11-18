@@ -1,0 +1,3022 @@
+{
+  "config": {
+    "llm_model": "deepseek-flash",
+    "embed_model": "text-embedding-v4",
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "retriever_mode": "bm25",
+    "fetch_k": 20
+  },
+  "summary": {
+    "simple": {
+      "n": 100,
+      "hit": 0.94,
+      "recall": 0.94,
+      "mrr": 0.793,
+      "evidence_recall": 0.81,
+      "correct": null,
+      "judge_failed": 100
+    },
+    "multi": {
+      "n": 40,
+      "hit": 0.975,
+      "recall": 0.725,
+      "mrr": 0.938,
+      "evidence_recall": 0.637,
+      "correct": null,
+      "judge_failed": 40
+    },
+    "all": {
+      "n": 140,
+      "hit": 0.95,
+      "recall": 0.879,
+      "mrr": 0.835,
+      "evidence_recall": 0.761,
+      "correct": null,
+      "judge_failed": 140
+    }
+  },
+  "results": [
+    {
+      "id": "q001",
+      "type": "simple",
+      "question": "开启 tidb_rc_read_check_ts 后，TiDB 的 CPU 使用率和关键查询延迟指标有什么变化？",
+      "reference": "TiDB CPU 平均上升为 603%（577%->603%）。avg query duration 为 533μs（690μs->533μs），avg parse duration 为 13.4μs（13.5μs->13.4μs），avg compile duration 为 50.3μs（49.7μs->50.3μs），avg execution duration 为 466μs（623μs->466μs），avg pd tso wait duration 为 171μs（196μs->171μs）。",
+      "gold_sources": [
+        "performance-tuning-practices.md"
+      ],
+      "retrieved_sources": [
+        "performance-tuning-practices.md",
+        "performance-tuning-practices.md",
+        "performance-tuning-practices.md",
+        "system-variables.md",
+        "performance-tuning-practices.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q002",
+      "type": "simple",
+      "question": "在 TiDB 和 MySQL 中，用 CAST 把科学计数法表示的双精度浮点数转换成字符串时，显示结果有什么不同？",
+      "reference": "MySQL 在 -15 <= N <= 14 时显示完整数值，在 N < -15 或 N > 14 时显示科学计数法；TiDB 始终显示完整数值。例如 SELECT CAST(3.1415e15 AS CHAR)，MySQL 显示 3.1415e15，TiDB 显示 3141500000000000。",
+      "gold_sources": [
+        "functions-and-operators/cast-functions-and-operators.md"
+      ],
+      "retrieved_sources": [
+        "functions-and-operators/cast-functions-and-operators.md",
+        "data-type-numeric.md",
+        "tidb-troubleshooting-map.md",
+        "functions-and-operators/cast-functions-and-operators.md",
+        "data-type-overview.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q003",
+      "type": "simple",
+      "question": "在 TiDB 中，怎样让某个用户登录后自动拥有某个角色的权限，而不用每次手动执行 SET ROLE？",
+      "reference": "使用 SET DEFAULT ROLE 语句把角色与用户关联，例如 SET DEFAULT ROLE analyticsteam TO jennifer; 执行后，该用户连接 TiDB 时无需执行 SET ROLE 语句，就能拥有该角色相关联的权限。",
+      "gold_sources": [
+        "sql-statements/sql-statement-grant-role.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-grant-role.md",
+        "role-based-access-control.md",
+        "role-based-access-control.md",
+        "sql-statements/sql-statement-set-role.md",
+        "sql-statements/sql-statement-set-default-role.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q004",
+      "type": "simple",
+      "question": "TiCDC 的 Simple Protocol 支持哪些消息编码格式？Avro 格式与 JSON 格式在字段上有什么区别？",
+      "reference": "Simple Protocol 支持把消息编码为 JSON 和 Avro 两种格式。每个 Message 只包含一个事件。Avro 格式消息的字段和含义与 JSON 格式一致，仅编码格式不同。",
+      "gold_sources": [
+        "ticdc/ticdc-simple-protocol.md"
+      ],
+      "retrieved_sources": [
+        "ticdc/ticdc-simple-protocol.md",
+        "ticdc/ticdc-simple-protocol.md",
+        "ticdc/ticdc-simple-protocol.md",
+        "ticdc/ticdc-simple-protocol.md",
+        "ticdc/ticdc-simple-protocol.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q005",
+      "type": "simple",
+      "question": "TiDB 的非事务 DML 语句是怎么把一次删除拆成多个 batch 来执行的？",
+      "reference": "先根据原语句筛选条件和拆分列查出满足条件的列值，排序后按 batch size 分组；每组取首末列值，用 C BETWEEN 首末值 缩小该组数据范围，并把该条件嵌入原 WHERE 条件；随后依次执行所有 batch，收集并合并各分组错误，最后作为整个非事务 DML 语句的结果返回。",
+      "gold_sources": [
+        "non-transactional-dml.md"
+      ],
+      "retrieved_sources": [
+        "non-transactional-dml.md",
+        "non-transactional-dml.md",
+        "develop/dev-guide-delete-data.md",
+        "non-transactional-dml.md",
+        "sql-statements/sql-statement-batch.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q006",
+      "type": "simple",
+      "question": "TiDB 从哪个版本开始支持 KILL 语句跨节点终止查询？这个功能默认开启吗？",
+      "reference": "从 v6.1.0 起引入 Global Kill 功能，由 enable-global-kill 配置项控制，默认启用。启用后，KILL 和 KILL TIDB 语句都能跨节点终止查询或连接，语句会被转发给对应的 TiDB 节点执行。",
+      "gold_sources": [
+        "sql-statements/sql-statement-kill.md"
+      ],
+      "retrieved_sources": [
+        "tidb-configuration-file.md",
+        "sql-statements/sql-statement-kill.md",
+        "faq/manage-cluster-faq.md",
+        "tidb-configuration-file.md",
+        "sql-statements/sql-statement-kill.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q007",
+      "type": "simple",
+      "question": "在 INFORMATION_SCHEMA 中，哪个表可以查看当前会话的 session 变量信息？它包含哪些字段？",
+      "reference": "使用 INFORMATION_SCHEMA 中的 SESSION_VARIABLES 表，它提供 session 变量信息，数据与执行 SHOW SESSION VARIABLES 语句的结果类似。该表包含两个字段：VARIABLE_NAME（varchar(64)）和 VARIABLE_VALUE（varchar(1024)）。",
+      "gold_sources": [
+        "information-schema/information-schema-session-variables.md"
+      ],
+      "retrieved_sources": [
+        "pipelined-dml.md",
+        "information-schema/information-schema-cluster-load.md",
+        "information-schema/information-schema-cluster-systeminfo.md",
+        "tidb-resource-control-ru-groups.md",
+        "information-schema/information-schema-cluster-hardware.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q008",
+      "type": "simple",
+      "question": "TiCDC 同步数据到 Pulsar 时，如何配置 Topic 分发器，让不同库表的数据变更发送到不同的 Topic？",
+      "reference": "可使用 matcher 和 topic 配置分发规则，topic 支持 {schema}、{table} 占位符。例如 matcher = ['*.*'], topic = \"{schema}_{table}\" 会按“库名_表名”分发所有表，test.account 的数据变更发送到 test_account。也可用固定前缀或通配匹配指定库表。",
+      "gold_sources": [
+        "ticdc/ticdc-sink-to-pulsar.md"
+      ],
+      "retrieved_sources": [
+        "ticdc/ticdc-sink-to-pulsar.md",
+        "ticdc/ticdc-sink-to-pulsar.md",
+        "ticdc/ticdc-sink-to-kafka.md",
+        "ticdc/ticdc-sink-to-pulsar.md",
+        "ticdc/ticdc-sink-to-pulsar.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q009",
+      "type": "simple",
+      "question": "TiDB 的向量搜索功能支持哪些部署形态，对版本有什么要求？",
+      "reference": "向量搜索支持 TiDB Self-Managed、TiDB Cloud Starter、TiDB Cloud Essential 和 TiDB Cloud Dedicated。其中 Self-Managed 和 Cloud Dedicated 需 TiDB v8.4.0 或更高版本，推荐 v8.5.0 或更高。该功能目前为 beta 版本，可能随时变更。",
+      "gold_sources": [
+        "ai/reference/vector-search-improve-performance.md"
+      ],
+      "retrieved_sources": [
+        "faq/deploy-and-maintain-faq.md",
+        "faq/deploy-and-maintain-faq.md",
+        "choose-index.md",
+        "ai/reference/vector-search-limitations.md",
+        "ai/integrations/vector-search-integrate-with-django-orm.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q010",
+      "type": "simple",
+      "question": "ProxySQL 的查询规则在应对数据库过载时能起什么作用？具体有哪些处理方式？",
+      "reference": "可以起作用。数据库可能因高流量、错误代码或恶意攻击而过载，因此需要审核 SQL。使用 ProxySQL 的查询规则，可以通过重路由、改写 SQL 或拒绝查询等方式来有效应对这些问题。",
+      "gold_sources": [
+        "develop/dev-guide-proxysql-integration.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-proxysql-integration.md",
+        "choose-index.md",
+        "develop/dev-guide-proxysql-integration.md",
+        "develop/dev-guide-proxysql-integration.md",
+        "develop/dev-guide-proxysql-integration.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q011",
+      "type": "simple",
+      "question": "Data Migration 把 DDL 同步到下游时，哪些语句会被自动改写？分别改成什么形式？",
+      "reference": "CREATE DATABASE 和 CREATE TABLE 会被改写为带上 IF NOT EXISTS；DROP DATABASE、DROP TABLE、DROP INDEX 会被改写为带上 IF EXISTS。",
+      "gold_sources": [
+        "dm/dm-ddl-compatible.md"
+      ],
+      "retrieved_sources": [
+        "dm/dm-ddl-compatible.md",
+        "dm/dm-faq.md",
+        "dm/dm-compatibility-catalog.md",
+        "dm/dm-dml-replication-logic.md",
+        "dm/dm-glossary.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q012",
+      "type": "simple",
+      "question": "TiDB 的逻辑优化会对查询做哪些关键改写？像 IN 子查询会被改写掉吗？",
+      "reference": "TiDB 逻辑优化包含子查询相关优化、列裁剪、关联子查询去关联、Max/Min 消除、谓词下推、分区裁剪、TopN 和 Limit 下推、Join Reorder、从窗口函数中推导 TopN 或 Limit 等改写。例如 IN 子查询会被改写，最终执行计划中不再出现该 IN 子查询。",
+      "gold_sources": [
+        "sql-logical-optimization.md"
+      ],
+      "retrieved_sources": [
+        "sql-logical-optimization.md",
+        "subquery-optimization.md",
+        "subquery-optimization.md",
+        "subquery-optimization.md",
+        "subquery-optimization.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q013",
+      "type": "simple",
+      "question": "TSO 节点的 --advertise-listen-addr 参数有什么作用？在 Docker 或 NAT 环境下应该如何配置？",
+      "reference": "用于外部访问 TSO 节点的 URL，默认值为 ${listen-addr}。在 Docker 或 NAT 等客户端无法通过节点自身监听地址访问的情况下，可将其设置为外部可达地址，例如 http://192.168.100.113:3379。",
+      "gold_sources": [
+        "command-line-flags-for-tso-configuration.md"
+      ],
+      "retrieved_sources": [
+        "command-line-flags-for-tso-configuration.md",
+        "tso-configuration-file.md",
+        "command-line-flags-for-scheduling-configuration.md",
+        "scheduling-configuration-file.md",
+        "command-line-flags-for-tikv-configuration.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q014",
+      "type": "simple",
+      "question": "TiDB Data Migration 的子任务有哪些状态？运行中的子任务暂停或出错后会变成什么状态，之后还能恢复运行吗？",
+      "reference": "子任务状态包括 New、Running、Paused、Finished、Stopped。任务启动后进入 Running；Running 状态下执行 pause-task 或发生错误会转为 Paused；执行 stop task 会转为 Stopped；Paused 状态可通过 resume-task 恢复为 Running，也可因错误转为 Finished。",
+      "gold_sources": [
+        "dm/dm-query-status.md"
+      ],
+      "retrieved_sources": [
+        "dm/dm-query-status.md",
+        "dm/dm-query-status.md",
+        "dm/dm-arch.md",
+        "dm/handle-failed-ddl-statements.md",
+        "dm/dm-glossary.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q015",
+      "type": "simple",
+      "question": "information_schema 中的 RESOURCE_GROUPS 表包含哪些字段？",
+      "reference": "RESOURCE_GROUPS 表展示所有资源组的信息，字段包括 NAME、RU_PER_SEC、PRIORITY、BURSTABLE、QUERY_LIMIT 和 BACKGROUND。",
+      "gold_sources": [
+        "information-schema/information-schema-resource-groups.md"
+      ],
+      "retrieved_sources": [
+        "information-schema/information-schema-cluster-systeminfo.md",
+        "tidb-resource-control-ru-groups.md",
+        "information-schema/information-schema-resource-groups.md",
+        "dashboard/dashboard-resource-manager.md",
+        "tidb-resource-control-ru-groups.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q016",
+      "type": "simple",
+      "question": "用 TiUP Cluster 管理集群时，如果想在部署前后做一次集群检查，应该用哪个命令？",
+      "reference": "使用 check 命令，它的作用是对部署前后的集群进行检查。",
+      "gold_sources": [
+        "tiup/tiup-component-cluster.md"
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-component-cluster-rename.md",
+        "tiup/tiup-cluster.md",
+        "tiup/tiup-component-cluster.md",
+        "tiup/tiup-component-cluster-destroy.md",
+        "dashboard/dashboard-ops-deploy.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q017",
+      "type": "simple",
+      "question": "如何让 TRACE 语句以日志格式输出执行信息？",
+      "reference": "在 TRACE 后加上 FORMAT='log'，再接要执行的 SQL 语句，例如 TRACE FORMAT='log' SELECT * FROM mysql.user; 返回结果包含 time、event、tags、spanName 等列，展示各 span 的启动信息。",
+      "gold_sources": [
+        "sql-statements/sql-statement-trace.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-trace.md",
+        "sql-statements/sql-statement-explain.md",
+        "sql-statements/sql-statement-explain.md",
+        "sql-tuning-overview.md",
+        "sql-statements/sql-statement-trace.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q018",
+      "type": "simple",
+      "question": "PingCAP Clinic Server 诊断服务对集群数量、数据存储容量和数据包大小有哪些使用限制？",
+      "reference": "每个组织最多创建 10 个集群；诊断数据存储容量 50 GB/集群；诊断数据最长存储 180 天；数据包最大 3 GB；诊断数据重建保存时间最长 3 天。免费服务期为 2022 年 7 月 15 日至 2025 年 4 月 15 日。",
+      "gold_sources": [
+        "clinic/clinic-introduction.md"
+      ],
+      "retrieved_sources": [
+        "clinic/clinic-introduction.md",
+        "clinic/clinic-introduction.md",
+        "clinic/quick-start-with-clinic.md",
+        "clinic/clinic-user-guide-for-tiup.md",
+        "clinic/clinic-introduction.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q019",
+      "type": "simple",
+      "question": "使用 TiDB MCP Server 前需要满足哪些前置条件？",
+      "reference": "需要准备：一个 MCP 兼容的 client（如 Cursor 或 Claude Desktop）；Python 3.10 或更高版本及 uv（按官方安装指南安装）；以及一个 {{{ .starter }}} 实例，可在 TiDB Cloud 上创建免费的实例。",
+      "gold_sources": [
+        "ai/integrations/tidb-mcp-server.md"
+      ],
+      "retrieved_sources": [
+        "ai/integrations/tidb-mcp-server.md",
+        "ai/integrations/tidb-mcp-server.md",
+        "ai/integrations/tidb-mcp-windsurf.md",
+        "ai/integrations/tidb-mcp-claude-code.md",
+        "ai/integrations/tidb-mcp-vscode.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q020",
+      "type": "simple",
+      "question": "TiDB 中修改列类型有哪些 MySQL 兼容性限制？比如分区表或部分数据类型变更会报错吗？",
+      "reference": "不支持修改分区表上的列类型，会报错 ERROR 8200 Unsupported modify column: table is partition table。也不支持部分数据类型（如部分 TIME、BIT、SET、ENUM、JSON 等）向某些类型变更，因为 TiDB 的 CAST 函数与 MySQL 行为存在兼容性问题。",
+      "gold_sources": [
+        "sql-statements/sql-statement-modify-column.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-alter-table.md",
+        "sql-statements/sql-statement-change-column.md",
+        "tidb-limitations.md",
+        "sql-statements/sql-statement-modify-column.md",
+        "mysql-compatibility.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.25,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q021",
+      "type": "simple",
+      "question": "删除一个不存在的表时，DROP TABLE 和 DROP TABLE IF EXISTS 分别会返回什么结果？",
+      "reference": "DROP TABLE 不存在的表会报错：ERROR 1051 (42S02): Unknown table 'test.table_not_exists'；DROP TABLE IF EXISTS 则执行成功，返回 Query OK，并产生 1 个 warning，SHOW WARNINGS 显示 Note 1051 Unknown table。",
+      "gold_sources": [
+        "sql-statements/sql-statement-drop-table.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-drop-table.md",
+        "dm/dm-ddl-compatible.md",
+        "sql-statements/sql-statement-drop-user.md",
+        "dm/feature-online-ddl.md",
+        "sql-statements/sql-statement-create-table.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q022",
+      "type": "simple",
+      "question": "在 SQL 里使用 INSERT ON DUPLICATE KEY UPDATE 更新数据时，语句一般怎么写？其中 table、columns、values、update_column、update_value 分别表示什么？",
+      "reference": "语句形式为 INSERT INTO {table} ({columns}) VALUES ({values}) ON DUPLICATE KEY UPDATE {update_column} = {update_value}; 其中 {table} 是表名，{columns} 是需插入的列名，{values} 是需插入的此列的值，{update_column} 是需更新的列名，{update_value} 是需更新的此列的值。",
+      "gold_sources": [
+        "develop/dev-guide-update-data.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-update-data.md",
+        "develop/dev-guide-update-data.md",
+        "develop/dev-guide-connection-parameters.md",
+        "develop/dev-guide-update-data.md",
+        "non-transactional-dml.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q023",
+      "type": "simple",
+      "question": "锁定表的统计信息后执行 ANALYZE 会有什么结果？解锁后能正常分析吗？",
+      "reference": "锁定后执行 ANALYZE 会出现 Warning 1105：skip analyze locked table: test.t，即跳过分析锁定表。解锁表 t 的统计信息后，ANALYZE 语句可以成功执行。",
+      "gold_sources": [
+        "statistics.md"
+      ],
+      "retrieved_sources": [
+        "statistics.md",
+        "sql-statements/sql-statement-unlock-stats.md",
+        "statistics.md",
+        "sql-statements/sql-statement-unlock-stats.md",
+        "sql-statements/sql-statement-overview.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q024",
+      "type": "simple",
+      "question": "TiDB Dashboard 概况页面的 Top SQL 语句区域会显示哪些 SQL 语句？使用该功能有什么前提条件？",
+      "reference": "显示最近一段时间内整个集群累计耗时最长的 10 类 SQL 语句；查询参数不同但结构相同的 SQL 会归为同一类。该功能仅在开启了 SQL 语句分析功能的集群上可用。",
+      "gold_sources": [
+        "dashboard/dashboard-overview.md"
+      ],
+      "retrieved_sources": [
+        "dashboard/dashboard-overview.md",
+        "dashboard/dashboard-statement-details.md",
+        "dashboard/dashboard-overview.md",
+        "dashboard/dashboard-overview.md",
+        "dashboard/top-sql.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q025",
+      "type": "simple",
+      "question": "配置 DM 数据源时，上游数据库的连接地址、账号密码和 TLS 证书应该怎么写？",
+      "reference": "在数据源配置的 from 部分填写 host（如 127.0.0.1）、port（如 3306）、user 和 password，密码推荐使用 dmctl 加密后的值；security 下配置 ssl-ca、ssl-cert、ssl-key 指向上游 TLS 证书路径，若不需要 TLS 可删除该部分。",
+      "gold_sources": [
+        "dm/quick-start-create-source.md"
+      ],
+      "retrieved_sources": [
+        "dm/dm-worker-configuration-file.md",
+        "ticdc/ticdc-sink-to-pulsar.md",
+        "ticdc/ticdc-changefeed-config.md",
+        "ticdc/ticdc-server-config.md",
+        "dm/dm-source-configuration-file.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q026",
+      "type": "simple",
+      "question": "开启非 Prepare 语句执行计划缓存后，怎么确认一条查询有没有命中缓存？如果没命中怎么查原因？",
+      "reference": "使用 EXPLAIN FORMAT='plan_cache' SELECT ... 验证查询能否命中缓存；无法命中时用 SHOW warnings 查看原因。注意不加 FORMAT='plan_cache' 的 EXPLAIN 永远不会命中缓存。",
+      "gold_sources": [
+        "sql-non-prepared-plan-cache.md"
+      ],
+      "retrieved_sources": [
+        "sql-non-prepared-plan-cache.md",
+        "sql-non-prepared-plan-cache.md",
+        "sql-non-prepared-plan-cache.md",
+        "sql-non-prepared-plan-cache.md",
+        "sql-prepared-plan-cache.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q027",
+      "type": "simple",
+      "question": "使用 pytidb 时，怎样在查询、删除、更新和搜索操作中应用过滤条件？",
+      "reference": "将 filters 参数传递给 table.query()、table.delete()、table.update() 和 table.search() 方法。filters 参数支持字典过滤器和 SQL 字符串过滤器两种格式。可对标量字段和 JSON 字段进行过滤。",
+      "gold_sources": [
+        "ai/guides/filtering.md"
+      ],
+      "retrieved_sources": [
+        "ai/guides/vector-search.md",
+        "ai/guides/filtering.md",
+        "ai/guides/vector-search.md",
+        "ai/guides/vector-search.md",
+        "ai/guides/vector-search-full-text-search-python.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q028",
+      "type": "simple",
+      "question": "TiDB 从收到一条 SQL 语句到生成最终执行计划，中间要经历哪些步骤？",
+      "reference": "TiDB 先用 parser 解析查询文本并做简单的合法性验证，然后对查询做逻辑等价变换，得到与原始查询等价的查询计划结构，最后根据数据分布和算子执行开销，选出最终执行计划。此外，执行 PREPARE 语句时可开启缓存来降低生成执行计划的开销。",
+      "gold_sources": [
+        "sql-optimization-concepts.md"
+      ],
+      "retrieved_sources": [
+        "sql-tuning-overview.md",
+        "sql-prepared-plan-cache.md",
+        "sql-optimization-concepts.md",
+        "ticdc/ticdc-overview.md",
+        "tiflash/tune-tiflash-performance.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q029",
+      "type": "simple",
+      "question": "TiDB 里怎么按用户查看客户端错误和警告的汇总信息？这张汇总表包含哪些字段？",
+      "reference": "查询 CLIENT_ERRORS_SUMMARY_BY_USER 表即可，字段包括：USER（已认证用户）、ERROR_NUMBER（MySQL 兼容错误码）、ERROR_MESSAGE（与错误码匹配的错误消息，预处理语句形式）、ERROR_COUNT（返回给用户的错误次数）、WARNING_COUNT（返回给用户的警告次数）、FIRST_SEEN（首次发送错误或警告的时间）、LAST_SEEN（最近一次发送的时间）。执行 FLUSH CLIENT_ERRORS_SUMMARY 语句可重置汇总。",
+      "gold_sources": [
+        "information-schema/client-errors-summary-by-user.md"
+      ],
+      "retrieved_sources": [
+        "information-schema/client-errors-summary-by-user.md",
+        "information-schema/information-schema.md",
+        "information-schema/client-errors-summary-by-host.md",
+        "information-schema/client-errors-summary-global.md",
+        "information-schema/client-errors-summary-by-host.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q030",
+      "type": "simple",
+      "question": "如何通过 API 只修改 TiProxy 的 log.level，而不影响其他配置项？",
+      "reference": "先发送 GET 请求到 /api/admin/config/ 查看当前配置；再把要修改的配置项写入 toml 文件（如 [log] level='warning'）；然后用 curl -X PUT --data-binary @test.toml 请求 /api/admin/config/ 更新；最后可再次 GET 确认。",
+      "gold_sources": [
+        "tiproxy/tiproxy-api.md"
+      ],
+      "retrieved_sources": [
+        "tiproxy/tiproxy-api.md",
+        "tiproxy/tiproxy-api.md",
+        "tiproxy/tiproxy-command-line-flags.md",
+        "tiproxy/tiproxy-api.md",
+        "dynamic-config.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q031",
+      "type": "simple",
+      "question": "在 TiDB 中更换客户端密钥和证书时，生成新的客户端 RSA 密钥所填写的附加信息需要满足什么条件？",
+      "reference": "填写的附加信息必须与已配置的 REQUIRE SUBJECT 信息一致，这样才能替换密钥和证书并保证在线用户不受影响。开始前还需先把集群中所有服务端和客户端使用的 CA 证书替换为新生成的组合 CA 证书。",
+      "gold_sources": [
+        "certificate-authentication.md"
+      ],
+      "retrieved_sources": [
+        "certificate-authentication.md",
+        "certificate-authentication.md",
+        "certificate-authentication.md",
+        "certificate-authentication.md",
+        "certificate-authentication.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q032",
+      "type": "simple",
+      "question": "TiKV 的 TIKV_STORE_STATUS 表中，LEADER_SIZE 和 REGION_SIZE 这两个字段分别表示什么？",
+      "reference": "LEADER_SIZE：Store 上的所有 leader 的近似总数据量 (MB)；REGION_SIZE：Store 上的所有 Region 的近似总数据量 (MB)。",
+      "gold_sources": [
+        "information-schema/information-schema-tikv-store-status.md"
+      ],
+      "retrieved_sources": [
+        "information-schema/information-schema-tikv-store-status.md",
+        "grafana-pd-dashboard.md",
+        "information-schema/information-schema-tikv-store-status.md",
+        "information-schema/information-schema-tikv-store-status.md",
+        "grafana-tikv-dashboard.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q033",
+      "type": "simple",
+      "question": "配置 TiDB 所在服务器的 sysctl 参数时，需要设置哪些项？",
+      "reference": "将 fs.file-max=1000000、net.core.somaxconn=32768、net.ipv4.tcp_syncookies=0、vm.overcommit_memory=1、vm.min_free_kbytes=1048576 追加到 /etc/sysctl.conf，再执行 sysctl -p。内存小于 16 GiB 时不要调大 vm.min_free_kbytes。",
+      "gold_sources": [
+        "check-before-deployment.md"
+      ],
+      "retrieved_sources": [
+        "information-schema/information-schema-cluster-systeminfo.md",
+        "tidb-lightning/tidb-lightning-configuration.md",
+        "tidb-configuration-file.md",
+        "check-before-deployment.md",
+        "information-schema/information-schema-cluster-systeminfo.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.25,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q034",
+      "type": "simple",
+      "question": "怎样让 TiDB 优化器强制选择 MPP 模式？",
+      "reference": "设置会话变量 tidb_enforce_mpp=1，使优化器忽略代价估算选择 MPP 模式；若要确保只执行分析型查询的 tidb-server 实例选中 MPP，可将 enforce-mpp 配置项改为 true。但若存在不支持 MPP 的因素（如没有 TiFlash 副本等），仍不会选择 MPP，可用 EXPLAIN 查看警告原因。",
+      "gold_sources": [
+        "tiflash/use-tiflash-mpp-mode.md"
+      ],
+      "retrieved_sources": [
+        "tiflash/use-tiflash-mpp-mode.md",
+        "tiflash/tune-tiflash-performance.md",
+        "system-variables.md",
+        "explore-htap.md",
+        "tidb-configuration-file.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q035",
+      "type": "simple",
+      "question": "TiDB Dashboard 监控关系图中的每个节点方框包含哪些信息？",
+      "reference": "每个方框节点代表一个监控项，包含监控项名称、监控项总耗时，以及监控项总耗时和查询总耗时的比例。节点监控的总耗时等于节点自身耗时加子节点耗时，因此部分节点会显示自身耗时和总耗时比例。鼠标悬停可显示总耗时、总次数、平均耗时和平均P99、P90、P80耗时。",
+      "gold_sources": [
+        "dashboard/dashboard-metrics-relation.md"
+      ],
+      "retrieved_sources": [
+        "dashboard/dashboard-metrics-relation.md",
+        "dashboard/dashboard-metrics-relation.md",
+        "dashboard/dashboard-metrics-relation.md",
+        "dashboard/dashboard-metrics-relation.md",
+        "dashboard/dashboard-metrics-relation.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q036",
+      "type": "simple",
+      "question": "TiDB 中忘记了 root 密码，应该如何恢复并重新设置密码？",
+      "reference": "在 tidb.toml 的 security 部分添加 skip-grant-table = true；终止该 tidb-server 进程；切换到操作系统 root 账号，在前台执行 scripts 目录下的 run_tidb.sh；再在新终端用 mysql -h 127.0.0.1 -P 4000 -u root 登录并修改密码。注意设置后只有操作系统 root 用户能启动 TiDB。",
+      "gold_sources": [
+        "user-account-management.md"
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-component-cluster-start.md",
+        "user-account-management.md",
+        "production-deployment-using-tiup.md",
+        "password-management.md",
+        "ai/integrations/tidb-mcp-claude-code.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q037",
+      "type": "simple",
+      "question": "用 DM 同步数据时，怎么配置校验任务来比对 hb_test 库里的所有表？",
+      "reference": "在 task 配置中设置 target-check-tables = [\"hb_test.*\"]，每个表需包含数据库名和表名，两者用 . 隔开。该配置在 dm-task = \"test\" 中会对 hb_test 库所有表进行校验，并自动从 DM 配置获取上游对下游库名的正则匹配，以校验同步后数据的一致性。",
+      "gold_sources": [
+        "sync-diff-inspector/dm-diff.md"
+      ],
+      "retrieved_sources": [
+        "sync-diff-inspector/dm-diff.md",
+        "dm/dm-best-practices.md",
+        "sync-diff-inspector/dm-diff.md",
+        "dm/dm-continuous-data-validation.md",
+        "sync-diff-inspector/route-diff.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q038",
+      "type": "simple",
+      "question": "在 TiDB Data Migration 中配置上游数据库时，示例文件里主要需要设置哪些内容？",
+      "reference": "示例包含 source-id、是否启用 GTID/relay log、relay binlog 起始文件名和 GTID；from 中配置 host、port、user、password（推荐用 dmctl 加密密码）；security 中配置 ssl-ca、ssl-cert、ssl-key 等 TLS 参数。",
+      "gold_sources": [
+        "dm/dm-source-configuration-file.md"
+      ],
+      "retrieved_sources": [
+        "dm/dm-source-configuration-file.md",
+        "dm/dm-source-configuration-file.md",
+        "dm/dm-manage-source.md",
+        "dm/dm-source-configuration-file.md",
+        "dm/dm-precheck.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q039",
+      "type": "simple",
+      "question": "PD 配置文件里的 store-limit-version 参数默认值是什么，支持哪些模式，各自有什么作用？",
+      "reference": "从 v7.1.0 版本开始引入，默认值为 v1，可选 v1 和 v2。v1 模式下可手动修改 store limit 来限制单个 TiKV 调度速度；v2 模式下无需关注 store limit 值，PD 会根据 TiKV Snapshot 执行情况动态调整 TiKV 调度速度。",
+      "gold_sources": [
+        "pd-configuration-file.md"
+      ],
+      "retrieved_sources": [
+        "choose-index.md",
+        "faq/manage-cluster-faq.md",
+        "pd-configuration-file.md",
+        "pd-control.md",
+        "configure-store-limit.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q040",
+      "type": "simple",
+      "question": "TiDB 中 WITH 语句如何使用？非递归 CTE 和递归 CTE 分别怎么写？",
+      "reference": "非递归 CTE 示例：WITH cte AS (SELECT 1, 2) SELECT * FROM cte t1, cte t2; 递归 CTE 需使用 WITH RECURSIVE，例如：WITH RECURSIVE cte(a) AS (SELECT 1 UNION SELECT a+1 FROM cte WHERE a < 5) SELECT * FROM cte; 结果为 a 从 1 到 5。",
+      "gold_sources": [
+        "sql-statements/sql-statement-with.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-use-common-table-expression.md",
+        "sql-statements/sql-statement-with.md",
+        "develop/dev-guide-use-common-table-expression.md",
+        "develop/dev-guide-use-common-table-expression.md",
+        "develop/dev-guide-use-common-table-expression.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q041",
+      "type": "simple",
+      "question": "在 Debian、Ubuntu 或 CentOS 系统上怎样安装 OpenSSL 来配合 DM 生成自签名证书？",
+      "reference": "Debian 或 Ubuntu 系统执行 apt install openssl；RedHat 或 CentOS 系统执行 yum install openssl；也可以参考 OpenSSL 官方下载文档进行安装。",
+      "gold_sources": [
+        "dm/dm-generate-self-signed-certificates.md"
+      ],
+      "retrieved_sources": [
+        "generate-self-signed-certificates.md",
+        "dm/dm-generate-self-signed-certificates.md",
+        "dm/dm-generate-self-signed-certificates.md",
+        "dm/dm-generate-self-signed-certificates.md",
+        "generate-self-signed-certificates.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q042",
+      "type": "simple",
+      "question": "TiDB 的 CLUSTER_LOAD 表是用来做什么的？",
+      "reference": "CLUSTER_LOAD 表提供集群各个实例所在服务器的当前负载信息。",
+      "gold_sources": [
+        "information-schema/information-schema-cluster-load.md"
+      ],
+      "retrieved_sources": [
+        "information-schema/information-schema.md",
+        "quick-start-with-htap.md",
+        "faq/monitor-faq.md",
+        "faq/manage-cluster-faq.md",
+        "tiup/tiup-cluster-topology-reference.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q043",
+      "type": "simple",
+      "question": "TiFlash 的吞吐性能可以通过哪些监控指标来分析？",
+      "reference": "可查看 MPP Query count（TiFlash 实例的 MPP 查询数）、Request QPS（coprocessor 请求数，含 MPP、batch、cop、remote read 等）和 Executor QPS（各 dag 算子请求数，如 table_scan、selection、aggregation、join 等）。remote read 增多一般意味着系统出现问题。",
+      "gold_sources": [
+        "tiflash-performance-tuning-methods.md"
+      ],
+      "retrieved_sources": [
+        "tiflash-performance-tuning-methods.md",
+        "tiflash-performance-tuning-methods.md",
+        "tiflash-performance-tuning-methods.md",
+        "ticdc-performance-tuning-methods.md",
+        "latency-breakdown.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q044",
+      "type": "simple",
+      "question": "TiDB 把 tidb_redact_log 设置为 MARKER 后，日志中的敏感信息会怎样显示？",
+      "reference": "当 tidb_redact_log 设为 MARKER 后，TiDB 日志中会用 ‹ › 符号标记出敏感信息，你可以根据需求自定义脱敏规则来处理日志中的敏感信息。",
+      "gold_sources": [
+        "log-redaction.md"
+      ],
+      "retrieved_sources": [
+        "log-redaction.md",
+        "log-redaction.md",
+        "log-redaction.md",
+        "log-redaction.md",
+        "tikv-configuration-file.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q045",
+      "type": "simple",
+      "question": "SQL 中的子查询一般可以分成哪几类？",
+      "reference": "通常分为五类：标量子查询、派生表、存在性测试、集合比较，以及作为比较运算符操作数的子查询。",
+      "gold_sources": [
+        "develop/dev-guide-use-subqueries.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-use-subqueries.md",
+        "subquery-optimization.md",
+        "develop/dev-guide-use-subqueries.md",
+        "develop/dev-guide-index-best-practice.md",
+        "correlated-subquery-optimization.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q046",
+      "type": "simple",
+      "question": "在 TiDB 中查看 TIFLASH_REPLICA 表时，PROGRESS 字段表示什么？它对下推查询有什么影响？",
+      "reference": "PROGRESS 表示 TiFlash 副本同步进度，范围是 [0, 1]，精确到小数点后两位，刷新精度为分钟级。当 AVAILABLE 为 1 且 PROGRESS 小于 1 时，表示副本落后 TiKV 较多，下推到 TiFlash 的查询很可能因等待数据同步超时而失败。",
+      "gold_sources": [
+        "information-schema/information-schema-tiflash-replica.md"
+      ],
+      "retrieved_sources": [
+        "information-schema/information-schema-tiflash-replica.md",
+        "benchmark/benchmark-tidb-using-ch.md",
+        "tiflash/create-tiflash-replicas.md",
+        "develop/dev-guide-hybrid-oltp-and-olap-queries.md",
+        "blocklist-control-plan.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q047",
+      "type": "simple",
+      "question": "TiUP 的组件从哪里下载，怎样自定义镜像仓库地址？",
+      "reference": "TiUP 所有组件从镜像仓库下载，镜像仓库包含组件 TAR 包及版本、入口启动文件、校验和等元信息。默认使用官方镜像仓库，可通过 TIUP_MIRRORS 环境变量自定义，镜像仓库支持本地文件目录或在线 HTTP 服务器。",
+      "gold_sources": [
+        "tiup/tiup-terminology-and-concepts.md"
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-terminology-and-concepts.md",
+        "tiup/tiup-command-install.md",
+        "tiup/tiup-mirror.md",
+        "tiup/tiup-mirror.md",
+        "tiup/tiup-mirror.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q048",
+      "type": "simple",
+      "question": "集群中部署了多个 PD 实例时，我该怎么访问 TiDB Dashboard？",
+      "reference": "如果能直接访问每个 PD 实例的地址和端口，把 Dashboard 地址中的 127.0.0.1:2379 替换为任意一个 PD 实例的地址和端口即可。若处于防火墙或反向代理环境、无法直接访问每个 PD 实例，需正确配置防火墙或反向代理规则，否则可能无法访问。",
+      "gold_sources": [
+        "dashboard/dashboard-access.md"
+      ],
+      "retrieved_sources": [
+        "dashboard/dashboard-ops-deploy.md",
+        "dashboard/dashboard-ops-security.md",
+        "dashboard/dashboard-access.md",
+        "dashboard/dashboard-faq.md",
+        "dashboard/dashboard-ops-reverse-proxy.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q049",
+      "type": "simple",
+      "question": "TiDB 里的 UNION 默认会去掉重复行吗？UNION ALL 和 UNION DISTINCT 有什么区别？",
+      "reference": "TiDB 支持 UNION ALL 和 UNION DISTINCT 两种并集，区别在于 UNION DISTINCT 会对并集结果去重，UNION ALL 不会。TiDB 中默认使用 UNION DISTINCT。例如 t1 含 1、2，t2 含 1、3，UNION DISTINCT 结果为 1、2、3 共 3 行，UNION ALL 结果为 1、2、1、3 共 4 行。",
+      "gold_sources": [
+        "functions-and-operators/set-operators.md"
+      ],
+      "retrieved_sources": [
+        "functions-and-operators/set-operators.md",
+        "functions-and-operators/window-functions.md",
+        "functions-and-operators/window-functions.md",
+        "sql-statements/sql-statement-with.md",
+        "functions-and-operators/window-functions.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q050",
+      "type": "simple",
+      "question": "DISTRIBUTE TABLE 语句从哪个版本开始支持？它可以用来做什么？",
+      "reference": "DISTRIBUTE TABLE 从 v8.5.4 和 v9.0.0 开始引入，用于对表的 Region 重新进行均衡调度，执行后返回 JOB_ID。示例中 RULE = \"leader-scatter\" 针对 TiKV 上 Leader 所在的 Region，RULE = \"learner-scatter\" 针对 TiFlash 上 Learner 所在的 Region，也可对分区表的指定分区进行调度。",
+      "gold_sources": [
+        "sql-statements/sql-statement-distribute-table.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-distribute-table.md",
+        "sql-statements/sql-statement-distribute-table.md",
+        "sql-statements/sql-statement-distribute-table.md",
+        "sql-statements/sql-statement-cancel-distribution-job.md",
+        "sql-statements/sql-statement-distribute-table.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q051",
+      "type": "simple",
+      "question": "在 TiDB 中设置密码过期策略需要什么权限？手动过期、账户级和全局级自动过期分别要求哪些权限？",
+      "reference": "手动设置密码过期、设置账户级别自动密码过期策略，需具有 SUPER 或 CREATE USER 权限；设置全局级别自动密码过期策略，需具有 SUPER 或 SYSTEM_VARIABLES_ADMIN 权限。",
+      "gold_sources": [
+        "password-management.md"
+      ],
+      "retrieved_sources": [
+        "password-management.md",
+        "password-management.md",
+        "password-management.md",
+        "password-management.md",
+        "mysql-schema/mysql-schema-user.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q052",
+      "type": "simple",
+      "question": "怎么给所有 store 统一设置添加和删除 peer 的速度上限？",
+      "reference": "可使用 tiup ctl:v<CLUSTER_VERSION> pd store limit all 5，将全部 store 添加和删除 peer 的速度上限设为每分钟 5 个；也可分别用 all 5 add-peer 或 all 5 remove-peer 只限制添加或删除 peer。",
+      "gold_sources": [
+        "configure-store-limit.md"
+      ],
+      "retrieved_sources": [
+        "pd-control.md",
+        "pd-control.md",
+        "configure-store-limit.md",
+        "configure-store-limit.md",
+        "configure-store-limit.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q053",
+      "type": "simple",
+      "question": "在 TiDB 中怎么往表里只插入部分字段的记录？另外删除或更新记录时如果不加过滤条件会有什么影响？",
+      "reference": "用 INSERT 语句可插入部分字段，如 INSERT INTO person(id,name) VALUES('2','bob')；插入整行用 INSERT INTO person VALUES(1,'tom','20170912')。修改字段用 UPDATE person SET birthday='20180808' WHERE id=2，删除用 DELETE FROM person WHERE id=2。注意 UPDATE 和 DELETE 不带 WHERE 过滤条件时会对全表操作。",
+      "gold_sources": [
+        "basic-sql-operations.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-tidb-crud-sql.md",
+        "basic-sql-operations.md",
+        "ai/guides/tables.md",
+        "ticdc/integrate-confluent-using-ticdc.md",
+        "ai/guides/vector-search.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q054",
+      "type": "simple",
+      "question": "DM 数据迁移延迟较大时，如何快速判断瓶颈是在 DM 组件内部还是在 TiDB 集群？",
+      "reference": "可先排查 Grafana 监控中“写入 SQL 到下游”部分的 DML queue remain length。诊断前需确保已正确安装配置 DM 监控组件，且相关组件正常运行，也可参考 DM 性能测试报告。",
+      "gold_sources": [
+        "dm/dm-handle-performance-issues.md"
+      ],
+      "retrieved_sources": [
+        "dm/dm-handle-performance-issues.md",
+        "dm/quick-start-with-dm.md",
+        "dm/dm-manage-schema.md",
+        "dm/manually-upgrade-dm-1.0-to-2.0.md",
+        "dm/quick-start-create-task.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q055",
+      "type": "simple",
+      "question": "TiDB v8.1.0 中分布式执行框架如何根据 tidb_service_scope 调度分布式任务？",
+      "reference": "从 v8.1.0 起，tidb_service_scope 可设为任意合法值。提交分布式任务时，任务会绑定当前连接 TiDB 节点的 tidb_service_scope 值，分布式执行框架只将任务调度到具有相同值的节点。若任务在 tidb_service_scope = '' 的节点提交，且集群存在 tidb_service_scope = 'background' 的节点，则调度到 background 节点。扩容新节点也按此规则决定是否调度。",
+      "gold_sources": [
+        "tidb-distributed-execution-framework.md"
+      ],
+      "retrieved_sources": [
+        "tidb-distributed-execution-framework.md",
+        "tidb-distributed-execution-framework.md",
+        "tidb-distributed-execution-framework.md",
+        "tidb-distributed-execution-framework.md",
+        "system-variables.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q056",
+      "type": "simple",
+      "question": "使用 TiDB Lightning 的逻辑导入模式时，导入速度慢可以从哪些方面进行优化？",
+      "reference": "逻辑导入性能主要取决于目标 TiDB 集群的写入性能，可参考 TiDB 性能优化文档；若写入未达瓶颈，可增大 Lightning 配置中的 region-concurrency（逻辑导入模式下表示写入并发数，默认值为 CPU 核数）；此外调整目标集群的 raftstore.apply-pool-size 和 raftstore.store-pool-size 参数也可能提升导入速度。",
+      "gold_sources": [
+        "tidb-lightning/tidb-lightning-logical-import-mode-usage.md"
+      ],
+      "retrieved_sources": [
+        "ticdc/ticdc-compatibility.md",
+        "tidb-lightning/tidb-lightning-compatibility-and-scenarios.md",
+        "tidb-lightning/tidb-lightning-logical-import-mode.md",
+        "tidb-lightning/tidb-lightning-logical-import-mode-usage.md",
+        "tidb-lightning/tidb-lightning-overview.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.25,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q057",
+      "type": "simple",
+      "question": "用 TiUP 部署 TiDB 集群时，pd_servers 中哪些配置项在部署完成后不能再修改？",
+      "reference": "部署完成后不能再修改的字段包括：host、listen_host、name、client_port、peer_port、deploy_dir、data_dir、log_dir、arch、os。",
+      "gold_sources": [
+        "tiup/tiup-cluster-topology-reference.md"
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-cluster-topology-reference.md",
+        "tiup/tiup-cluster-topology-reference.md",
+        "tiup/tiup-cluster-topology-reference.md",
+        "tiup/tiup-cluster-topology-reference.md",
+        "tiup/tiup-dm-topology-reference.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q058",
+      "type": "simple",
+      "question": "在 TiDB 中执行 EXPLAIN 时，如果标量子查询耗时很长导致语句跑不完，怎么禁止子查询提前执行？",
+      "reference": "从 v7.3.0 开始可设置系统变量 tidb_opt_enable_non_eval_scalar_subquery = ON，禁止这类标量子查询在 EXPLAIN 中提前执行计算展开。该变量默认值为 OFF，即会提前计算子查询，可能拖长 EXPLAIN 执行时间甚至无法完成。",
+      "gold_sources": [
+        "explain-walkthrough.md"
+      ],
+      "retrieved_sources": [
+        "system-variables.md",
+        "explain-walkthrough.md",
+        "explain-walkthrough.md",
+        "sql-statements/sql-statement-explain.md",
+        "explain-walkthrough.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q059",
+      "type": "simple",
+      "question": "为什么 TiDB Lightning 不能兼容 Placement Rules in SQL？",
+      "reference": "因为导入数据若包含放置策略，TiDB Lightning 会报错。它需要按导出文件中的放置规则定义在目标集群创建相应策略，但源集群和目标集群拓扑结构可能不同，导致创建出的策略语义错误。",
+      "gold_sources": [
+        "tidb-lightning/tidb-lightning-faq.md"
+      ],
+      "retrieved_sources": [
+        "placement-rules-in-sql.md",
+        "tidb-lightning/tidb-lightning-faq.md",
+        "tidb-lightning/tidb-lightning-faq.md",
+        "placement-rules-in-sql.md",
+        "faq/backup-and-restore-faq.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q060",
+      "type": "simple",
+      "question": "TiDB 从哪个版本开始支持 Range INTERVAL 分区？它是什么，语法怎么写？",
+      "reference": "TiDB v6.3.0 新增 Range INTERVAL 分区，它是 Range 分区的扩展，作为语法糖引入，可用指定间隔轻松创建分区。语法为 PARTITION BY RANGE [COLUMNS] (...) INTERVAL (...) FIRST PARTITION LESS THAN (...) LAST PARTITION LESS THAN (...)，并可选 NULL PARTITION、MAXVALUE PARTITION。",
+      "gold_sources": [
+        "partitioned-table.md"
+      ],
+      "retrieved_sources": [
+        "partitioned-table.md",
+        "partitioned-table.md",
+        "partitioned-table.md",
+        "partitioned-table.md",
+        "partitioned-table.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q061",
+      "type": "simple",
+      "question": "TiDB 中 Region 数量过多会带来哪些性能问题，可以通过什么方式减少这些开销？",
+      "reference": "Region 较小且数据量大时，Region 数量可能过多，带来更多资源开销并导致性能回退。可以调大 Region 大小（v8.4.0 起默认从 96 MiB 调整为 256 MiB），或开启 Hibernate Region、Region Merge 来减少过多 Region 带来的性能开销。",
+      "gold_sources": [
+        "tune-region-performance.md"
+      ],
+      "retrieved_sources": [
+        "tune-region-performance.md",
+        "choose-index.md",
+        "best-practices/best-practices-on-public-cloud.md",
+        "best-practices/index-management-best-practices.md",
+        "dashboard/continuous-profiling.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q062",
+      "type": "simple",
+      "question": "怎样让 TiFlash 以存算分离架构部署，而不是默认的存算一体？",
+      "reference": "TiUP 默认将 TiFlash 部署为存算一体架构，需手动准备拓扑配置文件（如 scale-out.topo.yaml）并加入 storage.s3 配置，表示部署时使用存算分离架构；再通过 flash.disaggregated_mode 指定节点类型：tiflash_compute 为 Compute Node，tiflash_write 为 Write Node。",
+      "gold_sources": [
+        "tiflash/tiflash-disaggregated-and-s3.md"
+      ],
+      "retrieved_sources": [
+        "tiflash/tiflash-disaggregated-and-s3.md",
+        "tiflash/tiflash-disaggregated-and-s3.md",
+        "tiflash/tiflash-disaggregated-and-s3.md",
+        "hardware-and-software-requirements.md",
+        "tiflash/tiflash-disaggregated-and-s3.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q063",
+      "type": "simple",
+      "question": "什么是向量嵌入？TiDB 如何支持向量嵌入的存储和搜索？",
+      "reference": "向量嵌入是一组数字序列，用于在高维空间中表示现实世界的对象，能捕捉非结构化数据的语义和上下文信息，是语义相似性搜索的基础。TiDB 提供向量数据类型和向量搜索索引，用于存储向量嵌入并执行向量搜索查询，查找最相关的数据。",
+      "gold_sources": [
+        "ai/concepts/vector-search-overview.md"
+      ],
+      "retrieved_sources": [
+        "ai/concepts/vector-search-overview.md",
+        "ai/integrations/vector-search-integration-overview.md",
+        "ai/integrations/vector-search-auto-embedding-cohere.md",
+        "ai/examples/vector-search-with-pytidb.md",
+        "ai/guides/vector-search.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q064",
+      "type": "simple",
+      "question": "在 TiDB 数据迁移工具中，怎样同时应用多条表库过滤规则？",
+      "reference": "在命令行中使用多个 `-f` 或 `--filter` 参数即可应用表库过滤规则。每个过滤规则采用 `db.table` 形式，支持通配符；BR、Dumpling、TiDB Lightning 均可用此方式。",
+      "gold_sources": [
+        "table-filter.md"
+      ],
+      "retrieved_sources": [
+        "table-filter.md",
+        "table-filter.md",
+        "table-filter.md",
+        "table-filter.md",
+        "table-filter.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q065",
+      "type": "simple",
+      "question": "DM-worker 的 Binlog replication 处理单元需要哪些最小权限？",
+      "reference": "Binlog replication 需要源库的 REPLICATION SLAVE（读取 binlog）和 REPLICATION CLIENT（SHOW MASTER STATUS、SHOW SLAVE STATUS）；目标库需要 SELECT、INSERT、UPDATE、DELETE、CREATE、DROP、ALTER、INDEX；并需要本地读/写磁盘。",
+      "gold_sources": [
+        "dm/dm-worker-intro.md"
+      ],
+      "retrieved_sources": [
+        "dm/dm-worker-intro.md",
+        "dm/dm-worker-intro.md",
+        "dm/dm-worker-intro.md",
+        "dm/dm-worker-intro.md",
+        "dm/dm-glossary.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q066",
+      "type": "simple",
+      "question": "TiKV Control 里修改 TiKV 配置用哪个子命令，如何指定配置项和值？",
+      "reference": "使用 modify-tikv-config 子命令，例如 tikv-ctl --host ip:port modify-tikv-config -n rocksdb.defaultcf.disable-auto-compactions -v true。",
+      "gold_sources": [
+        "tikv-control.md"
+      ],
+      "retrieved_sources": [
+        "tikv-control.md",
+        "tiup/tiup-cluster-topology-reference.md",
+        "tikv-control.md",
+        "tikv-control.md",
+        "tikv-control.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q067",
+      "type": "simple",
+      "question": "用 BACKUP DATABASE 备份 TiDB 数据库时，备份的数据会以什么形式、存放在哪里？",
+      "reference": "数据以 SST 文件的形式存储，存放于分布于所有 TiDB 和 TiKV 节点的指定备份目录中，例如示例中的 /mnt/backup/2020/04/。",
+      "gold_sources": [
+        "sql-statements/sql-statement-backup.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-backup.md",
+        "dr-backup-restore.md",
+        "br/br-snapshot-manual.md",
+        "sql-statements/sql-statement-restore.md",
+        "sql-statements/sql-statement-overview.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q068",
+      "type": "simple",
+      "question": "怎样查看列统计信息最近一次用于查询优化的时间以及最近一次收集的时间？",
+      "reference": "使用 SHOW COLUMN_STATS_USAGE 语句。它返回 Db_name、Table_name、Partition_name、Column_name、Last_used_at、Last_analyzed_at 等列；Last_used_at 表示最近一次将列统计信息用于查询优化的时间，Last_analyzed_at 表示最近一次收集列统计信息的时间。",
+      "gold_sources": [
+        "sql-statements/sql-statement-show-column-stats-usage.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-show-column-stats-usage.md",
+        "statistics.md",
+        "sql-statements/sql-statement-overview.md",
+        "sql-statements/sql-statement-show-stats-meta.md",
+        "statistics.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q069",
+      "type": "simple",
+      "question": "上游用 pt-osc 或 gh-ost 做持续同步时，怎样让 DM 自动处理 online DDL 变更？",
+      "reference": "在 DM 任务配置文件的全局参数中将 online-ddl 设置为 true，即可开启 DM 的 online DDL 支持，兼容上游使用 gh-ost、pt-osc 两种工具的自动处理。",
+      "gold_sources": [
+        "migrate-with-pt-ghost.md"
+      ],
+      "retrieved_sources": [
+        "migrate-with-pt-ghost.md",
+        "migrate-with-pt-ghost.md",
+        "dm/feature-online-ddl.md",
+        "migrate-with-pt-ghost.md",
+        "migrate-with-pt-ghost.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q070",
+      "type": "simple",
+      "question": "怎样使用 TiDB Dashboard 诊断报告分析大查询或写入造成的 QPS 抖动和延迟上升？",
+      "reference": "分别选取正常参考时间段和异常时间段生成对比诊断报告，两个时间段间隔应相同（如各3分钟），避免平均值差异不明显。查看 Compare Diagnose 报表，关注 tidb_qps 下降、tidb_query_duration 的 P999 上升、tidb_cop_duration 上升、tidb_kv_write_num 上升，以及 TiKV coprocessor 扫描 key/value 数量提升等指标。",
+      "gold_sources": [
+        "dashboard/dashboard-diagnostics-usage.md"
+      ],
+      "retrieved_sources": [
+        "dashboard/dashboard-diagnostics-usage.md",
+        "dashboard/dashboard-diagnostics-usage.md",
+        "dashboard/dashboard-diagnostics-usage.md",
+        "dashboard/dashboard-diagnostics-usage.md",
+        "dashboard/dashboard-diagnostics-usage.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q071",
+      "type": "simple",
+      "question": "怎么查看某张表的存储统计信息，比如表大小和 Region 数量？",
+      "reference": "可查询 TABLE_STORAGE_STATS 表，并用 table_schema 和 table_name 过滤。结果包含 TABLE_ID、PEER_COUNT、REGION_COUNT、EMPTY_REGION_COUNT、TABLE_SIZE、TABLE_KEYS 等字段。",
+      "gold_sources": [
+        "information-schema/information-schema-table-storage-stats.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-flush-stats-delta.md",
+        "best-practices/saas-best-practices.md",
+        "faq/backup-and-restore-faq.md",
+        "mysql-schema/mysql-schema.md",
+        "grafana-tidb-dashboard.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q072",
+      "type": "simple",
+      "question": "在 TiDB 中，如何查看某个用户被授予了哪些角色，以及如何查看某个角色对应的权限？",
+      "reference": "使用 SHOW GRANTS FOR 'dev1'@'localhost' 可查看用户被授予的角色；使用 SHOW GRANTS FOR 'dev1'@'localhost' USING 'app_developer' 可查看角色对应的权限。查看其他用户权限相关信息时，需要对 mysql 数据库拥有 SELECT 权限。",
+      "gold_sources": [
+        "role-based-access-control.md"
+      ],
+      "retrieved_sources": [
+        "role-based-access-control.md",
+        "role-based-access-control.md",
+        "role-based-access-control.md",
+        "develop/dev-guide-schema-design-overview.md",
+        "role-based-access-control.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q073",
+      "type": "simple",
+      "question": "从 Vitess 迁移数据到 TiDB 时，Dumpling 和 TiDB Lightning 可以怎样配合？TiDB Lightning 支持哪些导入模式？",
+      "reference": "Dumpling 和 TiDB Lightning 可协同完成从 Vitess 到 TiDB 的数据迁移。TiDB Lightning 支持两种模式：逻辑导入模式先将数据编码为 SQL 语句再执行导入；物理导入模式直接将数据导入 TiKV。",
+      "gold_sources": [
+        "migrate-from-vitess.md"
+      ],
+      "retrieved_sources": [
+        "migrate-from-vitess.md",
+        "migrate-from-vitess.md",
+        "migrate-aurora-to-tidb.md",
+        "migrate-from-vitess.md",
+        "migrate-large-mysql-to-tidb.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q074",
+      "type": "simple",
+      "question": "用 BR 备份到 Amazon S3 时，URI 中指定自定义 S3 兼容服务端点、启用加速端点、使用临时会话令牌分别要用哪些参数？",
+      "reference": "用 endpoint 参数指定 Amazon S3 兼容服务的自定义端点 URL，例如 https://s3.example.com/；用 use-accelerate-endpoint 控制是否使用加速端点，默认 false；用 session-token 传入临时会话令牌，BR v7.6.0 及之后版本支持。",
+      "gold_sources": [
+        "external-storage-uri.md"
+      ],
+      "retrieved_sources": [
+        "external-storage-uri.md",
+        "encryption-at-rest.md",
+        "br/backup-and-restore-storages.md",
+        "br/backup-and-restore-storages.md",
+        "encryption-at-rest.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q075",
+      "type": "simple",
+      "question": "TiDB 中，AND 连接的多个过滤条件在什么情况下适合考虑交集型索引合并？",
+      "reference": "当全表数据量很大、直接读全表效率很低；每个过滤条件单独的过滤性都不够好，使用单个索引的 IndexLookUp 效率也不理想；而多个过滤条件整体的过滤性非常好时，可以考虑交集型索引合并。",
+      "gold_sources": [
+        "explain-index-merge.md"
+      ],
+      "retrieved_sources": [
+        "explain-index-merge.md",
+        "explain-index-merge.md",
+        "explain-index-merge.md",
+        "best-practices/multi-column-index-best-practices.md",
+        "choose-index.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q076",
+      "type": "simple",
+      "question": "直接执行 tiup playground 命令且不指定版本和实例数量时，默认会启动怎样的 TiDB 集群？",
+      "reference": "默认启动由 1 个 TiDB、1 个 TiKV、1 个 PD 和 1 个 TiFlash 实例构成的最小化集群；未指定组件版本时使用各组件最新发布版本，未指定 playground 版本时使用已安装的最新版本。",
+      "gold_sources": [
+        "tiup/tiup-playground.md"
+      ],
+      "retrieved_sources": [
+        "quick-start-with-tidb.md",
+        "tiup/tiup-playground.md",
+        "quick-start-with-tidb.md",
+        "tiup/tiup-playground.md",
+        "quick-start-with-tidb.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q077",
+      "type": "simple",
+      "question": "TiCDC 的监控指标里，Mounter output events/s 和 Sink flush rows/s 分别代表什么？什么情况下同步延迟可能上升？",
+      "reference": "Mounter output events/s 指 TiCDC 节点 Mounter 模块每秒解码的数据变更个数；上游数据变更包含较多字段时，解码速度可能受影响。Sink flush rows/s 指 Sink 模块每秒向下游输出的数据变更个数，反映同步速率；当它小于 Puller output events/s 时，同步延迟可能上升。",
+      "gold_sources": [
+        "ticdc/ticdc-summary-monitor.md"
+      ],
+      "retrieved_sources": [
+        "ticdc/ticdc-summary-monitor.md",
+        "grafana-performance-overview-dashboard.md",
+        "ticdc-performance-tuning-methods.md",
+        "ticdc/ticdc-summary-monitor.md",
+        "ticdc/ticdc-summary-monitor.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q078",
+      "type": "simple",
+      "question": "在 Docker 或 NAT 网络环境中，客户端无法通过 Scheduling 节点自身监听的地址访问时，应该配置哪个参数来指定外部可访问的 URL？",
+      "reference": "配置 `advertise-listen-addr`，它用于外部访问 Scheduling 节点的 URL，默认值为 `${listen-addr}`。例如 Docker 内部 IP 为 172.17.0.1、宿主机 IP 为 192.168.100.113 并设置端口映射时，可设为 `http://192.168.100.113:2379`，客户端即可通过该地址访问服务。",
+      "gold_sources": [
+        "scheduling-configuration-file.md"
+      ],
+      "retrieved_sources": [
+        "command-line-flags-for-scheduling-configuration.md",
+        "scheduling-configuration-file.md",
+        "command-line-flags-for-tso-configuration.md",
+        "command-line-flags-for-pd-configuration.md",
+        "tso-configuration-file.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q079",
+      "type": "simple",
+      "question": "TiDB 的 GET_LOCK 函数对锁名长度有什么限制？等待超时后会发生什么？",
+      "reference": "GET_LOCK(lockName, timeout) 用于获取咨询锁，lockName 参数不得超过 64 个字符；在超时前 TiDB 最长等待 timeout 秒，超时后返回失败。",
+      "gold_sources": [
+        "functions-and-operators/locking-functions.md"
+      ],
+      "retrieved_sources": [
+        "functions-and-operators/locking-functions.md",
+        "choose-index.md",
+        "functions-and-operators/tidb-functions.md",
+        "ticdc/ticdc-faq.md",
+        "develop/dev-guide-timeouts-in-tidb.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q080",
+      "type": "simple",
+      "question": "在 TiDB 中，哪个系统表可以用来查看 TiFlash 副本上的索引构建统计信息？使用时有什么注意事项？",
+      "reference": "可查看 INFORMATION_SCHEMA 中的 TIFLASH_INDEXES 表，它提供 TiFlash 副本上索引构建的统计信息。该表目前为实验特性，不建议在生产环境使用，字段尚未稳定，未来版本可能变更；发现 bug 可在 GitHub 提 issue。",
+      "gold_sources": [
+        "information-schema/information-schema-tiflash-indexes.md"
+      ],
+      "retrieved_sources": [
+        "information-schema/information-schema.md",
+        "information-schema/information-schema-tiflash-indexes.md",
+        "tiflash/create-tiflash-replicas.md",
+        "information-schema/information-schema-tiflash-indexes.md",
+        "tiflash/create-tiflash-replicas.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q081",
+      "type": "simple",
+      "question": "TiDB 的多副本单集群容灾方案如何部署？能达到怎样的容灾指标？",
+      "reference": "该方案采用“2-2-1”架构：集群横跨三个区域，每个区域有两份完整副本分布在不同可用区；区域1为主区域，区域2可作灾备，区域3满足多数派。容灾可达区域级，写能力可扩展，RPO为0，RTO可到分钟级甚至更低。",
+      "gold_sources": [
+        "dr-solution-introduction.md"
+      ],
+      "retrieved_sources": [
+        "dr-multi-replica.md",
+        "dr-multi-replica.md",
+        "dr-multi-replica.md",
+        "dr-multi-replica.md",
+        "dr-solution-introduction.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q082",
+      "type": "simple",
+      "question": "用 Navicat 连接 TiDB 时，如何配置 SSL 并验证连接是否成功？",
+      "reference": "在 Navicat 连接设置的 SSL 选项卡中，勾选 Use SSL、Use authentication 和 Verify server certificate against CA，并在 CA Certificate 中选择下载的 CA 文件；点击 Test Connection 验证连接，成功会显示 Connection Successful，点击 OK 完成配置。",
+      "gold_sources": [
+        "develop/dev-guide-gui-navicat.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-gui-navicat.md",
+        "develop/dev-guide-gui-navicat.md",
+        "develop/dev-guide-gui-navicat.md",
+        "develop/dev-guide-gui-navicat.md",
+        "develop/dev-guide-gui-navicat.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q083",
+      "type": "simple",
+      "question": "在 TiDB 中，如何用 TABLE 语句查询表 t1 并按 id 字段倒序排列结果？",
+      "reference": "使用 `TABLE t1 ORDER BY id DESC;`，查询结果会按 id 倒序显示为 3、2、1。",
+      "gold_sources": [
+        "sql-statements/sql-statement-table.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-table.md",
+        "benchmark/benchmark-tidb-using-ch.md",
+        "explain-joins.md",
+        "mysql-schema/mysql-schema-tidb-mdl-view.md",
+        "faq/manage-cluster-faq.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q084",
+      "type": "simple",
+      "question": "为什么在 TiDB 中不加 order by 的查询结果顺序会不稳定？怎样才能保证查询结果按指定顺序输出？",
+      "reference": "TiDB 是分布式数据库，数据存储在多台服务器上，且 TiDB 层不缓存数据页，所以不含 order by 的 SQL 结果集展现顺序容易不稳定。SQL 语义中只有使用 order by 才保障顺序输出，需明确把要排序的字段添加到 order by 子句中；若只添加一个字段，TiDB 只按该字段排序。",
+      "gold_sources": [
+        "develop/dev-guide-unstable-result-set.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-unstable-result-set.md",
+        "develop/dev-guide-unstable-result-set.md",
+        "faq/sql-faq.md",
+        "develop/dev-guide-unstable-result-set.md",
+        "faq/sql-faq.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q085",
+      "type": "simple",
+      "question": "使用 tiup update 时，省略版本号会升级到什么版本？如果不指定任何组件，又需要配合哪些选项？",
+      "reference": "省略版本号表示升级到该组件的最新稳定版本；如果一个组件也不指定，需要配合使用 --all 选项或 --self 选项。升级操作不会删除旧版本，仍可在执行时指定旧版本使用。",
+      "gold_sources": [
+        "tiup/tiup-command-update.md"
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-command-update.md",
+        "tiup/tiup-command-update.md",
+        "tiup/tiup-command-uninstall.md",
+        "tiup/tiup-command-update.md",
+        "ticdc/deploy-ticdc.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q086",
+      "type": "simple",
+      "question": "在 TiDB 中怎么显式开启一个事务？如果当前会话已经处于事务进行中，再执行开启语句会怎样？",
+      "reference": "用 BEGIN 或 START TRANSACTION 都能显式开启新事务，两者效果相同。TiDB 默认是悲观事务，也可用 BEGIN OPTIMISTIC 或 BEGIN PESSIMISTIC 明确指定模式。若当前 Session 正处于事务中间，系统会先自动提交当前事务，再开启新事务。",
+      "gold_sources": [
+        "develop/dev-guide-transaction-overview.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-transaction-overview.md",
+        "transaction-overview.md",
+        "transaction-overview.md",
+        "transaction-overview.md",
+        "sql-statements/sql-statement-lock-tables-and-unlock-tables.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q087",
+      "type": "simple",
+      "question": "在 Kubernetes 上部署和管理 TiDB 集群应该使用什么工具？",
+      "reference": "使用 TiDB Operator。它是 Kubernetes 上的 TiDB 集群自动运维系统，提供部署、升级、扩缩容、备份恢复、配置变更等全生命周期管理，使 TiDB 可运行在公有云或自托管 Kubernetes 集群上。详细步骤需参阅独立的 TiDB Operator 文档。",
+      "gold_sources": [
+        "tidb-in-kubernetes.md"
+      ],
+      "retrieved_sources": [
+        "ecosystem-tool-user-guide.md",
+        "ecosystem-tool-user-case.md",
+        "tidb-in-kubernetes.md",
+        "br/backup-and-restore-overview.md",
+        "faq/manage-cluster-faq.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q088",
+      "type": "simple",
+      "question": "CHARACTER_SETS 表中的 MAXLEN 列表示什么？",
+      "reference": "MAXLEN 表示该字符集存储一个字符所需要的最大字节数。",
+      "gold_sources": [
+        "information-schema/information-schema-character-sets.md"
+      ],
+      "retrieved_sources": [
+        "information-schema/information-schema-character-sets.md",
+        "information-schema/information-schema-character-sets.md",
+        "information-schema/information-schema-character-sets.md",
+        "information-schema/information-schema.md",
+        "information-schema/information-schema-collations.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q089",
+      "type": "simple",
+      "question": "用 LlamaIndex 连接 TiDB 时，连接字符串应该怎么写，各部分参数分别代表什么？",
+      "reference": "格式为 mysql+pymysql://<USERNAME>:<PASSWORD>@<HOST>:<PORT>/<DATABASE_NAME>，需按自己的集群修改。USERNAME 是用户名，PASSWORD 是密码（初始为空可省略），HOST 是集群主机（本地运行默认 127.0.0.1），PORT 是端口，DATABASE 是要连接的数据库名。",
+      "gold_sources": [
+        "ai/integrations/vector-search-integrate-with-llamaindex.md"
+      ],
+      "retrieved_sources": [
+        "ai/integrations/vector-search-integrate-with-llamaindex.md",
+        "ai/integrations/vector-search-integrate-with-llamaindex.md",
+        "ai/integrations/vector-search-integrate-with-langchain.md",
+        "ai/guides/connect.md",
+        "ai/integrations/vector-search-integrate-with-llamaindex.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q090",
+      "type": "simple",
+      "question": "TiDB 工具包包含哪些工具？对于较新版本，是否还需要单独下载工具包？",
+      "reference": "TiDB 工具包包含 Dumpling、TiDB Lightning、BR、sync-diff-inspector 等工具。对于 v8.5.6 及以上版本，若环境可访问互联网，可直接通过 TiUP 使用所需工具，无需单独下载工具包。",
+      "gold_sources": [
+        "download-ecosystem-tools.md"
+      ],
+      "retrieved_sources": [
+        "download-ecosystem-tools.md",
+        "pd-recover.md",
+        "sync-diff-inspector/sync-diff-inspector-overview.md",
+        "pd-recover.md",
+        "dm/deploy-a-dm-cluster-using-binary.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q091",
+      "type": "simple",
+      "question": "TiCDC 可以同步哪些上游数据变更，哪些操作不在同步范围内？",
+      "reference": "支持非系统表的 DDL 和 DML，包括 ADD INDEX、CREATE INDEX（下游为 TiDB 时异步执行）及 ADD FOREIGN KEY；外键检查需在下游手动设置 foreign_key_checks，TiCDC 写入时会话级关闭该检查。不支持系统表、临时表的 DDL 和 DML，以及 DQL、DCL 语句。",
+      "gold_sources": [
+        "ticdc/ticdc-data-replication-capabilities.md"
+      ],
+      "retrieved_sources": [
+        "ticdc/ticdc-overview.md",
+        "ticdc/ticdc-faq.md",
+        "ticdc/ticdc-data-replication-capabilities.md",
+        "ticdc/ticdc-data-replication-capabilities.md",
+        "ticdc/ticdc-data-replication-capabilities.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.3333333333333333,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q092",
+      "type": "simple",
+      "question": "使用 TiUP 关闭 TiDB 集群时，怎样只停止部分组件或指定机器上的组件？",
+      "reference": "用 tiup cluster stop ${cluster-name} 可关闭整个集群，顺序为 Alertmanager→Grafana→Prometheus→TiCDC→TiFlash→TiDB→TiKV→PD。只停部分组件可用 -R 参数，如 -R tidb 只停 TiDB；指定机器上的组件可用 -N 参数，如 -N 1.2.3.4:4000,1.2.3.5:4000。",
+      "gold_sources": [
+        "maintain-tidb-using-tiup.md"
+      ],
+      "retrieved_sources": [
+        "maintain-tidb-using-tiup.md",
+        "ecosystem-tool-user-guide.md",
+        "tiup/tiup-cluster-topology-reference.md",
+        "tiup/tiup-cluster-topology-reference.md",
+        "maintain-tidb-using-tiup.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q093",
+      "type": "simple",
+      "question": "使用 tiup cluster scale-out 扩容时，如果测试环境不关心同一 Region 的多个副本被调度到同一台物理机，怎么绕过拓扑 label 检查？",
+      "reference": "可在命令中添加 --no-labels 选项，并传入 true 或不传值来开启；该选项为 BOOLEAN，默认关闭（false）。它用于绕过 label 检查，适用于测试环境不关注同一 Region 副本是否调度到同一台机器的情况。",
+      "gold_sources": [
+        "tiup/tiup-component-cluster-scale-out.md"
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-component-cluster-scale-out.md",
+        "tiup/tiup-component-cluster-deploy.md",
+        "schedule-replicas-by-topology-labels.md",
+        "hybrid-deployment-topology.md",
+        "schedule-replicas-by-topology-labels.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q094",
+      "type": "simple",
+      "question": "TiDB 日志里报 GC life time is shorter than transaction duration 是什么原因，应该怎么处理？",
+      "reference": "原因是事务执行时间太长，超过了 GC lifetime（默认 10 分钟）。可以通过修改系统变量 tidb_gc_life_time 延长时限，但通常不建议修改，因为延长时限可能导致大量老版本数据堆积（尤其是在有大量 UPDATE 和 DELETE 语句时）。",
+      "gold_sources": [
+        "tidb-troubleshooting-map.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-use-stale-read.md",
+        "develop/dev-guide-timeouts-in-tidb.md",
+        "develop/dev-guide-use-stale-read.md",
+        "error-codes.md",
+        "tidb-troubleshooting-map.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.25,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q095",
+      "type": "simple",
+      "question": "TiDB 中 DECIMAL 类型的最大精度和标度是多少，存储时占用的字节数怎么计算？",
+      "reference": "DECIMAL(M,D) 中 M 最大为 65，D 为 1 到 30 且不大于 M。值按二进制存储，每 9 位十进制数字占 4 字节；剩余不足 9 位时，0 位占 0 字节，1–2 位占 1 字节，3–4 位占 2 字节，5–6 位占 3 字节，7–9 位占 4 字节。",
+      "gold_sources": [
+        "functions-and-operators/precision-math.md"
+      ],
+      "retrieved_sources": [
+        "tidb-troubleshooting-map.md",
+        "functions-and-operators/precision-math.md",
+        "tiflash/tiflash-compatibility.md",
+        "data-type-numeric.md",
+        "functions-and-operators/precision-math.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q096",
+      "type": "simple",
+      "question": "TiDB 中如何把纳秒数转换成易读的时间格式？例如把 1000000 纳秒显示为 1.00 ms。",
+      "reference": "使用 FORMAT_NANO_TIME() 函数，它可以把纳秒数格式化为易读的时间形式。例如执行 SELECT FORMAT_NANO_TIME(1000000)，结果为 1.00 ms。",
+      "gold_sources": [
+        "functions-and-operators/utility-functions.md"
+      ],
+      "retrieved_sources": [
+        "functions-and-operators/utility-functions.md",
+        "information-schema/information-schema-processlist.md",
+        "information-schema/information-schema-processlist.md",
+        "ticdc/ticdc-server-config.md",
+        "ticdc/ticdc-server-config.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q097",
+      "type": "simple",
+      "question": "怎么查看一个已创建的放置策略（placement policy）的完整定义语句？",
+      "reference": "使用 SHOW CREATE PLACEMENT POLICY 语句，例如 SHOW CREATE PLACEMENT POLICY p1\\G，输出结果包含 Policy 和 Create Policy 两列，其中 Create Policy 列显示该策略的完整创建语句。",
+      "gold_sources": [
+        "sql-statements/sql-statement-show-create-placement-policy.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-show-create-placement-policy.md",
+        "sql-statements/sql-statement-alter-placement-policy.md",
+        "sql-statements/sql-statement-overview.md",
+        "sql-statements/sql-statement-drop-placement-policy.md",
+        "placement-rules-in-sql.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q098",
+      "type": "simple",
+      "question": "在 TiDB 中使用 SET GLOBAL 修改系统变量时，作用范围和持久化与 MySQL 有什么不同？",
+      "reference": "TiDB 中 SET GLOBAL 的作用范围取决于具体系统变量：多数变量会作用于全部 TiDB 实例，部分如 max_connections 仅当前实例生效。SET GLOBAL 的修改在 TiDB 重启后仍有效，类似 MySQL 8.0 的 SET PERSIST。TiDB 会持久化全局变量，因此不支持 SET PERSIST 和 SET PERSIST_ONLY。",
+      "gold_sources": [
+        "sql-statements/sql-statement-set-variable.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-set-variable.md",
+        "system-variables.md",
+        "system-variables.md",
+        "system-variables.md",
+        "system-variables.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q099",
+      "type": "simple",
+      "question": "怎样打开 TiDB Dashboard 的流量可视化（Key Visualizer）页面？",
+      "reference": "登录 TiDB Dashboard 后，点击左侧导航栏的“流量可视化”；或在浏览器访问 http://127.0.0.1:2379/dashboard/#/keyviz，并将 127.0.0.1:2379 替换为实际 PD 实例地址和端口。",
+      "gold_sources": [
+        "dashboard/dashboard-key-visualizer.md"
+      ],
+      "retrieved_sources": [
+        "dashboard/dashboard-key-visualizer.md",
+        "dashboard/dashboard-key-visualizer.md",
+        "dashboard/dashboard-key-visualizer.md",
+        "dashboard/dashboard-key-visualizer.md",
+        "best-practices/uuid.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q100",
+      "type": "simple",
+      "question": "想查看当前被阻塞的 DDL 语句有哪些，应该查询哪个视图？",
+      "reference": "查询 mysql.tidb_mdl_view 视图。该视图提供元数据锁的详细信息，可用于查看当前被阻塞的 DDL 语句的相关信息，包含 job_id、db_name、table_name、query、session_id、start_time、SQL_DIGESTS 等字段。",
+      "gold_sources": [
+        "mysql-schema/mysql-schema-tidb-mdl-view.md"
+      ],
+      "retrieved_sources": [
+        "best-practices/ddl-introduction.md",
+        "mysql-schema/mysql-schema.md",
+        "metadata-lock.md",
+        "metadata-lock.md",
+        "dm/dm-query-status.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q101",
+      "type": "multi",
+      "question": "在 TiDB Lightning 中同时启动多个实例并行导入数据时，保存各实例元信息的 schema 应如何配置？并行导入对导入模式和参数有什么要求？",
+      "reference": "用 meta-schema-name 指定保存各实例元信息的 schema；同一批并行导入的每个 TiDB Lightning 实例该值必须相同，否则无法确保导入数据正确。导入完成后 TiDB Lightning 会删除此 schema，因此不要使用已存在的库名。并行导入一般用于物理导入模式，需要设置 parallel-import = true。",
+      "gold_sources": [
+        "tidb-lightning/tidb-lightning-configuration.md",
+        "tidb-lightning/tidb-lightning-distributed-import.md"
+      ],
+      "retrieved_sources": [
+        "tidb-lightning/tidb-lightning-distributed-import.md",
+        "tidb-lightning/tidb-lightning-distributed-import.md",
+        "tidb-lightning/tidb-lightning-physical-import-mode.md",
+        "tidb-lightning/tidb-lightning-configuration.md",
+        "tidb-lightning/tidb-lightning-distributed-import.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q102",
+      "type": "multi",
+      "question": "用 ADMIN 命令查看某张表中特殊列的详情时，输出结果和哪条 SQL 语句相同？那条语句能显示哪几类特殊列的信息？",
+      "reference": "ADMIN SHOW t NEXT_ROW_ID 的输出结果与 SHOW TABLE NEXT_ROW_ID 相同。SHOW TABLE NEXT_ROW_ID 可显示 TiDB 自动管理的隐藏行 ID 列 _tidb_rowid、用户创建的 AUTO_INCREMENT 列、用户创建的 AUTO_RANDOM 列，以及用户创建的 SEQUENCE 对象信息。",
+      "gold_sources": [
+        "sql-statements/sql-statement-admin.md",
+        "sql-statements/sql-statement-show-table-next-rowid.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-admin.md",
+        "sql-statements/sql-statement-show-table-next-rowid.md",
+        "sql-statements/sql-statement-admin.md",
+        "information-schema/information-schema-processlist.md",
+        "information-schema/information-schema-processlist.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q103",
+      "type": "multi",
+      "question": "用 TiDB Lightning 并行导入数据时，物理导入模式下每台 Lightning 机器的资源需求和任务启动后自动做的空间检查有哪些？下游数据库账号又需要具备哪些权限？",
+      "reference": "并行导入时每个 Lightning 节点资源需求与非并行模式相同，建议部署在不同机器；任务启动后会自动检查本地盘（sort-kv-dir）和 TiKV 集群空间是否足够，并采样数据源预估索引占比。权限方面，除目标表 CREATE/SELECT/INSERT/UPDATE/DELETE/ALTER 及目标库 CREATE 等基本权限外，物理导入模式还需 mysql.tidb 的 SELECT 与 SUPER，目标 TiDB 开启 SEM 时另需 RESTRICTED_VARIABLES_ADMIN、RESTRICTED_TABLES_ADMIN。",
+      "gold_sources": [
+        "tidb-lightning/tidb-lightning-distributed-import.md",
+        "tidb-lightning/tidb-lightning-requirements.md"
+      ],
+      "retrieved_sources": [
+        "tidb-lightning/tidb-lightning-distributed-import.md",
+        "tidb-lightning/tidb-lightning-prechecks.md",
+        "tidb-lightning/tidb-lightning-distributed-import.md",
+        "tidb-lightning/tidb-lightning-physical-import-mode.md",
+        "tidb-lightning/tidb-lightning-distributed-import.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q104",
+      "type": "multi",
+      "question": "在 TiDB 中，如果 SELECT 语句占了 Database Time 的很大一部分，想通过 Dashboard 的 Top SQL 语句区域诊断慢读取查询，这个区域会显示什么、有什么使用前提，并且应进一步分析哪些操作的耗时？",
+      "reference": "Top SQL 语句区域显示最近一段时间全集群累计耗时最长的 10 类 SQL 语句，结构相同但参数不同的 SQL 归为同一类；该功能仅在开启 SQL 语句分析功能的集群上可用。慢读取查询的执行计划可在此区域查看，并应进一步分析点查、批量点查、表扫描和索引扫描的耗时。",
+      "gold_sources": [
+        "latency-breakdown.md",
+        "dashboard/dashboard-overview.md"
+      ],
+      "retrieved_sources": [
+        "latency-breakdown.md",
+        "dashboard/dashboard-overview.md",
+        "dashboard/dashboard-statement-details.md",
+        "dashboard/dashboard-statement-details.md",
+        "dashboard/top-sql.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q105",
+      "type": "multi",
+      "question": "配置 DM 上游数据源时，开启 relay log 和使用加密密码分别有哪些版本要求与操作方式？",
+      "reference": "开启 relay log：v5.4.0 及之后可将 enable-relay 设为 true；v2.0.2 及之后的 v2.0 版本和 v5.3.0 中 enable-relay 失效，只能用 start-relay/stop-relay 动态开关。加密密码：推荐使用 dmctl 加密后的密码；从 v8.0.0 开始，DM-master 必须配置 secret-key-path 后才可使用 dmctl encrypt 命令。",
+      "gold_sources": [
+        "dm/relay-log.md",
+        "dm/dm-manage-source.md"
+      ],
+      "retrieved_sources": [
+        "dm/relay-log.md",
+        "dm/relay-log.md",
+        "dm/dm-worker-configuration-file.md",
+        "dm/dm-manage-source.md",
+        "dm/dm-export-import-config.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q106",
+      "type": "multi",
+      "question": "TiUP 镜像管理员为什么需要用 tiup mirror genkey 生成私钥，生成后的私钥在镜像目录结构中通常放在哪里？",
+      "reference": "TiUP 镜像有三类角色：镜像管理员可修改 root.json、index.json、snapshot.json、timestamp.json，组件管理员可修改相关组件，普通用户可下载使用。修改文件需管理员签名，因此管理员必须拥有私钥，tiup mirror genkey 用于生成私钥。镜像目录中有 keys 目录存放镜像私钥，可移动到其他位置；请勿通过网络传输私钥。",
+      "gold_sources": [
+        "tiup/tiup-command-mirror-genkey.md",
+        "tiup/tiup-mirror-reference.md"
+      ],
+      "retrieved_sources": [
+        "tiup/tiup-command-mirror-genkey.md",
+        "tiup/tiup-command-mirror.md",
+        "tiup/tiup-command-mirror-init.md",
+        "tiup/tiup-command-mirror-merge.md",
+        "tiup/tiup-mirror.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q107",
+      "type": "multi",
+      "question": "Java 应用连接 TiDB 时，连接池空闲超时和长事务读取的 GC 超时分别是什么机制，版本变化和配置方式有何不同？",
+      "reference": "连接层：TiDB 从 v5.4 起默认在连接空闲 28800 秒后关闭，可用 wait_timeout 调整；经过 LVS/HAProxy 时还要关注代理 idle 配置，并让连接池做保活或探测。事务层：v4.0 起运行中事务不超过 24 小时会阻塞 GC，避免 GC 报错；v4.0 前默认只保留 10 分钟快照，超时会报错，可调大 GC 保留时间。",
+      "gold_sources": [
+        "develop/java-app-best-practices.md",
+        "develop/dev-guide-timeouts-in-tidb.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-connection-parameters.md",
+        "develop/java-app-best-practices.md",
+        "develop/java-app-best-practices.md",
+        "develop/dev-guide-timeouts-in-tidb.md",
+        "develop/dev-guide-connection-parameters.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q108",
+      "type": "multi",
+      "question": "修改一个已被表或分区使用的 Placement Policy 时，新规则会自动作用到哪些对象？如果原策略设置了 FOLLOWERS=4，之后执行 ALTER PLACEMENT POLICY 只写其他选项，原来的 FOLLOWERS 会怎样，FOLLOWERS=4 又代表多少副本？",
+      "reference": "ALTER PLACEMENT POLICY 的修改会应用于所有绑定该策略的对象，并自动更新到使用它的表和分区；它完全替换旧规则而非合并，所以原 FOLLOWERS=4 会被覆盖。FOLLOWERS=4 表示共 5 个副本，含 4 个 follower 和 1 个 leader。",
+      "gold_sources": [
+        "placement-rules-in-sql.md",
+        "sql-statements/sql-statement-alter-placement-policy.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-alter-placement-policy.md",
+        "placement-rules-in-sql.md",
+        "placement-rules-in-sql.md",
+        "sql-statements/sql-statement-drop-placement-policy.md",
+        "placement-rules-in-sql.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q109",
+      "type": "multi",
+      "question": "在 TiDB 中想限制一个实例里 PREPARE 语句的数量，应该使用哪个系统变量？设置该变量时，SESSION 和 GLOBAL 作用域分别会产生什么效果？",
+      "reference": "使用 max_prepared_stmt_count 系统变量限制当前 TiDB 实例中 PREPARE 语句的数量；PREPARE 语句最多支持 65535 个占位符。TiDB 系统变量作用域分 SESSION 和 GLOBAL：修改 SESSION 变量只影响当前会话；修改 GLOBAL 变量立即生效，但如果该变量也有 SESSION 作用域，已连接的所有会话（包括当前会话）继续使用各自的 SESSION 值。设置变量值可使用 SET 语句。",
+      "gold_sources": [
+        "sql-statements/sql-statement-prepare.md",
+        "system-variables.md"
+      ],
+      "retrieved_sources": [
+        "system-variables.md",
+        "system-variables.md",
+        "system-variables.md",
+        "system-variables.md",
+        "system-variables.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q110",
+      "type": "multi",
+      "question": "用 Dumpling 做逻辑全量备份后，再用 TiDB Lightning 导入，如果发现导入速度慢且表索引很多，可以怎样优化？为什么实际导入的数据量会比 Dumpling 导出的文件大？",
+      "reference": "Dumpling 可将 TiDB 或 MySQL 中的数据导出为 SQL 或 CSV，用于逻辑全量备份。TiDB Lightning 导入时每条索引都会增加 KV 对，若有 N 条索引，实际导入大小约为 Dumpling 文件的 N+1 倍；如果索引不太重要，可先从 schema 去掉索引，导入完成后再用 CREATE INDEX 加回。",
+      "gold_sources": [
+        "tidb-troubleshooting-map.md",
+        "dumpling-overview.md"
+      ],
+      "retrieved_sources": [
+        "tidb-lightning/tidb-lightning-distributed-import.md",
+        "tidb-lightning/tidb-lightning-distributed-import.md",
+        "develop/dev-guide-insert-data.md",
+        "migrate-large-mysql-shards-to-tidb.md",
+        "migrate-large-mysql-to-tidb.md"
+      ],
+      "hit": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q111",
+      "type": "multi",
+      "question": "在 TiDB 中，tidb_cost_model_version 系统变量和物理优化时使用的代价模型是什么关系？修改它为什么可能影响执行计划？",
+      "reference": "tidb_cost_model_version 可选 1 或 2，决定优化器使用哪版代价模型；v6.5 起新集群默认 2，v6.4 及之前默认 1，升级不自动改值，切换可能改变查询计划。物理优化时代价模型计算每个索引的访问代价和各物理算子的执行代价，选择代价最低的计划。",
+      "gold_sources": [
+        "system-variables.md",
+        "cost-model.md"
+      ],
+      "retrieved_sources": [
+        "system-variables.md",
+        "cost-model.md",
+        "cost-model.md",
+        "sql-physical-optimization.md",
+        "system-variables.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q112",
+      "type": "multi",
+      "question": "部署 TiKV 时，数据盘需要预留多少空间、健康水位应控制在多少，文件系统挂载又应如何配置？",
+      "reference": "TiKV 数据盘和日志盘建议各预留至少 100 GB，磁盘健康水位使用率低于 80%。生产环境建议用 NVMe SSD 的 EXT4 文件系统存储 TiKV 数据；挂载时 nodelalloc 为必选参数，否则 TiUP 安装检测无法通过，noatime 为可选建议参数。",
+      "gold_sources": [
+        "hardware-and-software-requirements.md",
+        "check-before-deployment.md"
+      ],
+      "retrieved_sources": [
+        "hardware-and-software-requirements.md",
+        "hardware-and-software-requirements.md",
+        "check-before-deployment.md",
+        "check-before-deployment.md",
+        "check-before-deployment.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q113",
+      "type": "multi",
+      "question": "使用 TiDB Lightning 导入本地数据时，数据源目录如何配置？如果该目录里混有不支持的压缩文件会有什么问题、该怎么处理？",
+      "reference": "在 [mydumper] 下用 data-source-dir 指定本地源数据目录，TiDB Lightning 会查找目录中符合命名规则的 CSV、SQL、Parquet 等文件。TiDB v6.4.0 及之后仅支持 gzip、snappy、zstd 压缩文件；目录中存在不支持的压缩文件会导致任务报错，应将其移出导入数据目录。",
+      "gold_sources": [
+        "tidb-lightning/troubleshoot-tidb-lightning.md",
+        "tidb-lightning/tidb-lightning-data-source.md"
+      ],
+      "retrieved_sources": [
+        "tidb-lightning/troubleshoot-tidb-lightning.md",
+        "tidb-lightning/tidb-lightning-data-source.md",
+        "tidb-lightning/tidb-lightning-data-source.md",
+        "sql-statements/sql-statement-import-into.md",
+        "tidb-lightning/tidb-lightning-distributed-import.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q114",
+      "type": "multi",
+      "question": "从 CSV 文件迁移数据到 TiDB 时，TiDB Lightning 的配置文件分为哪几类，默认服务器模式下全局配置和任务配置如何共用？同时 [tidb] 段里 backend=\"local\" 时哪些参数必须填写正确？",
+      "reference": "TiDB Lightning 配置文件分“全局”和“任务”两类，结构兼容；只有服务器模式开启时二者才有区别，默认服务器模式禁用，只执行一个任务，全局和任务配置共用同一配置文件。从 CSV 迁移时，[tidb] 段的 status-port 和 pd-addr 在 backend=\"local\" 时必须正确填写，否则导入异常。",
+      "gold_sources": [
+        "migrate-from-csv-files-to-tidb.md",
+        "tidb-lightning/tidb-lightning-configuration.md"
+      ],
+      "retrieved_sources": [
+        "migrate-from-csv-files-to-tidb.md",
+        "tidb-lightning/tidb-lightning-configuration.md",
+        "migrate-from-parquet-files-to-tidb.md",
+        "migrate-from-sql-files-to-tidb.md",
+        "migrate-large-mysql-to-tidb.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q115",
+      "type": "multi",
+      "question": "用 MySQL 命令行客户端在 TiDB 中创建向量表并执行向量搜索，需要满足哪些版本和部署形态要求？大致操作步骤有哪些？",
+      "reference": "TiDB 向量搜索适用于 TiDB Self-Managed、TiDB Cloud Starter、Essential 和 Dedicated；其中 Self-Managed 和 Dedicated 需 v8.4.0 或更高，推荐 v8.5.0 或更高。操作步骤包括：连接 TiDB、创建向量表、存储向量嵌入、执行向量搜索查询。该功能目前为 beta 版本。",
+      "gold_sources": [
+        "ai/quickstart-via-sql.md",
+        "ai/concepts/vector-search-overview.md"
+      ],
+      "retrieved_sources": [
+        "ai/quickstart-via-sql.md",
+        "ai/reference/vector-search-index.md",
+        "ai/guides/vector-search.md",
+        "ai/reference/vector-search-improve-performance.md",
+        "faq/deploy-and-maintain-faq.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q116",
+      "type": "multi",
+      "question": "TiDB 的 Performance Overview 显示 Store 线程 Commit Log Duration 明显高于 Apply Log Duration 时，可以调整哪些 TiKV 配置，相关的默认配置文件和修改配置方法应参考什么？",
+      "reference": "Commit Log Duration 7.92ms 远高于 Apply Log Duration 172us，且 Append Log Duration 也偏高，说明 CPU/IO 可能有瓶颈；CPU 充足可增大 raftstore.store-pool-size；v5.4.0+ 可设 raft-engine.enable:true；v5.3.0+ 且 CPU 充足可设 raftstore.store-io-pool-size:1 启用 StoreWriter。默认配置在 etc/config-template.toml，可重命名为 config.toml，调整参数参考“修改配置参数”。",
+      "gold_sources": [
+        "performance-tuning-methods.md",
+        "tikv-configuration-file.md"
+      ],
+      "retrieved_sources": [
+        "performance-tuning-methods.md",
+        "performance-tuning-methods.md",
+        "performance-tuning-methods.md",
+        "grafana-performance-overview-dashboard.md",
+        "performance-tuning-methods.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q117",
+      "type": "multi",
+      "question": "计划把使用 TiDB Binlog 的集群升级到 v8.4.0 或更高版本，升级前应改用哪些组件做增量同步和按时间点恢复？PITR 需要的日志备份任务怎么启动、有什么数量限制？",
+      "reference": "v8.4.0 起 TiDB Binlog 被移除；增量同步应改用 TiCDC，按时间点恢复应使用 PITR，升级到 v8.4.0 前须先切换。PITR 需先启动日志备份，可执行 tiup br log start 命令；一个集群只能启动一个日志备份任务。使用 S3 Access key/Secret key 时需在 storage 中配置凭据。",
+      "gold_sources": [
+        "basic-features.md",
+        "br/br-pitr-guide.md"
+      ],
+      "retrieved_sources": [
+        "basic-features.md",
+        "br/br-pitr-manual.md",
+        "br/backup-and-restore-overview.md",
+        "br/br-pitr-guide.md",
+        "br/backup-and-restore-use-cases.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q118",
+      "type": "multi",
+      "question": "用 Hibernate 连接 TiDB 时应该选择什么方言？如果同时想在 JDBC 连接串里调整预处理语句缓存，通常会设置哪些相关参数？",
+      "reference": "Hibernate 建议使用 org.hibernate.dialect.MySQLDialect 以获得更好的长期兼容性；也可用 TiDBDialect，但它位于社区项目且不由官方维护。JDBC 示例会设置 useServerPrepStmts=true、prepStmtCacheSqlLimit=2048、prepStmtCacheSize=256，并启用 rewriteBatchedStatements 和 allowMultiQueries。",
+      "gold_sources": [
+        "develop/dev-guide-prepared-statement.md",
+        "develop/dev-guide-sample-application-java-hibernate.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-prepared-statement.md",
+        "develop/dev-guide-connection-parameters.md",
+        "develop/dev-guide-connection-parameters.md",
+        "develop/dev-guide-connection-parameters.md",
+        "develop/java-app-best-practices.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q119",
+      "type": "multi",
+      "question": "要执行和取消 TiProxy 流量回放任务需要什么动态权限？TiProxy 流量回放适合和不适合哪些场景？",
+      "reference": "需要 TRAFFIC_REPLAY_ADMIN 权限，可执行、查看和取消流量回放任务；流量捕获任务需 TRAFFIC_CAPTURE_ADMIN。全部动态权限可用 SHOW PRIVILEGES 查看。流量回放适用于版本升级前验证、变更前影响评估、扩缩容前性能验证和性能上限测试；不适用于验证 TiDB 与 MySQL 的 SQL 兼容性，也不对比 TiDB 版本间 SQL 执行结果。",
+      "gold_sources": [
+        "privilege-management.md",
+        "tiproxy/tiproxy-traffic-replay.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-cancel-traffic-jobs.md",
+        "privilege-management.md",
+        "tiproxy/tiproxy-traffic-replay.md",
+        "tiproxy/tiproxy-traffic-replay.md",
+        "sql-statements/sql-statement-show-traffic-jobs.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q120",
+      "type": "multi",
+      "question": "在 TiDB 中，如何查看当前允许用于创建表达式索引的函数？另外，系统变量的 SESSION 作用域和 GLOBAL 作用域更改分别会影响哪些会话？",
+      "reference": "查询系统变量 tidb_allow_function_for_expression_index 可得到当前允许用于表达式索引的函数。系统变量方面，修改 SESSION 作用域变量只影响当前会话；修改 GLOBAL 作用域变量立即生效，若该变量也有 SESSION 作用域，已连接的所有会话（包括当前会话）会继续使用各自的 SESSION 变量值。",
+      "gold_sources": [
+        "sql-statements/sql-statement-create-index.md",
+        "system-variables.md"
+      ],
+      "retrieved_sources": [
+        "system-variables.md",
+        "faq/sql-faq.md",
+        "sql-statements/sql-statement-create-binding.md",
+        "system-variables.md",
+        "system-variables.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q121",
+      "type": "multi",
+      "question": "TiFlash 从 v6.1 降级回旧版本后可能重启失败，在这种测试或特殊回退场景下应该怎么处理，并需要重新做什么？",
+      "reference": "TiFlash v6.1 降级到任意旧版本会无法解析新版 RocksDB 配置，导致 TiFlash 重启失败，需做好升级验证和应急方案。特殊回退时可强制缩容 TiFlash 节点并重新同步数据；TiUP 支持在不中断线上服务的情况下缩容 TiFlash。",
+      "gold_sources": [
+        "tiflash-upgrade-guide.md",
+        "scale-tidb-using-tiup.md"
+      ],
+      "retrieved_sources": [
+        "tiflash-upgrade-guide.md",
+        "tiflash-upgrade-guide.md",
+        "tiflash-upgrade-guide.md",
+        "tiflash/tiflash-command-line-flags.md",
+        "tikv-configuration-file.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q122",
+      "type": "multi",
+      "question": "TiDB 对 TypeORM 的支持情况如何？使用 TypeORM 连接 TiDB 的官方教程会带你完成哪些操作？",
+      "reference": "TypeORM 是流行的 Node.js ORM 框架，TiDB 支持 TypeORM v0.3.17（Full 支持，无需额外插件）。连接教程会指导配置环境、用 TypeORM 连接 TiDB、构建并运行应用，并可参考示例代码完成基本 CRUD；适用于 TiDB Cloud Starter/Essential/Premium/Dedicated 及本地部署的 TiDB。",
+      "gold_sources": [
+        "develop/dev-guide-third-party-support.md",
+        "develop/dev-guide-sample-application-nodejs-typeorm.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-sample-application-nodejs-typeorm.md",
+        "develop/dev-guide-sample-application-nodejs-typeorm.md",
+        "develop/dev-guide-sample-application-nodejs-typeorm.md",
+        "develop/dev-guide-sample-application-nodejs-typeorm.md",
+        "develop/dev-guide-sample-application-nodejs-typeorm.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q123",
+      "type": "multi",
+      "question": "想在本地 TiDB 上用 bookshop 数据库对比乐观事务和悲观事务处理购书流程，应该怎样导入示例数据？这两种事务模型在提交前如何处理冲突、各自更适合什么冲突率的场景？",
+      "reference": "可用 tiup demo bookshop prepare 导入 Bookshop 示例数据，默认连接 127.0.0.1:4000，以 root 无密码登录，并在 bookshop 库创建表结构；也可用 -H、-P、-U、-p、-D 修改连接信息。乐观事务直接提交，遇冲突回滚，适合冲突率不高的场景；悲观事务在真正提交前先对需修改资源上锁，适合冲突率高的场景。",
+      "gold_sources": [
+        "develop/dev-guide-optimistic-and-pessimistic-transaction.md",
+        "develop/dev-guide-bookshop-schema-design.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-optimistic-and-pessimistic-transaction.md",
+        "optimistic-transaction.md",
+        "best-practices/tidb-best-practices.md",
+        "troubleshoot-lock-conflicts.md",
+        "tidb-troubleshooting-map.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q124",
+      "type": "multi",
+      "question": "在 TiDB 中查看当前会话的服务器状态变量应执行什么命令？执行后结果里可能看到哪些与压缩或 SSL 相关的变量？",
+      "reference": "执行 SHOW SESSION STATUS 可查看当前会话状态。示例输出中可能包含 Compression、Compression_algorithm、Compression_level、Ssl_cipher、Ssl_cipher_list、Ssl_server_not_after、Ssl_server_not_before 等变量。",
+      "gold_sources": [
+        "status-variables.md",
+        "sql-statements/sql-statement-show-status.md"
+      ],
+      "retrieved_sources": [
+        "status-variables.md",
+        "status-variables.md",
+        "status-variables.md",
+        "status-variables.md",
+        "status-variables.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q125",
+      "type": "multi",
+      "question": "SaaS 多租户场景下用 TiDB Lightning 导入百万张表时，数量多的小表适合用哪种导入模式？采用该模式时，对机器配置和部署方式有哪些建议？",
+      "reference": "小表建议使用 TiDB Lightning 逻辑导入模式。该模式建议使用纯净版 CentOS 7，并单独部署；若与 tikv-server 等同机，需将 region-concurrency 设为逻辑 CPU 数的 75%。建议 4 核以上 CPU、8 GiB 以上内存，逻辑导入模式无显著 5 GiB 以上内存占用，网络建议 1 Gbps 或 10 Gbps。",
+      "gold_sources": [
+        "best-practices/saas-best-practices.md",
+        "tidb-lightning/tidb-lightning-logical-import-mode.md"
+      ],
+      "retrieved_sources": [
+        "best-practices/saas-best-practices.md",
+        "best-practices/saas-best-practices.md",
+        "best-practices/saas-best-practices.md",
+        "best-practices/saas-best-practices.md",
+        "best-practices/saas-best-practices.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q126",
+      "type": "multi",
+      "question": "想用 pd-ctl 把 TiDB 集群的全局副本数调大，应该先从哪里获取 pd-ctl，之后用什么命令修改并确认配置已生效？",
+      "reference": "pd-ctl 位于 TiDB 安装包的 ctl-{version}-linux-{arch}.tar.gz 中，下载对应安装包即可获取。修改全局副本数用 `config set max-replicas $num`，再用 `config show all` 查看已生效配置。调整在后台进行、不影响业务；总 TiKV 实例数需不少于副本数，并预估额外存储。",
+      "gold_sources": [
+        "faq/manage-cluster-faq.md",
+        "pd-control.md"
+      ],
+      "retrieved_sources": [
+        "faq/manage-cluster-faq.md",
+        "glossary.md",
+        "dashboard/dashboard-ops-deploy.md",
+        "tiup/tiup-cluster.md",
+        "configure-placement-rules.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q127",
+      "type": "multi",
+      "question": "当 TiKV 的 Stale Read OPS miss rate 升高时，在 TiKV-Details 中应先查看 Resolved-TS 面板的哪两个指标，如何进一步排查某个 Region；同时 Cluster 面板里的 Region 指标表示什么？",
+      "reference": "先查看 Resolved-TS 面板的 Max Resolved TS gap 和 Min Resolved TS Region，可发现 Region 3121 等未及时更新 resolved-ts；再用 tikv-ctl get-region-read-progress -r 3121 --log 获取详情。Cluster 面板的 Region 指标表示每个 TiKV 实例 Region 的个数。",
+      "gold_sources": [
+        "troubleshoot-stale-read.md",
+        "grafana-tikv-dashboard.md"
+      ],
+      "retrieved_sources": [
+        "troubleshoot-stale-read.md",
+        "troubleshoot-stale-read.md",
+        "troubleshoot-stale-read.md",
+        "troubleshoot-stale-read.md",
+        "ticdc/monitor-ticdc.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q128",
+      "type": "multi",
+      "question": "在 TiDB 中清理过期或历史数据时，TTL 和 DROP PARTITION 有什么区别，应该怎么选择？",
+      "reference": "TTL 提供行级生命周期控制，周期性自动清理过期数据，任务会分发到不同 TiDB Server 并行删除，但不保证过期数据立即被删；它需逐行扫描删除，高负载下耗时较长并可能拉低 QPS。DROP PARTITION 一次性删除整个分区，几乎立即完成，仅涉及元数据变更、资源消耗极低，更适合大规模历史数据；其性能优势仅适用于不含全局索引的分区表。",
+      "gold_sources": [
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "time-to-live.md"
+      ],
+      "retrieved_sources": [
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "choose-index.md",
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "time-to-live.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q129",
+      "type": "multi",
+      "question": "TiDB 中开启资源管控后，INSERT 语句的 PriorityOpt 还有效吗？资源管控又是如何对语句做流控和调度的？",
+      "reference": "从 v6.6.0 起 TiDB 支持资源管控，可把不同优先级语句放入不同资源组并分配配额和优先级；开启后语句调度主要受资源组控制，PriorityOpt 不再生效，建议优先使用资源管控。资源管控通过资源组限定配额：TiDB 层做流控，TiKV 层按 PRIORITY 或由 RU_PER_SEC 映射的优先级调度，两层可单独或同时开启。",
+      "gold_sources": [
+        "sql-statements/sql-statement-insert.md",
+        "tidb-resource-control-ru-groups.md"
+      ],
+      "retrieved_sources": [
+        "sql-statements/sql-statement-insert.md",
+        "sql-statements/sql-statement-replace.md",
+        "tidb-resource-control-ru-groups.md",
+        "tikv-configuration-file.md",
+        "tidb-resource-control-ru-groups.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q130",
+      "type": "multi",
+      "question": "TiDB 单表默认最多支持多少列和多少索引？如果要把这两个上限调高，应该通过哪些配置项、参考什么操作来修改？",
+      "reference": "单表 Columns 默认 1017，最大可调至 4096；Indexes 默认 64，最大可调至 512。可分别通过 table-column-count-limit 和 index-limit 配置项修改，调整配置项时参考“修改配置参数”操作。",
+      "gold_sources": [
+        "tidb-limitations.md",
+        "tidb-configuration-file.md"
+      ],
+      "retrieved_sources": [
+        "tidb-configuration-file.md",
+        "statistics.md",
+        "dynamic-config.md",
+        "tidb-lightning/tidb-lightning-glossary.md",
+        "faq/tidb-faq.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.0,
+      "correct": null
+    },
+    {
+      "id": "q131",
+      "type": "multi",
+      "question": "在 TiDB 中对大型分区表和非分区表做模式转换时，选用 Pipelined DML 这种方式适合什么情况，又有哪些版本、内存方面的限制和注意事项？",
+      "reference": "TiDB 支持用 Pipelined DML 的 INSERT INTO ... SELECT ... 在分区表与非分区表间转换。Pipelined DML 自 v8.0.0 起为实验特性，会边读边写存储层而非全部缓存在内存，适合数百万行以上写入、遇内存不足或负载波动明显的场景；事务内存可控制在 1 GiB 内，但仍建议将查询内存阈值设为至少 2 GiB。",
+      "gold_sources": [
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "pipelined-dml.md"
+      ],
+      "retrieved_sources": [
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "system-variables.md",
+        "best-practices/tidb-partitioned-tables-best-practices.md",
+        "pipelined-dml.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q132",
+      "type": "multi",
+      "question": "从 TiDB v7.1.0 升级到 v7.3.0 时，升级过程中可以继续执行用户 DDL 吗？这种升级是否需要额外开启平滑升级功能？",
+      "reference": "可以。升级前版本为 v7.1.0 或更高时，不再受低版本升级时禁止 DDL 的限制，升级期间可接收用户 DDL；从 v7.1.0 升级到 v7.3.0 默认自动支持平滑升级，无需额外操作，但该特性为实验特性，可能遇到 #44760 问题。",
+      "gold_sources": [
+        "faq/upgrade-faq.md",
+        "smooth-upgrade-tidb.md"
+      ],
+      "retrieved_sources": [
+        "smooth-upgrade-tidb.md",
+        "smooth-upgrade-tidb.md",
+        "smooth-upgrade-tidb.md",
+        "faq/upgrade-faq.md",
+        "smooth-upgrade-tidb.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q133",
+      "type": "multi",
+      "question": "TiDB Dashboard 在多 PD 实例部署并通过反向代理访问时，为什么可能被重定向到内部地址而无法访问？默认访问 Dashboard 又为什么不需要密码，应如何加固？",
+      "reference": "多 PD 实例时只有一个 PD 运行 Dashboard，访问其他 PD 会发生浏览器重定向；防火墙或反向代理未正确配置时，可能跳到受保护的内部地址，需正确配置反向代理和防火墙。Dashboard 账号与 TiDB SQL 用户一致，默认 root 无密码，访问无需密码验证，建议为 root 设置强密码或禁用 root。",
+      "gold_sources": [
+        "dashboard/dashboard-faq.md",
+        "dashboard/dashboard-ops-security.md"
+      ],
+      "retrieved_sources": [
+        "dashboard/dashboard-faq.md",
+        "dashboard/dashboard-access.md",
+        "dashboard/dashboard-faq.md",
+        "pd-configuration-file.md",
+        "dashboard/dashboard-ops-security.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q134",
+      "type": "multi",
+      "question": "用 EXPLAIN FORMAT = 'verbose' 查看查询代价估算后，如果想在 SPM 中为该查询创建 SQL Binding，哪些 SQL 语句类型支持创建绑定？语句里同时写了 Hint 时，绑定和 Hint 哪个生效？",
+      "reference": "EXPLAIN 的 verbose 格式以 row 格式输出，并额外包含 estCost 列表示查询代价估算。SPM 中可创建绑定的 SQL 类型包括 SELECT、DELETE、UPDATE 以及带 SELECT 子查询的 INSERT/REPLACE。绑定的优先级高于手工添加的 Hint，有绑定时语句中控制优化器行为的 Hint 不会生效，但其他类别的 Hint 仍能生效。",
+      "gold_sources": [
+        "sql-statements/sql-statement-explain.md",
+        "sql-plan-management.md"
+      ],
+      "retrieved_sources": [
+        "sql-plan-management.md",
+        "sql-plan-management.md",
+        "sql-plan-management.md",
+        "sql-plan-management.md",
+        "sql-plan-management.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q135",
+      "type": "multi",
+      "question": "在本地 TiDB 上想用 bookshop 的 books 表复现死锁，应该先怎样准备示例数据？遇到死锁时会出现什么错误提示？",
+      "reference": "可先执行 tiup demo bookshop prepare，默认连接 127.0.0.1:4000、用 root 无密码登录，并在 bookshop 数据库中创建表结构、导入示例数据。遇到死锁时会报 ERROR 1213: Deadlock found when trying to get lock; try restarting transaction；死锁是两个及以上事务循环等待对方释放锁或加锁顺序不一致造成。",
+      "gold_sources": [
+        "develop/dev-guide-transaction-troubleshoot.md",
+        "develop/dev-guide-bookshop-schema-design.md"
+      ],
+      "retrieved_sources": [
+        "develop/dev-guide-transaction-troubleshoot.md",
+        "troubleshoot-lock-conflicts.md",
+        "tidb-configuration-file.md",
+        "develop/dev-guide-transaction-troubleshoot.md",
+        "information-schema/information-schema-deadlocks.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q136",
+      "type": "multi",
+      "question": "如何为指定表创建 TiFlash 副本，TiDB 收到建副本命令后内部会怎样完成同步调度？",
+      "reference": "执行 ALTER TABLE table_name SET TIFLASH REPLICA count（count 为副本数，0 表示删除；同表多次 DDL 仅最后一次生效）。TiDB 收到 DDL 后会自动在 PD 创建对应 Placement Rules，PD 据此调度；TiFlash 以 learner 角色接入，数据先写入 TiKV 再同步到 TiFlash。",
+      "gold_sources": [
+        "tiflash/tiflash-overview.md",
+        "tiflash/create-tiflash-replicas.md"
+      ],
+      "retrieved_sources": [
+        "benchmark/benchmark-tidb-using-ch.md",
+        "tiflash/create-tiflash-replicas.md",
+        "develop/dev-guide-create-table.md",
+        "tiflash/create-tiflash-replicas.md",
+        "tiflash/create-tiflash-replicas.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 0.5,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q137",
+      "type": "multi",
+      "question": "准备做 TiDB 向量搜索与 peewee 集成时，如果没有 TiDB 集群该怎么部署？TiDB 快速上手指南里的本地测试集群能用于生产环境吗？",
+      "reference": "集成前需要一个 TiDB 集群；没有时可创建 starter 实例，或部署本地测试/生产环境的 TiDB Self-Managed 集群。快速上手指南中的本地测试集群或单机模拟部署仅适合快速体验，不适用于生产环境；生产环境部署应参考 TiUP 生产部署指南。",
+      "gold_sources": [
+        "ai/integrations/vector-search-integrate-with-peewee.md",
+        "quick-start-with-tidb.md"
+      ],
+      "retrieved_sources": [
+        "ai/integrations/vector-search-integrate-with-peewee.md",
+        "quick-start-with-htap.md",
+        "quick-start-with-tidb.md",
+        "ai/integrations/vector-search-integrate-with-sqlalchemy.md",
+        "dm/quick-start-with-dm.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 1.0,
+      "correct": null
+    },
+    {
+      "id": "q138",
+      "type": "multi",
+      "question": "向量搜索查询变慢时，如何根据执行信息区分索引加载耗时、冷数据搜索和因更新删除产生的陈旧行，并应该先用哪个语句查看执行计划？",
+      "reference": "SQL 是声明性的，无法直接判断查询效率，应先用 EXPLAIN 查看执行计划；分析向量搜索执行信息时，vector_index.load.total 可能因多索引并行加载而大于实际查询时间，vector_index.search.total 偏大常因索引为冷数据导致大量 I/O，vector_index.search.discarded_nodes 偏大常因 UPDATE 或 DELETE 留下大量陈旧行。",
+      "gold_sources": [
+        "ai/reference/vector-search-index.md",
+        "explain-walkthrough.md"
+      ],
+      "retrieved_sources": [
+        "ai/reference/vector-search-index.md",
+        "ai/reference/vector-search-improve-performance.md",
+        "ai/reference/vector-search-index.md",
+        "ai/guides/vector-search.md",
+        "ai/reference/vector-search-index.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q139",
+      "type": "multi",
+      "question": "把上游分库分表迁移到 TiDB 并计划后续做数据归档或冷热分离时，迁移前应如何规划分区，上游分表发生 Schema 变更又会对 DM 同步造成什么影响？",
+      "reference": "迁移前应设置好分区表规则，避免后期重建表和重新导入数据；归档可通过 Placement Rules 设置不同放置规则，最小粒度是分区表。分区类型中，Range、Range COLUMNS、List、List COLUMNS 支持快速删除分区，适合大量删除；Hash、Key 适合大量写入打散，Key 还支持多列和非整数打散。DM 默认使用悲观 DDL 锁，上游分表 Schema 变更会阻断 DML 写入，需等各分表变更完毕并确认结构一致后从阻断记录点继续；变更时间长可开启 Relay log 避免上游 Binlog 被清理。",
+      "gold_sources": [
+        "dm/dm-best-practices.md",
+        "partitioned-table.md"
+      ],
+      "retrieved_sources": [
+        "dm/dm-best-practices.md",
+        "dm/feature-shard-merge.md",
+        "migrate-with-pt-ghost.md",
+        "dm/dm-best-practices.md",
+        "dm/shard-merge-best-practices.md"
+      ],
+      "hit": 1.0,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    },
+    {
+      "id": "q140",
+      "type": "multi",
+      "question": "把 TiCDC 变更数据同步到 S3 存储服务时，若希望事件间用 CRLF 分隔、文件路径按天分隔，sink 里的 terminator 和 date-separator 应怎么配？S3 示例中当前值又是什么？",
+      "reference": "存储服务 sink 中 terminator 用于分隔变更事件，默认 \"\" 即使用 \\r\\n；date-separator 控制文件路径日期分隔，默认 day，可选 none、year、month、day。S3 示例当前 terminator 为 \"\\r\\n\"，date_separator 为 \"none\"，按天分隔需改为 day。",
+      "gold_sources": [
+        "ticdc/ticdc-changefeed-config.md",
+        "ticdc/ticdc-sink-to-cloud-storage.md"
+      ],
+      "retrieved_sources": [
+        "ticdc/ticdc-sink-to-cloud-storage.md",
+        "ticdc/ticdc-changefeed-config.md",
+        "ticdc/ticdc-sink-to-cloud-storage.md",
+        "ticdc/ticdc-sink-to-cloud-storage.md",
+        "ticdc/ticdc-open-api-v2.md"
+      ],
+      "hit": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evidence_recall": 0.5,
+      "correct": null
+    }
+  ]
+}

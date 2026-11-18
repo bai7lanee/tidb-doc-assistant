@@ -1,0 +1,259 @@
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0001", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0008", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0017", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0025", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0031", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0035", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0054", "decision": "删除", "note": "[Claude 审核] 文档按部署方式分了多个标签页，题目没指明是哪一种，参考答案只对应其中一种", "before": {"question": "用 Spring Boot 连接 TiDB 时，如何配置 env.sh 中的连接信息？", "reference": "在连接对话框中选择 Public；如未设置密码可点击 Set Root Password，需要证书可点击 CA cert 下载。将 env.sh.example 复制并重命名为 env.sh，再把连接字符串粘贴到 env.sh 中，并把 {} 占位符替换为连接对话框中的值。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0066", "decision": "修改", "note": "[Claude 审核] 原参考答案第二句表述混乱", "before": {"question": "本地临时表比全局临时表少支持哪项功能？", "reference": "本地临时表不支持通过系统变量 tidb_snapshot 读取历史数据；全局临时表和本地临时表都不支持的功能清单中不包含这一项。"}, "after": {"question": "本地临时表比全局临时表少支持哪项功能？", "reference": "本地临时表不支持通过系统变量 tidb_snapshot 读取历史数据，这是只有本地临时表才有的限制。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0098", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0100", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0111", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0116", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0121", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0125", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0127", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0146", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0156", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0167", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0195", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0196", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0197", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0202", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0206", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0217", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0225", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0230", "decision": "去掉补充", "note": "[Claude 审核] 补充的“表级数据亲和性”切片只提到这个配置项，没有默认值、单位和 0 的含义", "dropped": ["【表级数据亲和性】表级数据亲和性 从 v8.5.5 和 v9.0.0 开始引入 > 前提条件\nPD 亲和性调度特性默认关闭。在设置表或分区的亲和性前，请开启并配置该特性。  \n1. 将 PD 配置项 [`schedule.affinity-schedule-limit`](/pd-configuration-file.md#affinity-schedule-limit-从-v855-和-v900-版本开始引入) 设置为大于 `0` 的值，以开启 PD 的亲和性调度。  \n例如，执行以下命令将该配置项设置为 `4`，表示允许 PD 最多同时执行 4 个亲和性调度任务：  \n```bash\npd-ctl config set schedule.affinity-schedule-limit 4\n```  \n2. （可选）根据需要设置 PD 配置项 [`schedule.max-affinity-merge-region-size`](/pd-configuration-file.md#max-affinity-merge-region-size-从-v855-和-v900-版本开始引入)（默认值为 `256`，单位为 MiB），用于控制属于同一亲和性分组中相邻的小 Region 自动合并的阈值。设置为 `0` 表示关闭亲和性分组中相邻的小 Region 的自动合并。"]}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0231", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0232", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0233", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0243", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0244", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0254", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0257", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0258", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0259", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0261", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0263", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0264", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0265", "decision": "删除", "note": "[Claude 审核] 问的是示例里的具体数据（返回几行），脱离示例无意义，真实用户不会这样问", "before": {"question": "对视图 v1 执行 DROP VIEW 后，再执行 SELECT * FROM t1 会返回多少行数据？", "reference": "返回 5 行（id 为 1 到 5）；删除前 SELECT * FROM v1 只返回 3 行（id 为 3、4、5），DROP VIEW v1 的执行结果为 Query OK, 0 rows affected (0.23 sec)。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0270", "decision": "修改", "note": "[Claude 审核] 原问题问的是不带 LIMIT 的语句，而参考答案说的是带 LIMIT OFFSET 的形式，两者矛盾", "before": {"question": "ADMIN SHOW DDL JOB QUERIES 语句在查询 DDL 历史作业队列时，结果范围是否受“最近 10 条结果”的限制？", "reference": "不受限制。该语句可以在 DDL 历史作业队列任意指定范围中搜索与 job_id 对应的正在运行中的 DDL 作业，没有 ADMIN SHOW DDL JOB QUERIES 语句的最近 10 条结果的限制。"}, "after": {"question": "ADMIN SHOW DDL JOB QUERIES LIMIT m OFFSET n 能查到多早的 DDL 作业？会受“最近 10 条结果”的限制吗？", "reference": "不受限制。该语句可以在 DDL 历史作业队列的任意指定范围中搜索与 job_id 对应的 DDL 作业（取出第 n+1 到 n+m 行），没有 ADMIN SHOW DDL JOB QUERIES 只返回最近 10 条结果的限制。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0271", "decision": "删除", "note": "[Claude 审核] 问的是 TRACE 示例日志里某一行的内容，真实用户不会这样问", "before": {"question": "TRACE 语句的示例日志中，table scan 那一行记录的表名和 range 分别是什么？", "reference": "表名为 user，range 为 [[-inf,+inf]]；该行对应的 span 为 *executor.TableReaderExecutor.Next。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0273", "decision": "修改", "note": "[Claude 审核] 原问题指向“某张表里的描述”，不是用户会问的方式", "before": {"question": "在《SQL 语句概述》的管理语句表中，ADMIN ALTER DDL JOBS 的描述是什么？", "reference": "修改单个正在运行的 DDL 作业的相关参数。"}, "after": {"question": "ADMIN ALTER DDL JOBS 语句是做什么用的？", "reference": "修改单个正在运行的 DDL 作业的相关参数。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0276", "decision": "修改", "note": "[Claude 审核] 原参考答案漏了 ADMIN RELOAD BINDINGS（sql-statement-admin.md 第 79 行）", "before": {"question": "ADMIN 语句中用于管理执行计划绑定（bindings）的子命令有哪几个？", "reference": "三个：ADMIN FLUSH BINDINGS、ADMIN CAPTURE BINDINGS、ADMIN EVOLVE BINDINGS。"}, "after": {"question": "ADMIN 语句中用于管理执行计划绑定（bindings）的子命令有哪几个？", "reference": "ADMIN FLUSH BINDINGS（持久化绑定信息）、ADMIN CAPTURE BINDINGS（为出现多次的语句生成绑定）、ADMIN EVOLVE BINDINGS（主动触发绑定演进）和 ADMIN RELOAD BINDINGS（重新加载绑定信息）。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0278", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0280", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0286", "decision": "去掉补充", "note": "[Claude 审核] 补充的是 tiup dm patch 的文档，问题问的是 tiup cluster patch", "dropped": ["【在线应用 Hotfix 到 DM 集群】在线应用 Hotfix 到 DM 集群 > 语法 > 准备条件\n执行 `tiup dm patch` 命令前，需要进行以下操作准备用于替换的二进制包：  \n- 确定当前要替换的组件名称 `${component}` (dm-master，dm-worker 等) 以及其版本 `${version}` (v2.0.0，v2.0.1 等)，以及其运行的平台 `${os}` (linux) 和 `${arch}` (amd64, arm64)\n- 下载当前的组件包：`wget https://tiup-mirrors.pingcap.com/${component}-${version}-${os}-${arch}.tar.gz -O /tmp/${component}-${version}-${os}-${arch}.tar.gz`\n- 建立临时打包目录：`mkdir -p /tmp/package && cd /tmp/package`\n- 解压原来的二进制包：`tar xf /tmp/${component}-${version}-${os}-${arch}.tar.gz`\n- 查看临时打包目录中的文件结构：`find .`\n- 将要替换的二进制文件或配置文件复制到临时目录的对应位置\n- 重新打包 `tar czf /tmp/${component}-hotfix-${os}-${arch}.tar.gz *`  \n完成以上操作后，`/tmp/${component}-hotfix-${os}-${arch}.tar.gz` 就可以作为 `<package-path>` 用于 patch 命令中。"]}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0287", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0292", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0296", "decision": "删除", "note": "[Claude 审核] 返回值取决于示例环境里的 table id，脱离示例无意义", "before": {"question": "调用 TIDB_ENCODE_RECORD_KEY('test', 't', 1) 返回的记录键值是什么？", "reference": "返回值为 7480000000000000845f728000000000000001。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0298", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0302", "decision": "删除", "note": "[Claude 审核] 标准文档不唯一：upgrade-tidb-using-tiup.md 里也有该选项的说明", "before": {"question": "alertmanager-version 作用", "reference": "该选项用于指定 alert manager 的版本，数据类型为 STRINGS。指定后，alert manager 的版本将不再与集群版本保持一致；不指定该选项时，alert manager 的版本与集群版本保持一致。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0312", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0315", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0323", "decision": "修改", "note": "[Claude 审核] 原查询“TIUP_HOME 默认值 私钥”不是用户会搜的词", "before": {"question": "TIUP_HOME 默认值 私钥", "reference": "在 tiup mirror publish 的 -k/--key（string）选项中，默认值为 ${TIUP_HOME}/keys/private.json，即组件管理员的私钥路径；客户端需使用该私钥对组件信息（{component}.json）进行签名。"}, "after": {"question": "tiup mirror publish --key 默认值", "reference": "在 tiup mirror publish 的 -k/--key（string）选项中，默认值为 ${TIUP_HOME}/keys/private.json，即组件管理员的私钥路径；客户端需使用该私钥对组件信息（{component}.json）进行签名。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0324", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0328", "decision": "修改", "note": "[Claude 审核] server_configs 在 TiDB 集群拓扑和 DM 拓扑里都有，原问题有歧义", "before": {"question": "server_configs 作用 包含哪些字段", "reference": "server_configs 用于配置服务，生成各组件的配置文件，类似 global 区块，该区块内的配置可在具体实例中被覆盖。主要包含 master（DM master 服务相关配置）和 worker（DM worker 服务相关配置）字段。"}, "after": {"question": "DM 拓扑文件 server_configs 作用 包含哪些字段", "reference": "server_configs 用于配置服务，生成各组件的配置文件，类似 global 区块，该区块内的配置可在具体实例中被覆盖。主要包含 master（DM master 服务相关配置）和 worker（DM worker 服务相关配置）字段。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0329", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0336", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0337", "decision": "修改", "note": "[Claude 审核] 去掉参考答案里“片段显示”之类的出题痕迹", "before": {"question": "INDEX_LOOKUP_PUSHDOWN 从哪个版本引入", "reference": "片段显示 INDEX_LOOKUP_PUSHDOWN(t1_name, idx1_name [, idx2_name ...]) 属于「查询块范围生效的 Hint」，位于 Optimizer Hints 章节，从 v8.5.5 和 v9.0.0 版本开始引入。"}, "after": {"question": "INDEX_LOOKUP_PUSHDOWN 从哪个版本引入", "reference": "从 v8.5.5 和 v9.0.0 版本开始引入。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0338", "decision": "删除", "note": "[Claude 审核] 标准文档不唯一：query-status 的主文档是 dm/dm-query-status.md，而不是出题用的那篇", "before": {"question": "query-status 作用", "reference": "query-status 命令用于查询当前 MySQL 实例内子任务及 relay 单元等的状态和错误信息，详见“查询状态”文档。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0342", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0344", "decision": "修改", "note": "[Claude 审核] 原参考答案描述的是示例查询结果，没有回答表的作用", "before": {"question": "METRICS_SUMMARY 作用", "reference": "片段中 METRICS_SUMMARY 展示两时间段指标对比结果：t2 的 cop 请求相关指标远高于 t1，说明 t2 cop 请求高很多，导致 TiKV Coprocessor 过载并出现 cop task 等待。"}, "after": {"question": "METRICS_SUMMARY 作用", "reference": "METRICS_SUMMARY 是 TiDB 4.0 提供的监控汇总表，用于汇总所有监控数据，方便从众多监控中找出异常的监控项；metrics_summary_by_label 还会按不同 label 区分统计。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0353", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0354", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0358", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0363", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0364", "decision": "修改", "note": "[Claude 审核] tikv-configuration-file.md 里 rocksdb 和 raftdb 下各有一个同名配置项，原问题有歧义", "before": {"question": "info-log-keep-log-file-num 默认值 作用", "reference": "该配置项表示 RaftDB 中保存的 Info 日志文件的最大数量，默认值为 10，最小值为 0。自 v5.4.0 起 RocksDB 日志改由 TiKV 日志模块管理，该配置项已废弃，其功能由 log.file.max-backups 代替。"}, "after": {"question": "raftdb info-log-keep-log-file-num 默认值 作用", "reference": "该配置项表示 RaftDB 中保存的 Info 日志文件的最大数量，默认值为 10，最小值为 0。自 v5.4.0 起 RocksDB 日志改由 TiKV 日志模块管理，该配置项已废弃，其功能由 log.file.max-backups 代替。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0371", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0375", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0380", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0382", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0386", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0389", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0393", "decision": "删除", "note": "[Claude 审核] “DM-master 配置文件”不是标识符，参考答案讲的是命令行参数，答非所问", "before": {"question": "DM-master 配置文件 作用", "reference": "片段说明可用 DM binary 部署 DM-master；推荐用配置文件部署，将配置写入 conf/dm-master1.toml。命令行参数包括 -master-addr（master API server 和状态地址）、-name（该 DM-master 成员的可读名称）、-peer-urls（peer 流量 URL，默认 http://127.0.0.1:8291）等；某些配置未暴露给命令行，需用配置文件。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0396", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0400", "decision": "删除", "note": "[Claude 审核] 在复述性能测试报告的测试方案，不是真实用户会提的问题", "before": {"question": "我们想看看每次查询返回的数据条数不一样时，两种访问方案的处理速度差多少，固定一百个同时请求，分别测十条、一百条、一千条、一万条，这样对比可以吗？", "reference": "测试目的是对比不同结果集行数对性能的影响；固定 100 并发，分别使用行数为 10、100、1000、10000 的结果集，对比 TiProxy 和 HAProxy 的 QPS。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0401", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0403", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0404", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0405", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0409", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0421", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0422", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0424", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0427", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0429", "decision": "修改", "note": "[Claude 审核] 参考答案只针对 Kafka 下游，原问题没说下游是什么", "before": {"question": "我们把数据库里的数据持续搬到另一个系统，最近延迟越来越大，任务状态也不知道正不正常，应该先查什么、再调哪些设置？", "reference": "先参考如何查看 TiCDC 同步任务的状态，检查同步任务状态是否正常；再适当调整 Kafka 的 server.properties 中 message.max.bytes 和 replica.fetch.max.bytes 到 1073741824（1 GB），并适当调大 consumer.properties 中 fetch.message.max.bytes，确保大于 message.max.bytes。"}, "after": {"question": "我们用 TiDB 把数据持续同步到 Kafka 消息队列，最近延迟越来越大，任务状态也不知道正不正常，应该先查什么、再调哪些设置？", "reference": "先参考如何查看 TiCDC 同步任务的状态，检查同步任务状态是否正常；再适当调整 Kafka 的 server.properties 中 message.max.bytes 和 replica.fetch.max.bytes 到 1073741824（1 GB），并适当调大 consumer.properties 中 fetch.message.max.bytes，确保大于 message.max.bytes。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0430", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0431", "decision": "修改", "note": "[Claude 审核] 原问题“两种方式”指代不明", "before": {"question": "我有一张一亿多行的大表，想换个组织方式重新调优性能，在两种方式之间来回转换有哪些做法？", "reference": "TiDB 支持三种方法：Pipelined DML（INSERT INTO ... SELECT ...）、IMPORT INTO ... FROM SELECT ...、在线 DDL（用 ALTER TABLE 直接变更模式）；文档会比较这些方法在两个转换方向上的效率与影响并给出最佳实践建议。"}, "after": {"question": "我有一张一亿多行的大表，想在“按范围拆成多段存放”和“不拆分”两种存法之间来回切换来调优性能，有哪些做法？", "reference": "TiDB 支持三种方法：Pipelined DML（INSERT INTO ... SELECT ...）、IMPORT INTO ... FROM SELECT ...、在线 DDL（用 ALTER TABLE 直接变更模式）；文档会比较这些方法在两个转换方向上的效率与影响并给出最佳实践建议。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0432", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0441", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0445", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0446", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0448", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0449", "decision": "删除", "note": "[Claude 审核] 参考答案是案例里的数据描述，没有回答“该从哪里查原因”", "before": {"question": "数据库跑查询时 CPU 占用很高，看监控发现很多时间花在语句准备和优化上，该从哪里查原因？", "reference": "原占比较高的会话隔离查询已消失；火焰图中执行语句、编译、优化分别占 CPU 43%、31%、30%；概览中 select 耗时最多，执行和编译延迟占数据库时间最高，执行耗时主要是 Get、Cop、Prewrite 和 tso_wait，命令只有 query。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0450", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0452", "decision": "删除", "note": "[Claude 审核] 把多个不相关的错误码拼成了一个问题，真实用户一次只会遇到一种", "before": {"question": "我用 TiDB 往表里导数据时，提示某个设置不认识、取值不对或者重复指定了，有时还说任务状态不能操作，我该怎么处理？", "reference": "根据具体错误提示处理；未知选项参考支持的选项，取值无效参考有效取值；重复指定时每个选项只能指定一次；某些选项只能在特定条件下使用；任务不存在或状态不能进行当前操作时按提示处理；导入时会检查下游表是否为空等环境。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0460", "decision": "修改", "note": "[Claude 审核] 依据讲的是 DM 集群，原问题像是在问 TiDB 集群本身", "before": {"question": "用旧版部署工具搭好的数据库集群，监控页面图表一直加载不出来，有什么办法修好？", "reference": "该问题为 TiUP 已知 bug，v1.3.2 已修复。可升级 TiUP 后先缩容再扩容 grafana 节点重建服务；或备份 public 文件夹，用离线镜像包解压出的 public/ 文件夹替换后重启 grafana 服务。"}, "after": {"question": "用旧版部署工具搭的数据迁移集群，监控页面的图表一直报错加载不出来，有什么办法修好？", "reference": "该问题为 TiUP 已知 bug，v1.3.2 已修复。可升级 TiUP 后先缩容再扩容 grafana 节点重建服务；或备份 public 文件夹，用离线镜像包解压出的 public/ 文件夹替换后重启 grafana 服务。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0463", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0465", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0467", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0472", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0492", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0496", "decision": "删除", "note": "[Claude 审核] 拼接题：第二处依据只是 TiDB 简介，凭常识就能答", "before": {"question": "我想用 Jina AI 生成文本 embedding 并存到 TiDB 做相似文本搜索，TiDB 本身是什么类型的数据库？该向量搜索方案支持哪些部署形态和最低版本要求？", "reference": "TiDB 是开源分布式关系型数据库，支持 HTAP。Jina AI embedding 结合 TiDB 向量搜索可用于相似文本搜索；该功能为 beta，适用于 TiDB Self-Managed、Cloud Starter、Cloud Essential 和 Cloud Dedicated；其中 Self-Managed 与 Cloud Dedicated 需 v8.4.0 及以上（推荐 v8.5.0+）。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0500", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0505", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0510", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0515", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0516", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0521", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0522", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0529", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0535", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0536", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0540", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0541", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0544", "decision": "修改", "note": "[Claude 审核] 原参考答案说 Maven 只需 mysql-connector-java，漏了 mybatis 依赖（出题切片被截断）", "before": {"question": "Java 项目用 MyBatis 连接 TiDB 时，Maven 或 Gradle 依赖怎么配置？连接后可以完成哪些操作？", "reference": "Maven 需添加 mysql-connector-java 8.0.33；Gradle 需添加 mybatis 3.5.13 和 mysql-connector-java 8.0.33。使用 MyBatis 连接 TiDB 后可配置环境、连接数据库、构建并运行应用，以及完成基本 CRUD 操作；适用于 TiDB Cloud Starter、Essential、Premium、Dedicated 和本地部署的 TiDB。"}, "after": {"question": "Java 项目用 MyBatis 连接 TiDB 时，Maven 或 Gradle 依赖怎么配置？连接后可以完成哪些操作？", "reference": "Maven 需添加 org.mybatis:mybatis 3.5.13 和 mysql:mysql-connector-java 8.0.33 两个依赖；Gradle 添加 implementation 'org.mybatis:mybatis:3.5.13' 和 implementation 'mysql:mysql-connector-java:8.0.33'。连接后可以配置环境、连接数据库、构建并运行应用，并完成基本的 CRUD 操作。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0545", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0546", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0549", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0553", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0561", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0569", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0579", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0582", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0588", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0591", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0594", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0599", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0602", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0603", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0604", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0608", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0614", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0615", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0617", "decision": "删除", "note": "[Claude 审核] mysql-compatibility.md 明确列出不支持触发器和事件，系统据此作答是合理的，不属于不可回答题", "before": {"question": "TiDB 会不会在未来版本支持完整的触发器（Trigger）和事件调度器（Event Scheduler）？内部对这个需求优先级怎么排的？", "reference": "知识库中没有相关内容，系统应当说明未找到，而不是给出具体答案。"}}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0618", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0620", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0621", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0622", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0623", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0624", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0626", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0629", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0630", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0632", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0633", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0634", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0636", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0637", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0639", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0641", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0642", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0643", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0644", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0645", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0646", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0647", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0648", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0649", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0650", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0651", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0652", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0653", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0654", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T05:53:37", "source": "review-v2-round1.xlsx", "id": "v2-0655", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0656", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0657", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0658", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0659", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0660", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0661", "decision": "删除", "note": "[Claude 审核] 参考答案没有回答“哪种写法性能更好”，文档也没有这类对比", "before": {"question": "案例1用 left join 子查询分组汇总，案例2用窗口函数 sum() over(partition by ... order by ...)，查询结果一致，性能方面哪一个更优一点？", "reference": "窗口函数 SUM() 在 OVER 子句中带 ORDER BY 时，会按 ORDER BY 指定的顺序对数据逐行累加，而不是直接返回分组总和，因此不能把它与 left join 子查询分组汇总视为等价。"}}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0662", "decision": "删除", "note": "[Claude 审核] 问的是 TiKV Rust 客户端，标准答案讲的是 TiDB SQL 层的 SELECT FOR UPDATE，对不上", "before": {"question": "乐观事务下并发对相同 key 调用 get_for_update 会出现 write conflict，期间并不写这个 key。TiKV 中有类似读写锁的模式吗？不希望堵塞读操作。", "reference": "乐观事务下 SELECT FOR UPDATE 不会在事务启动时加锁，而是在提交时检查冲突，冲突则回滚。悲观事务下其行为与 MySQL 基本一致；悲观锁会阻塞其他写事务，但读事务因 MVCC 不会被阻塞。自动提交的 SELECT FOR UPDATE 不会加锁，需用显式 BEGIN;COMMIT;。"}}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0663", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0664", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0665", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0666", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0667", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0668", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0669", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0670", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0671", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0672", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0673", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0674", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0675", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0676", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0677", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0678", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0679", "decision": "删除", "note": "[Claude 审核] 参考答案没有回答 tikv-ctl print 命令报错的问题，只是泛泛说官方不支持单独使用 TiKV", "before": {"question": "只部署PD和TiKV，可以通过pd-ctl或者tikv-ctl获取key、value数据吗？按照官方文档执行mvcc命令有结果返回，但print命令报错。", "reference": "TiKV 支持单独进行接口调用，理论上也可以起个实例作为 Cache，但 TiDB 最大的价值是分布式关系型数据库，官方原则上不对 TiKV 单独进行支持。因此只部署 PD 和 TiKV、把 TiKV 当裸 KV 存储使用不推荐。"}}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0680", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0681", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0682", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0683", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0684", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0685", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0686", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0687", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0688", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0689", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0690", "decision": "去掉补充", "note": "[Claude 审核] 补充的切片是 TiFlash 系统表接口变更，和审计日志无关", "dropped": ["【TiDB 7.1.0 Release Notes】TiDB 7.1.0 Release Notes > 功能详情 > 安全\n* 更换 TiFlash 系统表信息的查询接口 [#6941](https://github.com/pingcap/tiflash/issues/6941) @[flowbehappy](https://github.com/flowbehappy)  \n从 v7.1.0 起，TiFlash 在向 TiDB 提供 [`INFORMATION_SCHEMA.TIFLASH_TABLES`](/information-schema/information-schema-tiflash-tables.md) 和 [`INFORMATION_SCHEMA.TIFLASH_SEGMENTS`](/information-schema/information-schema-tiflash-segments.md) 系统表的查询服务时，不再使用 HTTP 端口，而是使用 gRPC 端口，从而避免 HTTP 服务的安全风险。  \n* 支持 LDAP 身份认证 [#43580](https://github.com/pingcap/tidb/issues/43580) @[YangKeao](https://github.com/YangKeao)  \n从 v7.1.0 起，TiDB 支持 LDAP 身份认证，并提供了两种认证插件：`authentication_ldap_sasl` 和 `authentication_ldap_simple`。  \n更多信息，请参考[用户文档](/security-compatibility-with-mysql.md)。  \n* 增强数据库审计功能（企业版）  \n在 v7.1.0 中，TiDB 企业版增强了数据库审计功能，大幅提升了能力范围，改善了使用体验，以满足企业对数据库安全合规的需要："]}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0691", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0692", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0693", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0694", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0695", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0696", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0697", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0698", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0699", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0700", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0701", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0702", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0703", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0704", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0705", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0706", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0707", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0708", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0709", "decision": "删除", "note": "[Claude 审核] 标准答案只选了 5.3 发版说明，没有选临时表的主文档 temporary-tables.md", "before": {"question": "业务需要使用临时表做中间数据计算，想了解 TiDB 临时表的使用约束，以及会话关闭后表和数据的留存规则。", "reference": "TiDB 临时表数据保存在内存中，可通过 tidb_tmp_table_max_size 限制临时表内存大小。临时表分为 Global 和 Local：Global 表结构持久化，提供事务级数据隔离，数据只在事务内有效，事务结束后自动删除数据；Local 只对当前会话可见，表结构不持久化，提供会话级数据隔离，会话结束后删除临时表。"}}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0710", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0711", "decision": "删除", "note": "[Claude 审核] 整理出的问题（慢查询日志规则）和帖子标题（TiKV 磁盘告警）不一致，抽取出错", "before": {"question": "TiDB 慢查询日志默认记录规则是什么，如何自定义采集维度？", "reference": "TiDB 默认将执行时间超过 tidb_slow_log_threshold（默认 300ms）的语句记录到慢查询日志，慢查询日志默认开启；可通过调整该阈值改变记录条件。未设置 tidb_slow_log_rules 时依赖阈值，设置后规则优先生效，可用多维度指标组合条件定义慢日志触发规则，进行定向采样。"}}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0712", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0713", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0714", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0715", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0716", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0717", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0718", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0719", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0720", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0721", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0722", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0723", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0724", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0725", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0726", "decision": "删除", "note": "[Claude 审核] 讨论帖，问题过宽，参考答案是从多处文档拼凑的", "before": {"question": "TiDB 多组件共用目录时，日常运维中哪些组件的磁盘占用最容易快速增长？有哪些有效的空间限制或清理策略？从故障域和性能影响角度，哪些组件最建议独立目录隔离部署？", "reference": "快速增长点：TiDB 临时空间（排序/哈希、Fast DDL、IMPORT INTO）、TiFlash 首盘实时写入、CDC 排序目录。限制：TiKV/TiFlash 水位<80%；TiDB 的 temp-dir 配独立文件系统或额外 SSD 100GB+；TiFlash 首盘≥总容量10%；CDC data-dir 建议≥500GiB，gc-ttl 控制过期数据。隔离：TiDB temp-dir 独立文件系统，TiFlash 与 TiKV 不同节点/磁盘，TiCDC 用大容量 PCIe SSD。"}}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0727", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0728", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0729", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0730", "decision": "删除", "note": "[Claude 审核] 参考答案讲的是 reload 时的 leader 迁移，没有回答修改时区的风险", "before": {"question": "现在有5个 TiKV，其中1个是新扩容的，时区是 UTC，其余都是东八区，已跑半个月没出问题；现在想把这个 TiKV 改为东八区，这样有风险吗？", "reference": "修改 TiKV 时区后重启该节点时，TiUP 会先把它上面的 Leader 迁移到其他节点，迁移需要一定时间；若超时后跳过等待直接重启，服务性能可能抖动，建议按操作窗口安排。"}}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0731", "decision": "删除", "note": "[Claude 审核] 标准切片只是 scheduler 命令列表，不能说明 StoreRejectLeader 的原因", "before": {"question": "tikv 从3个节点扩到4个后，新增节点 leader 数量为零，全部被驱逐走了；balance-leader-scheduler 显示 1 store(s) StoreRejectLeader，新节点被标记为 StoreRejectLeader 如何破解？", "reference": "用 pd-ctl 执行 scheduler show 查看当前调度器；evict-slow-store-scheduler 会自动检测磁盘或网络慢节点，并在满足条件时将该 store 上的所有 Region leader 驱逐出去。确认后可用 scheduler remove 删除对应调度器。"}}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0732", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0733", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0734", "decision": "删除", "note": "[Claude 审核] 文档没有讲整体更换 IP 的方案，参考答案套用了 PD 灾难恢复步骤", "before": {"question": "机房整体搬迁后所有节点 IP 都会变，可以通过修改集群元数据 IP 地址，在新机房直接拉起 TiDB 集群吗？这样就不用重建集群、物理恢复数据。", "reference": "需要通过 pd-recover --from-old-member 修复元数据；该步骤会自动将存储中的 alloc_id 增加 100000000，导致后续分配的 ID 偏大；pd-recover 不修改 TSO，执行前须确保本地时间晚于故障发生时间，并确认故障前 PD 组件已开启 NTP 时钟同步，否则 TSO 回退可能导致数据错乱。"}}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0735", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:32:00", "source": "review-v2-round2.xlsx", "id": "v2-0736", "decision": "保留", "note": "[Claude 审核]"}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0023", "decision": "删除", "note": "[Claude 复核阅卷时发现] 问题依赖某个具体示例程序的输出，脱离示例无法回答", "before": {"question": "执行增删改查示例程序后，删除操作和最终表状态分别是什么？", "reference": "示例删除了 ID 为 2 的记录；最终表中剩下 ID 1 和 ID 3 两行，统计行数显示为 2；随后执行 DROP TABLE 输出 Table dropped，并提示 Basic CRUD operations completed!"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0095", "decision": "修改", "note": "[Claude 复核阅卷时发现] 原参考答案把必填的 USER 写成了可选参数（见 sql-statement-traffic-replay.md 第 14 行）", "before": {"question": "TiDB 里执行 TRAFFIC REPLAY 语句时可以设置哪些可选参数？", "reference": "TRAFFIC REPLAY 必须带 FROM 加字符串（如文件路径），可选参数有 USER、PASSWORD、SPEED、READ_ONLY 四项，每个参数后可用等号连接对应取值：USER 和 PASSWORD 取字符串，SPEED 取数值，READ_ONLY 取布尔值；多个可选参数可依次列出。"}, "after": {"question": "TiDB 里执行 TRAFFIC REPLAY 语句时可以设置哪些可选参数？", "reference": "TRAFFIC REPLAY 用 FROM 指定流量文件路径，并用 USER 指定回放使用的 TiDB 用户名（USER 是必填参数）。可选参数有 PASSWORD（该用户的密码，默认空字符串）、SPEED（回放速率倍数，范围 [0.1, 10]，默认 1）和 READ_ONLY（是否仅回放只读语句，默认 false）。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0178", "decision": "修改", "note": "[Claude 复核阅卷时发现] 原参考答案根据截断的表格只写了 UNSIGNED，完整表格见 cast-functions-and-operators.md", "before": {"question": "CAST 函数的目标类型里哪些支持转换成数组？把 JSON 列中的值转成无符号数组有什么限制条件？", "reference": "在 CAST 的目标类型中，UNSIGNED [INTEGER]（无符号整数）支持转换为数组，VECTOR（向量）和 YEAR（年）不支持。将数据转换为数组只有在作为多值索引定义的一部分时才受支持，例如在创建表时对 JSON 列提取的属性值使用 CAST(... AS UNSIGNED ARRAY) 建立索引。"}, "after": {"question": "CAST 函数的目标类型里哪些支持转换成数组？把 JSON 列中的值转成无符号数组有什么限制条件？", "reference": "可转换为数组（用于多值索引）的类型有 CHAR(n)（需指定长度）、DATE、DATETIME(fsp)、REAL、SIGNED [INTEGER]、TIME(fsp) 和 UNSIGNED [INTEGER]；BINARY、DECIMAL、DOUBLE、FLOAT、JSON、VECTOR、YEAR 不支持。把数据转换为数组只有作为多值索引定义的一部分时才支持，例如 INDEX idx_a ((CAST(j->'$.a' AS UNSIGNED ARRAY)))。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0252", "decision": "删除", "note": "[Claude 复核阅卷时发现] 文档里有多个示例配置，“示例配置中设置为什么值”有歧义", "before": {"question": "DM-master 配置文件中，用于指定 DM-master 监听地址的配置项名称是什么，示例配置中它被设置为什么值？", "reference": "配置项为 master-addr，示例配置中设置为 \":8261\"。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0269", "decision": "修改", "note": "[Claude 复核阅卷时发现] 原参考答案取自文档示例里显式设置 COMPRESS=false、加密后的效果，与默认值正好相反", "before": {"question": "使用 TRAFFIC CAPTURE 捕获流量时，流量文件在加密和压缩方面的默认行为是什么？", "reference": "流量文件会自动加密，但不会自动压缩。"}, "after": {"question": "使用 TRAFFIC CAPTURE 捕获流量时，流量文件在加密和压缩方面的默认行为是什么？", "reference": "按选项默认值，TRAFFIC CAPTURE 默认压缩流量文件（COMPRESS 默认 true，gzip 格式），默认不加密（ENCRYPTION_METHOD 默认为空字符串，表示不加密）；如需加密要显式指定 aes256-ctr 并配置 encryption-key-path。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0304", "decision": "修改", "note": "[Claude 复核阅卷时发现] safe-mode 在 DM 和 TiCDC 里都有，原问题有歧义", "before": {"question": "safe-mode 默认值", "reference": "v6.1.3 之前 safe-mode 默认值为 true，所有 INSERT 和 UPDATE 都转成 REPLACE INTO；v6.1.3 及之后默认值改为 false，TiCDC 能自动判断下游是否有重复数据，无重复时直接同步 INSERT 和 UPDATE，否则转为 REPLACE INTO 再同步。"}, "after": {"question": "TiCDC safe-mode 默认值", "reference": "v6.1.3 之前 safe-mode 默认值为 true，所有 INSERT 和 UPDATE 都转成 REPLACE INTO；v6.1.3 及之后默认值改为 false，TiCDC 能自动判断下游是否有重复数据，无重复时直接同步 INSERT 和 UPDATE，否则转为 REPLACE INTO 再同步。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0320", "decision": "删除", "note": "[Claude 复核阅卷时发现] “monitoring_servers 配置字段”过宽，且 TiDB 和 DM 拓扑都有，参考答案只挑了几项", "before": {"question": "monitoring_servers 配置字段", "reference": "monitoring_servers 下可配置 external_labels（从 TiUP v1.17.0 引入，用于配置 Prometheus 全局 external_labels，不能配置 TiUP 自动管理的 cluster、monitor 标签）、os、arch、resource_control；其中 host、port、deploy_dir、data_dir、log_dir、arch、os 部署完成后不能再修改。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0333", "decision": "删除", "note": "[Claude 复核阅卷时发现] “TIFLASH_TABLES 字段含义”过宽，参考答案只挑了其中几个字段", "before": {"question": "TIFLASH_TABLES 字段含义", "reference": "TIFLASH_TABLES 列出表级监控指标字段，如 DELTA_CACHE_SIZE（表 Delta 层缓存大小，单位字节）、DELTA_CACHE_RATE（Delta 层数据缓存比例）、DELTA_INDEX_SIZE（Delta Index 占用内存大小）、AVG_SEGMENT_ROWS（所有 Segment 平均行数）、TOTAL_DELTA_ROWS（所有 Delta 层数据总行数）、STABLE_COUNT（含非空 Stable 层的 Segment 个数）、TOTAL_STABLE_SIZE_ON_DISK（Stable 层数据磁盘占用大小）等。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0346", "decision": "修改", "note": "[Claude 复核阅卷时发现] rocksdb 和 raftdb 下各有一个同名配置项，原问题有歧义", "before": {"question": "max-background-jobs 默认值", "reference": "max-background-jobs 表示 RocksDB 后台线程个数。默认值为 4，最小值为 2。调整 RocksDB 线程池大小时，请参考 TiKV 线程池调优。"}, "after": {"question": "raftdb max-background-jobs 默认值", "reference": "max-background-jobs 表示 RocksDB 后台线程个数。默认值为 4，最小值为 2。调整 RocksDB 线程池大小时，请参考 TiKV 线程池调优。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0385", "decision": "修改", "note": "[Claude 复核阅卷时发现] TiDB 集群拓扑和 DM 拓扑都有 monitoring_servers，默认值不同，原问题有歧义", "before": {"question": "monitoring_servers 配置项", "reference": "monitoring_servers 下可配置 log_dir、numa_node、storage_retention（Prometheus 监控数据保留时间，默认 \"30d\"）、rule_dir、remote_config；remote_config 包含 remote_write 和 remote_read。"}, "after": {"question": "TiDB 集群拓扑 monitoring_servers 配置项", "reference": "monitoring_servers 下可配置 log_dir、numa_node、storage_retention（Prometheus 监控数据保留时间，默认 \"30d\"）、rule_dir、remote_config；remote_config 包含 remote_write 和 remote_read。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0387", "decision": "修改", "note": "[Claude 复核阅卷时发现] 原参考答案描述的是示例查询结果，没有回答表的作用", "before": {"question": "CLUSTER_LOG 作用", "reference": "片段中 CLUSTER_LOG 的查询结果记录了 DDL 执行过程：用户将 DDL JOB ID 为 80 的请求发给 127.0.0.1:4002 节点；127.0.0.1:4000 节点处理该请求，说明此时它是 DDL owner；该请求处理完成。"}, "after": {"question": "CLUSTER_LOG 作用", "reference": "CLUSTER_LOG 是集群日志表，用于查询集群当前所有 TiDB/PD/TiKV 节点的日志。查询条件会下推到各节点，降低对集群的影响，性能优于 grep；结果全局按时间排序，便于按 region id、txn id 等跟踪全链路事件。查询时需指定关键字和时间范围。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0397", "decision": "删除", "note": "[Claude 复核阅卷时发现] “statements_summary 字段含义”过宽，参考答案只挑了两个字段", "before": {"question": "statements_summary 字段含义", "reference": "statements_summary 字段介绍中，BACKOFF_TYPES 表示遇到需要重试的错误时所有错误类型及每种类型重试的次数，格式为 `类型:次数`，多种错误用 `,` 分隔，如 `txnLock:2,pdRPC:1`；SUM_BACKOFF_TIMES 为这类 SQL 的总重试次数。"}}
+{"time": "2026-11-17T06:53:45", "source": "review-v2-round3.xlsx", "id": "v2-0520", "decision": "修改", "note": "[Claude 复核阅卷时发现] 原参考答案第二句（重命名 config.toml.example）与问题无关，换成真正需要修改的配置项", "before": {"question": "在 TiProxy 中启用 PROXY 协议以把客户端真实 IP 透传给 TiDB 时，TiDB 端需要同步开启什么，并且应如何修改 TiDB 的配置项？", "reference": "TiProxy 需配置 proxy-protocol 为 \"v2\" 启用 PROXY 协议，开启后必须同时在 TiDB 服务器上启用 PROXY 协议。TiDB 配置文件比命令行支持更多选项，默认配置可从 config.toml.example 找到并重命名为 config.toml，调整配置项值时参考“修改配置参数”操作。"}, "after": {"question": "在 TiProxy 中启用 PROXY 协议以把客户端真实 IP 透传给 TiDB 时，TiDB 端需要同步开启什么，并且应如何修改 TiDB 的配置项？", "reference": "TiProxy 侧将 proxy-protocol 设为 \"v2\" 启用 PROXY 协议后，TiDB 也必须启用 PROXY 协议：在 TiDB 配置文件中设置 proxy-protocol.networks，把 TiProxy 的 IP 或网段加入允许列表（多个地址用逗号分隔）。"}}

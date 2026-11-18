@@ -1,0 +1,56 @@
+{
+  "updated": "2026-11-17",
+  "docs": {
+    "repo": "https://github.com/pingcap/docs-cn.git",
+    "commit": "694518f808b52d2568ef60c31fa02da41acc6483",
+    "commit_date": "2026-11-13T10:12:45Z"
+  },
+  "corpus": {
+    "documents": 1198,
+    "chunks": 18660
+  },
+  "chunking": {
+    "chunk_size": 800,
+    "chunk_overlap": 100
+  },
+  "exclude_globs": [
+    "resources/**",
+    "TOC*.md",
+    "README.md",
+    "CONTRIBUTING.md",
+    "_*.md",
+    "credits.md"
+  ],
+  "split": {
+    "holdout_ratio": 0.3,
+    "seed": 20261117,
+    "counts": {
+      "dev": {
+        "simple": 159,
+        "confusable": 46,
+        "keyword": 64,
+        "colloquial": 48,
+        "multi": 83,
+        "unanswerable_near": 34,
+        "unanswerable_far": 11,
+        "real": 50
+      },
+      "holdout": {
+        "simple": 68,
+        "confusable": 20,
+        "keyword": 29,
+        "colloquial": 21,
+        "multi": 36,
+        "unanswerable_near": 15,
+        "unanswerable_far": 4,
+        "real": 22
+      }
+    }
+  },
+  "review": {
+    "保留": 209,
+    "修改": 21,
+    "去掉补充": 3
+  },
+  "total": 710
+}
