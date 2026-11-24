@@ -20,6 +20,12 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=9.2.0",
+    "httpx>=0.28",
+]
+# 给 Agent 用的检索服务（src/tidb_rag/server.py）
+server = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
 ]
 
 [project.scripts]
