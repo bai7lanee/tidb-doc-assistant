@@ -1,41 +1,47 @@
 # TiDB 文档问答助手
 
-基于 LangChain 的 RAG 项目，知识库是 [TiDB 中文文档](https://github.com/pingcap/docs-cn)。当前是基础版：Markdown 切分、向量检索、带引用的回答。
+基于 LangChain 的 RAG 项目，知识库是 [TiDB 中文文档](https://github.com/pingcap/docs-cn)。检索用向量 + BM25 混合检索，再由 qwen3-rerank 重排序；复杂问题先拆成子问题再检索；回答带引用。项目带一套 715 道题的评测集（开发集 / 保留集），保留集上答案正确率从 0.774 提升到 0.886（见“评测”）。另外提供一个只检索、不生成的 HTTP 服务，给研究助手 Agent（deep-research-agent）当工具用，见“检索服务”一节。
 
 ## 环境
 
-用 Miniconda 管理虚拟环境，依赖写在 `pyproject.toml` 里，用 pip 安装。
+用 [uv](https://docs.astral.sh/uv/) 管理 Python 版本、虚拟环境和依赖。依赖写在 `pyproject.toml` 里，精确版本锁在 `uv.lock` 里。
 
-```bash
-conda create -n tidb-rag python=3.12 -y
+安装 uv（只需一次）：
+
+```powershell
+# Windows（PowerShell）
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
 ```bash
-conda activate tidb-rag
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
+
+在项目根目录安装依赖：
 
 ```bash
-pip install -e ".[dev]"
+uv sync --extra dev --extra server
 ```
 
-`-e` 是可编辑安装：改了 `src/` 下的代码不用重装就生效，同时会注册 `tidb-rag` 命令。
+`uv sync` 会按 `requires-python`（3.12 及以上）准备 Python，在项目里建 `.venv`，并把项目本身以可编辑方式装进去（改了 `src/` 下的代码不用重装），同时注册 `tidb-rag` 命令。`--extra dev` 装测试依赖，`--extra server` 装检索服务需要的 FastAPI 和 uvicorn。
+
+不需要手动激活环境：下文所有命令都用 `uv run` 开头，uv 会自动使用项目的 `.venv`。正文里单独提到的 `tidb-rag xxx` 命令，也都要加上 `uv run` 来执行。
 
 ## 快速开始
 
-以下命令都在激活 `tidb-rag` 环境后执行。
-
 ```bash
-tidb-rag fetch
+uv run tidb-rag fetch
 ```
 
 复制 `.env.example` 为 `.env`，填入 `LLM_API_KEY`（默认配置是阿里云百炼，换其他兼容 OpenAI 接口的服务只需改 base URL 和模型名）。
 
 ```bash
-tidb-rag index --limit 50
+uv run tidb-rag index --limit 50
 ```
 
 ```bash
-tidb-rag ask "AUTO_RANDOM 有哪些使用限制？"
+uv run tidb-rag ask "AUTO_RANDOM 有哪些使用限制？"
 ```
 
 去掉 `--limit` 即全量索引（约 1200 篇文档、1.9 万个切片，含发版说明）。`tidb-rag chat` 进入交互模式，`tidb-rag stats` 查看切片统计且不调用 API。
@@ -61,13 +67,13 @@ MySQL 用 root 执行 `scripts/mysql_init.sql`（先把其中的 `__PASSWORD__` 
 ### 使用
 
 ```bash
-tidb-rag index --adopt
+uv run tidb-rag index --adopt
 ```
 
 已有索引时运行一次：逐条核对索引里存的正文和元数据与当前切片完全一致，才写入切片清单，同时把已有向量写进 Redis。之后 `tidb-rag index` 默认增量更新，`--full` 强制全量重建。
 
 ```bash
-tidb-rag evaldb import
+uv run tidb-rag evaldb import
 ```
 
 把 `eval/results/` 下已有的结果导入 MySQL。之后可以用 `tidb-rag evaldb runs` 列出评测，用 `tidb-rag evaldb sql "..."` 执行只读查询。例如“两遍一致变好、变差的题数”：
@@ -85,6 +91,21 @@ WITH r AS (
 SELECT SUM(base_ok = 0 AND new_ok = 2) AS stable_better, SUM(base_ok = 2 AND new_ok = 0) AS stable_worse FROM p;
 ```
 
+## 检索服务（给 Agent 用）
+
+`src/tidb_rag/server.py` 把检索器包成一个 HTTP 服务：只检索、不生成答案，由调用方（deep-research-agent 的 `search_tidb_docs` 工具）自己的大模型来写答案和引用。
+
+```bash
+uv run uvicorn tidb_rag.server:app --port 8001
+```
+
+| 接口 | 说明 |
+|---|---|
+| `GET /health` | 健康检查，返回 `{"status": "ok"}` |
+| `POST /search` | 请求体 `{"query": "..."}`，返回 `{"chunks": [{"source": 文档路径, "content": 原文片段}, ...]}`；没检索到时返回空列表 |
+
+服务用的是默认的混合检索加重排序，但关掉了问题拆分（`route=False`）：Agent 自己会拆问题，这里不再拆一遍。检索器加载慢，只在第一次请求时建一次。
+
 ## 结构
 
 | 文件 | 作用 |
@@ -99,6 +120,7 @@ SELECT SUM(base_ok = 0 AND new_ok = 2) AS stable_better, SUM(base_ok = 2 AND new
 | `src/tidb_rag/db.py` | MySQL 切片清单和评测结果库 |
 | `src/tidb_rag/chain.py` | 检索加生成的 LCEL 链 |
 | `src/tidb_rag/cli.py` | 命令行入口 |
+| `src/tidb_rag/server.py` | 给 Agent 用的检索服务（`POST /search`） |
 | `src/tidb_rag/eval/dataset.py` | 评测集读写，第一版的出题代码 |
 | `src/tidb_rag/eval/build_v2.py` | 第二版评测集的三阶段生成流水线 |
 | `src/tidb_rag/eval/compare.py` | 逐题对比两次评测结果 |
@@ -145,13 +167,13 @@ SELECT SUM(base_ok = 0 AND new_ok = 2) AS stable_better, SUM(base_ok = 2 AND new
 每一轮从还没审过的题里，每种题型随机抽 25 道导出成 Excel：
 
 ```bash
-tidb-rag evalreview export
+uv run tidb-rag evalreview export
 ```
 
 在 `eval/review/review-v2-roundN.xlsx` 的“决定”列标注（保留、删除、修改、去掉补充，标准见表格里的“说明”页），然后应用：
 
 ```bash
-tidb-rag evalreview apply review-v2-round1.xlsx
+uv run tidb-rag evalreview apply review-v2-round1.xlsx
 ```
 
 题目的编号永远不变，删掉的题不会被别的题顶替编号，所以不同时间的评测结果可以逐题对比。每条变更都追加记录在 `eval/review/review-log-v2.jsonl`。
@@ -169,15 +191,15 @@ tidb-rag evalreview apply review-v2-round1.xlsx
 从 TiDB 中文社区论坛（原 asktug.com，现已迁到 `pingkai.cn/tidbcommunity/forum`）采集已解决的技术问题，加工成 `real` 题型：
 
 ```bash
-tidb-rag evalreal --stage fetch --max-topics 500
+uv run tidb-rag evalreal --stage fetch --max-topics 500
 ```
 
 ```bash
-tidb-rag evalreal --stage build
+uv run tidb-rag evalreal --stage build
 ```
 
 ```bash
-tidb-rag evalreal --stage append
+uv run tidb-rag evalreal --stage append
 ```
 
 `fetch` 遵守站点的 robots.txt，每 1.5 秒一个请求，只保存标题、正文和采纳的回答，不保存用户名等个人信息；原始帖子在 `data/asktug/raw/`，不提交。`build` 依次做初筛（排除具体环境的故障诊断和 bug）、标注标准答案（候选切片来自用问题检索、用采纳的回答检索、回答里链接的官方文档三处）和闭卷过滤，每一步删掉的题和理由写进 `eval/work/real-dropped.jsonl`。流程细节见 `src/tidb_rag/eval/real_questions.py`。
@@ -187,7 +209,7 @@ tidb-rag evalreal --stage append
 ### 开发集、保留集和文档版本
 
 ```bash
-tidb-rag evalsplit
+uv run tidb-rag evalsplit
 ```
 
 按题型分层，把 30% 的题划进保留集（`split` 字段写进每道题）。平时 `eval` 默认只跑开发集；保留集只在一个阶段的优化全部做完后用 `--split holdout` 跑一次，用来确认提升不是对着开发集调出来的。
@@ -197,19 +219,19 @@ tidb-rag evalsplit
 ### 运行
 
 ```bash
-tidb-rag eval --name hybrid
+uv run tidb-rag eval --name hybrid
 ```
 
 调检索参数时只测检索，不生成答案也不阅卷，不花对话模型的钱：
 
 ```bash
-tidb-rag eval --retrieval-only --mode hybrid --name retrieval-hybrid
+uv run tidb-rag eval --retrieval-only --mode hybrid --name retrieval-hybrid
 ```
 
 逐题对比两次结果，看几题变好、几题变差：
 
 ```bash
-tidb-rag evalcmp retrieval-vector retrieval-hybrid
+uv run tidb-rag evalcmp retrieval-vector retrieval-hybrid
 ```
 
 加 `--testset v1` 可以在第一版上运行。结果写入 `eval/results/<版本>/<name>.json`，同名文件已存在时会拒绝覆盖（加 `--force` 才覆盖）。
@@ -279,7 +301,7 @@ tidb-rag evalcmp retrieval-vector retrieval-hybrid
 **迭代方法**：调提示词时只跑真实问题和两类不可回答题（开发集 95 道），同时看效果和幻觉风险，每版跑一遍：
 
 ```bash
-tidb-rag eval --prompt v5 --types real unanswerable_near unanswerable_far --name prompt-v5
+uv run tidb-rag eval --prompt v5 --types real unanswerable_near unanswerable_far --name prompt-v5
 ```
 
 | 版本 | 改动 | 真实问题（50） | 都取到证据的真实问题（35） | 不可回答（45） | 回答平均字数 |
@@ -379,7 +401,7 @@ tidb-rag eval --prompt v5 --types real unanswerable_near unanswerable_far --name
 ## 测试
 
 ```bash
-pytest
+uv run pytest
 ```
 
 ## 后续计划
@@ -388,4 +410,5 @@ pytest
 2. 索引优化：~~混合检索~~、~~重排序~~（已完成）、父子切片
 3. ~~问题复杂度分级与路由~~（已完成，默认开启）
 4. ~~回答提示词~~（已完成）
-5. 图索引（GraphRAG）、API 服务与前端（暂不考虑）
+5. ~~检索 API 服务~~（已完成，见“检索服务”）
+6. 图索引（GraphRAG）、前端（暂不考虑）
