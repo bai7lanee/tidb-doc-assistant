@@ -1,6 +1,6 @@
 # TiDB 文档问答助手
 
-基于 LangChain 的 RAG 项目，知识库是 [TiDB 中文文档](https://github.com/pingcap/docs-cn)。检索用向量 + BM25 混合检索，再由 qwen3-rerank 重排序；复杂问题先拆成子问题再检索；回答带引用。项目带一套 715 道题的评测集（开发集 / 保留集），保留集上答案正确率从 0.774 提升到 0.886（见“评测”）。另外提供一个只检索、不生成的 HTTP 服务，给研究助手 Agent（deep-research-agent）当工具用，见“检索服务”一节。
+基于 LangChain 的 RAG 项目，知识库是 [TiDB 中文文档](https://github.com/pingcap/docs-cn)。检索用向量 + BM25 混合检索，再由 qwen3-rerank 重排序；复杂问题先拆成子问题再检索；回答带引用。项目带一套 710 道题的评测集（开发集 / 保留集），保留集上答案正确率从 0.774 提升到 0.886（见“评测”）。另外提供一个只检索、不生成的 HTTP 服务，给研究助手 Agent（deep-research-agent）当工具用，见“检索服务”一节。
 
 ## 环境
 
@@ -34,7 +34,7 @@ uv sync --extra dev --extra server
 uv run tidb-rag fetch
 ```
 
-复制 `.env.example` 为 `.env`，填入 `LLM_API_KEY`（默认配置是阿里云百炼，换其他兼容 OpenAI 接口的服务只需改 base URL 和模型名）。
+复制 `.env.example` 为 `.env`，填两个密钥：`LLM_API_KEY` 用 DeepSeek 的，负责生成回答；`EMBED_API_KEY` 用阿里云百炼的，负责向量和重排序。对话模型想换成其他兼容 OpenAI 接口的服务，改 `LLM_BASE_URL` 和 `LLM_MODEL` 即可。
 
 ```bash
 uv run tidb-rag index --limit 50
@@ -139,7 +139,7 @@ uv run uvicorn tidb_rag.server:app --port 8001
 | 版本 | 文件 | 题数 | 说明 |
 |---|---|---|---|
 | v1 | `eval/testset-v1.jsonl` | 155 | 最初的版本，题目偏简单，保留作对照 |
-| v2 | `eval/testset-v2.jsonl` | 715 | 当前默认。题型更多，经过闭卷过滤、标准答案修正和审核，含 72 道论坛真实问题 |
+| v2 | `eval/testset-v2.jsonl` | 710 | 当前默认。题型更多，经过闭卷过滤、标准答案修正和审核，含 72 道论坛真实问题 |
 
 第二版的题型：
 
@@ -154,7 +154,7 @@ uv run uvicorn tidb_rag.server:app --port 8001
 | `unanswerable_far` 无关不可回答 | 15 | 其他产品的问题，应当拒答 |
 | `real` 真实问题 | 72 | 社区论坛上已解决的提问，保留用户原话 |
 
-上表除 `real` 外是生成时的数量；经过第一轮审核删掉了 12 道，各题型的现有数量见 `eval/testset-v2.meta.json`。
+上表除 `real` 外是生成时的数量；第一轮审核删掉 12 道，第三轮又删掉 5 道，各题型的现有数量见 `eval/testset-v2.meta.json`。
 
 第二版的生成分三个阶段（`tidb-rag evalgen --stage generate|filter|finalize`）：
 
@@ -204,7 +204,7 @@ uv run tidb-rag evalreal --stage append
 
 `fetch` 遵守站点的 robots.txt，每 1.5 秒一个请求，只保存标题、正文和采纳的回答，不保存用户名等个人信息；原始帖子在 `data/asktug/raw/`，不提交。`build` 依次做初筛（排除具体环境的故障诊断和 bug）、标注标准答案（候选切片来自用问题检索、用采纳的回答检索、回答里链接的官方文档三处）和闭卷过滤，每一步删掉的题和理由写进 `eval/work/real-dropped.jsonl`。流程细节见 `src/tidb_rag/eval/real_questions.py`。
 
-评测集里的真实问题保留了论坛帖子的链接和用户原话。如果仓库要公开，注意这部分内容来自论坛用户。
+评测集里的真实问题保留了论坛帖子的链接，来源说明见“数据来源与许可”。
 
 ### 开发集、保留集和文档版本
 
@@ -412,3 +412,14 @@ uv run pytest
 4. ~~回答提示词~~（已完成）
 5. ~~检索 API 服务~~（已完成，见“检索服务”）
 6. 图索引（GraphRAG）、前端（暂不考虑）
+
+## 数据来源与许可
+
+`eval/` 里的部分内容来自第三方：
+
+- **TiDB 官方文档**：评测集里的 `evidence` 是 [TiDB 中文文档](https://github.com/pingcap/docs-cn)的原文片段，问题和参考答案由大模型根据文档改写生成，评测结果和审核表格里也有文档内容。使用的文档版本是提交 [`694518f`](https://github.com/pingcap/docs-cn/tree/694518f808b52d2568ef60c31fa02da41acc6483)（2026-11-13）。文档采用 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 许可证，源自文档的内容沿用该许可证。
+- **TiDB 社区论坛**：72 道 `real` 题来自[论坛](https://pingkai.cn/tidbcommunity/forum/)用户的公开提问，每道题的 `origin` 字段有原帖链接，没有保存用户名。提问内容的权利归原作者；如果你是原作者并希望删除，请提 issue。
+
+文档全文不在本仓库里，运行 `tidb-rag fetch` 时从官方仓库下载。
+
+本项目是个人学习项目，与 PingCAP 没有关联。
